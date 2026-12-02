@@ -310,7 +310,8 @@
   .sv-treasure .sv-trow button { background: transparent; border: 1px solid var(--filter-border); color: var(--filter-text); border-radius: 8px; width: 32px; height: 32px; font-size: 15px; cursor: pointer; font-family: inherit; line-height: 1; }
   .sv-add { background: transparent; border: 1.5px solid var(--filter-border); color: var(--filter-text); border-radius: 999px; padding: 6px 16px; font-size: 13.5px; cursor: pointer; font-family: inherit; min-height: 38px; }
   .sv-grid { display: grid; gap: 4px; margin-top: 14px; max-width: 460px; }
-  .sv-cell { position: relative; aspect-ratio: 1 / 1; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--text); font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; padding: 0; display: flex; align-items: center; justify-content: center; min-height: 40px; }
+  .sv-cell { position: relative; aspect-ratio: 1 / 1; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--text); font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; padding: 0; display: flex; flex-direction: column; gap: 1px; line-height: 1.15; align-items: center; justify-content: center; min-height: 40px; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: manipulation; }
+  .sv-cell .sv-star { font-size: 11px; line-height: 1; color: var(--val-hot); }
   .sv-cell .sv-pct { font-variant-numeric: tabular-nums; }
   .sv-cell.st-empty { background: var(--buffrow); color: var(--faint); }
   .sv-cell.st-hit { background: var(--val-good); color: #fff; border-color: transparent; }
@@ -321,6 +322,11 @@
   .sv-legend .sw-e { background: var(--buffrow); } .sv-legend .sw-h { background: var(--val-good); border-color: transparent; } .sv-legend .sw-d { background: var(--accent); border-color: transparent; } .sv-legend .sw-b { background: var(--card); outline: 3px solid var(--val-hot); outline-offset: -1px; }
   .sv-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
   .sv-actions button { background: transparent; border: 1.5px solid var(--filter-border); color: var(--filter-text); border-radius: 999px; padding: 6px 18px; font-size: 13.5px; cursor: pointer; font-family: inherit; min-height: 40px; }
+  .sv-quick { display: inline-flex; gap: 6px; align-items: center; flex-wrap: wrap; font-size: 13px; }
+  .sv-quick button { background: transparent; border: 1px solid var(--filter-border); color: var(--filter-text); border-radius: 999px; padding: 5px 12px; font-size: 13px; cursor: pointer; font-family: inherit; min-height: 36px; }
+  .sv-ctrl input[type="checkbox"] { width: 20px; height: 20px; min-height: 0; padding: 0; accent-color: var(--accent); vertical-align: -4px; }
+  .sv-ctrl input.sv-bombs { width: 64px; }
+  .sv-ctrl input.sv-bombs:disabled { opacity: .45; }
   .rm-steps { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
   .rm-step { display: flex; gap: 10px; align-items: flex-start; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; cursor: pointer; }
   .rm-step input { width: 22px; height: 22px; margin-top: 1px; flex: none; accent-color: var(--accent); }
@@ -1018,16 +1024,16 @@ const I18N9 = {
     grTitle:"ゴールドラッシュ タイル価値プランナー", grIntro:"各タイルの設置数を入力すると、合計HP・合計GPH・価値の目安を比較できます。1×1タイルは価値がないとされています。",
     grTiles:["2×1タイル","ラージ遺跡","マインピット","大型マインピット"], grHP:"合計HP", grGPH:"合計GPH", grValue:"価値の目安", grValueUnit:"価値",
     grNote:"※ タイルの数値と価値はプレイヤー間で共有されているガイドの目安です。予算の目安：Day 1 の前に約15,000ピンボールを貯めておくことが推奨され、イベント全体では30,000〜40,000を使う見込みとされています。",
-    svTitle:"お宝探し確率ソルバー", svIntro:"盤面をタップして掘った結果（未開封→空→当たった→掘り出し済み）を入力すると、観測と矛盾しない宝の配置をすべて数え上げ、各マスが宝に覆われている確率を表示します。宝はサイズ（長さ）だけを見て、縦・横の直線として配置されます。",
-    svSize:"盤面サイズ", svLen:(s)=>"サイズ "+s, svCount:"個数", svAdd:"宝を追加", svReset:"盤面リセット",
-    svLegendUnknown:"未開封", svLegendEmpty:"空", svLegendHit:"当たった", svLegendDug:"掘り出し済み", svLegendBest:"最も確率が高いマス",
+    svTitle:"お宝探し確率ソルバー", svIntro:"盤面をタップして掘った結果（未開封→空→位置判明→掘り出し済み）を入力すると、観測と矛盾しない宝の配置をすべて数え上げ、各マスが宝に覆われている確率と、次に掘る候補（★）を表示します。宝はサイズ（長さ）だけを見て、縦・横の直線として配置されます。位置判明のマスは宝の一部ですが、掘り出すにはツルハシが必要です。",
+    svSize:"盤面サイズ", svLen:(s)=>"サイズ "+s, svCount:"個数", svAdd:"宝を追加", svReset:"盤面リセット", svPreset:"プリセット", svPresetCustom:"カスタム", svQuick:"クイック追加", svBomb:"爆弾を考慮", svBombCount:"爆弾の数", svRemainB:(n,b)=>"残りツルハシの見積もり：約 "+n+" 本（爆弾 "+b+" 個で無料で開ける分を差し引き済み）",
+    svLegendUnknown:"未開封", svLegendEmpty:"空", svLegendHit:"位置判明", svLegendDug:"掘り出し済み", svLegendBest:"最も確率が高いマス",
     svBest:(p)=>"次に掘る候補は確率 "+p+"% のマスです。", svCombos:(n)=>"整合する配置："+n.toLocaleString("en-US")+" 通り",
     svRemain:(n)=>"残りツルハシの見積もり：約 "+n+" 本",
     svCap:"盤面と宝の組み合わせが大きいため、数え上げを上限で打ち切りました。宝の数を減らすか、掘った結果を入力して候補を絞ってください。",
     svConflict:"入力と矛盾しない配置がありません。マスの状態を見直してください。",
     svDone:"すべての宝を掘り出し済みです。お疲れさまでした。",
     svNoTreasure:"宝のサイズと個数を設定してください。",
-    svNote:"※ 確率は、入力された結果と矛盾しない配置をすべて数え上げて計算しています。残りツルハシは「未開封マスのうち宝でないマスの期待値 ＋ まだ掘り出していない宝のマス数」で見積もった概算です。当たったマスは、その宝の伸びる向きと矛盾する配置が自動で除外されます。",
+    svNote:"※ 確率は、入力された結果と矛盾しない配置をすべて数え上げて計算しています（組み合わせが大きい場合は上限で打ち切ります）。残りツルハシは「位置判明マスは各1本 ＋ 未開封マスを確率の高い順に掘り、最後の宝を見つけた時点で止める」前提で、全配置について平均した期待値です。爆弾を考慮すると、爆弾1個でマス1つをツルハシなしで開けられる前提で、その個数分を見積もりから差し引きます。Shift+クリック（PC）または長押し（タッチ）で、マスを「空」としてすぐマークできます。プリセットは一般的な構成の例です。",
     rmTitle:"進化ロードマップ", rmIntro:"コミュニティの進化優先度ガイドをもとにした進行ガイドです（強さの順位表ではありません）。終わった段階にチェックを入れると、進捗と「次の一手」が表示されます。チェック状態はこの端末に保存されます。",
     rmSteps:[["T2を5体そろえる（属性ごと）","まずは各属性で T2 を5体。土台づくりの段階です。"],["T3を1体つくる（属性ごと）","最初の T3 を各属性で1体ずつ。"],["T3を3体に増やす（属性ごと）","主力が育ち始める段階です。"],["T3のメタタタをそろえる","属性を問わず、汎用性の高い T3 を確保します。"],["T3を6体に増やす（属性ごと）","T4 に進む前の仕上げです。"],["T4を1体つくる","優先度：Monkey = Lion ＞ Crab ＞ Puppy = Mantis。"],["T4を3体に増やす","属性の優先度：岩 = 雷 ＞ 草 ＞ 火 ＞＞ 水。"]],
     rmProgress:(d,tt,p)=>"進捗 "+d+" / "+tt+"（"+p+"%）", rmNext:"次の一手：",
@@ -1041,16 +1047,16 @@ const I18N9 = {
     grTitle:"Gold Rush Tile Value Planner", grIntro:"Enter how many of each tile you plan to place to compare total HP, total GPH and value. 1x1 tiles are considered to have no value.",
     grTiles:["2x1 Tile","Large Ruins","Mine Pit","Large Mine Pit"], grHP:"Total HP", grGPH:"Total GPH", grValue:"Total value", grValueUnit:"Value",
     grNote:"* Tile stats and values are estimates from guides shared among players. Budget guide: saving about 15,000 Pinballs before Day 1 is recommended, and total spending over the event is expected to reach roughly 30,000-40,000.",
-    svTitle:"Treasure Hunt Probability Solver", svIntro:"Tap cells to enter dig results (unopened, empty, hit, dug up). The solver enumerates every treasure layout consistent with your marks and shows the probability that each cell is covered by a treasure. Treasures are defined by size (length) only and placed as straight lines, horizontally or vertically.",
-    svSize:"Grid size", svLen:(s)=>"Size "+s, svCount:"Count", svAdd:"Add treasure", svReset:"Reset board",
-    svLegendUnknown:"Unopened", svLegendEmpty:"Empty", svLegendHit:"Hit", svLegendDug:"Dug up", svLegendBest:"Highest-probability cell",
+    svTitle:"Treasure Hunt Probability Solver", svIntro:"Tap cells to enter dig results (unopened, empty, located, dug up). The solver enumerates every treasure layout consistent with your marks and shows the probability that each cell is covered by a treasure, marking the best next dig with a star. Treasures are defined by size (length) only and placed as straight lines, horizontally or vertically. A located cell is part of a treasure but still needs a pickaxe to dig up.",
+    svSize:"Grid size", svLen:(s)=>"Size "+s, svCount:"Count", svAdd:"Add treasure", svReset:"Reset board", svPreset:"Preset", svPresetCustom:"Custom", svQuick:"Quick add", svBomb:"Consider bombs", svBombCount:"Number of bombs", svRemainB:(n,b)=>"Estimated pickaxes remaining: about "+n+" (after opening "+b+" cell(s) free with bombs)",
+    svLegendUnknown:"Unopened", svLegendEmpty:"Empty", svLegendHit:"Located", svLegendDug:"Dug up", svLegendBest:"Highest-probability cell",
     svBest:(p)=>"Best next dig: a cell at "+p+"%.", svCombos:(n)=>"Consistent layouts: "+n.toLocaleString("en-US"),
     svRemain:(n)=>"Estimated pickaxes remaining: about "+n,
     svCap:"The board and treasures are large, so enumeration stopped at a safety cap. Reduce the number of treasures or enter more dig results to narrow it down.",
     svConflict:"No layout is consistent with the current marks. Please re-check the cell states.",
     svDone:"All treasures have been dug up. Nice work!",
     svNoTreasure:"Set the treasure sizes and counts first.",
-    svNote:"* Probabilities are computed by enumerating all layouts consistent with the marks entered. Remaining pickaxes are a rough estimate: the expected number of non-treasure cells among unopened cells, plus treasure cells not yet dug up. Layouts whose direction contradicts a hit cell are excluded automatically.",
+    svNote:"* Probabilities are computed by enumerating all layouts consistent with the marks entered (stopped at a safety cap for very large combinations). Remaining pickaxes are an expected value averaged over all consistent layouts, assuming located cells cost 1 pickaxe each and unopened cells are dug in descending-probability order, stopping once the last treasure is found. With bombs considered, one bomb opens one cell without a pickaxe, so the bomb count is subtracted from the estimate. Shift+click (PC) or long-press (touch) marks a cell as empty right away. Presets are sample configurations.",
     rmTitle:"Evolution Roadmap", rmIntro:"A progression guide based on a community evolution-priority guide — not a strength ranking. Check off completed stages to see your progress and the next step. Your checks are saved on this device.",
     rmSteps:[["Raise 5 T2 per element","Build the base: five T2 Tatari for each element."],["Make 1 T3 per element","Your first T3 in each element."],["Grow to 3 T3 per element","Your main team starts taking shape."],["Secure meta T3 Tatari","Pick up versatile T3s regardless of element."],["Grow to 6 T3 per element","Final preparation before T4."],["Make your first T4","Priority: Monkey = Lion > Crab > Puppy = Mantis."],["Grow to 3 T4","Element priority: Rock = Thunder > Grass > Fire >> Water."]],
     rmProgress:(d,tt,p)=>"Progress "+d+" / "+tt+" ("+p+"%)", rmNext:"Next step: ",
@@ -1064,16 +1070,16 @@ const I18N9 = {
     grTitle:"Планировщик ценности плиток Золотой лихорадки", grIntro:"Введите количество плиток каждого вида, чтобы сравнить суммарные HP, GPH и ценность. Плитки 1x1 считаются не имеющими ценности.",
     grTiles:["Плитка 2x1","Большие руины","Шахтный карьер","Большой шахтный карьер"], grHP:"Суммарно HP", grGPH:"Суммарно GPH", grValue:"Суммарная ценность", grValueUnit:"Ценность",
     grNote:"* Характеристики и ценность плиток — оценки из руководств, которыми делятся игроки. Бюджет: рекомендуется накопить около 15 000 пинболов до 1-го дня, а общие траты за событие ожидаются в районе 30 000–40 000.",
-    svTitle:"Солвер вероятностей Охоты за сокровищами", svIntro:"Нажимайте на клетки и отмечайте результаты копания (не открыто, пусто, попадание, выкопано). Солвер перебирает все раскладки сокровищ, согласованные с отметками, и показывает вероятность того, что клетка накрыта сокровищем. Сокровища задаются только размером (длиной) и ставятся прямыми линиями по горизонтали или вертикали.",
-    svSize:"Размер поля", svLen:(s)=>"Размер "+s, svCount:"Кол-во", svAdd:"Добавить сокровище", svReset:"Сбросить поле",
-    svLegendUnknown:"Не открыто", svLegendEmpty:"Пусто", svLegendHit:"Попадание", svLegendDug:"Выкопано", svLegendBest:"Клетка с наибольшей вероятностью",
+    svTitle:"Солвер вероятностей Охоты за сокровищами", svIntro:"Нажимайте на клетки и отмечайте результаты копания (не открыто, пусто, найдено, выкопано). Солвер перебирает все раскладки сокровищ, согласованные с отметками, показывает вероятность того, что клетка накрыта сокровищем, и отмечает звёздочкой лучший следующий ход. Сокровища задаются только размером (длиной) и ставятся прямыми линиями по горизонтали или вертикали. Найденная клетка — часть сокровища, но для её выкапывания всё ещё нужна кирка.",
+    svSize:"Размер поля", svLen:(s)=>"Размер "+s, svCount:"Кол-во", svAdd:"Добавить сокровище", svReset:"Сбросить поле", svPreset:"Пресет", svPresetCustom:"Свой вариант", svQuick:"Быстро добавить", svBomb:"Учитывать бомбы", svBombCount:"Количество бомб", svRemainB:(n,b)=>"Оценка оставшихся кирок: около "+n+" (с учётом "+b+" бомб, открывающих клетки бесплатно)",
+    svLegendUnknown:"Не открыто", svLegendEmpty:"Пусто", svLegendHit:"Найдено", svLegendDug:"Выкопано", svLegendBest:"Клетка с наибольшей вероятностью",
     svBest:(p)=>"Лучший следующий ход: клетка с вероятностью "+p+"%.", svCombos:(n)=>"Согласованных раскладок: "+n.toLocaleString("en-US"),
     svRemain:(n)=>"Оценка оставшихся кирок: около "+n,
     svCap:"Поле и сокровища велики, поэтому перебор остановлен на безопасном пределе. Уменьшите число сокровищ или введите больше результатов копания.",
     svConflict:"Нет раскладки, согласованной с текущими отметками. Проверьте состояния клеток.",
     svDone:"Все сокровища выкопаны. Отличная работа!",
     svNoTreasure:"Сначала укажите размеры и количество сокровищ.",
-    svNote:"* Вероятности вычисляются полным перебором всех раскладок, согласованных с отметками. Оставшиеся кирки — грубая оценка: ожидаемое число пустых клеток среди неоткрытых плюс ещё не выкопанные клетки сокровищ. Раскладки, чьё направление противоречит клетке с попаданием, исключаются автоматически.",
+    svNote:"* Вероятности вычисляются полным перебором всех раскладок, согласованных с отметками (для очень больших комбинаций перебор останавливается на безопасном пределе). Оставшиеся кирки — ожидаемое значение, усреднённое по всем согласованным раскладкам: найденные клетки стоят по 1 кирке, а неоткрытые клетки копаются в порядке убывания вероятности до нахождения последнего сокровища. Если учитывать бомбы, одна бомба открывает одну клетку без кирки, поэтому количество бомб вычитается из оценки. Shift+клик (ПК) или долгое нажатие (сенсор) сразу отмечает клетку как пустую. Пресеты — примеры конфигураций.",
     rmTitle:"Дорожная карта эволюции", rmIntro:"Гайд по прогрессу на основе общественного руководства по приоритету эволюции — это не рейтинг силы. Отмечайте пройденные этапы, чтобы видеть прогресс и следующий шаг. Отметки сохраняются на этом устройстве.",
     rmSteps:[["Собрать по 5 T2 каждой стихии","База: по пять T2 Татари каждой стихии."],["Сделать по 1 T3 каждой стихии","Первый T3 в каждой стихии."],["Довести до 3 T3 каждой стихии","Основная команда начинает формироваться."],["Собрать метовых T3 Татари","Универсальные T3 вне зависимости от стихии."],["Довести до 6 T3 каждой стихии","Финальная подготовка перед T4."],["Сделать первого T4","Приоритет: Monkey = Lion > Crab > Puppy = Mantis."],["Довести до 3 T4","Приоритет стихий: Камень = Гроза > Трава > Огонь >> Вода."]],
     rmProgress:(d,tt,p)=>"Прогресс "+d+" / "+tt+" ("+p+"%)", rmNext:"Следующий шаг: ",
@@ -1087,16 +1093,16 @@ const I18N9 = {
     grTitle:"淘金热地块价值规划器", grIntro:"输入各地块的设置数量，可比较总HP、总GPH与价值参考。1×1地块被认为没有价值。",
     grTiles:["2×1地块","大型遗迹","矿坑","大型矿坑"], grHP:"总HP", grGPH:"总GPH", grValue:"总价值", grValueUnit:"价值",
     grNote:"※ 地块数值与价值为玩家间流传的攻略参考。预算参考：建议在第1天前攒约15,000弹珠，整个活动预计总消耗约30,000〜40,000。",
-    svTitle:"寻宝概率求解器", svIntro:"点击格子输入挖掘结果（未打开、空、命中、已挖出）。求解器会枚举所有与标记一致的宝藏布局，并显示每个格子被宝藏覆盖的概率。宝藏仅按长度定义，以横向或纵向直线放置。",
-    svSize:"棋盘大小", svLen:(s)=>"长度 "+s, svCount:"数量", svAdd:"添加宝藏", svReset:"重置棋盘",
-    svLegendUnknown:"未打开", svLegendEmpty:"空", svLegendHit:"命中", svLegendDug:"已挖出", svLegendBest:"概率最高的格子",
+    svTitle:"寻宝概率求解器", svIntro:"点击格子输入挖掘结果（未打开、空、已定位、已挖出）。求解器会枚举所有与标记一致的宝藏布局，显示每个格子被宝藏覆盖的概率，并用星号标出下一次挖掘的首选。宝藏仅按长度定义，以横向或纵向直线放置。已定位的格子属于宝藏的一部分，但挖出仍需消耗镐头。",
+    svSize:"棋盘大小", svLen:(s)=>"长度 "+s, svCount:"数量", svAdd:"添加宝藏", svReset:"重置棋盘", svPreset:"预设", svPresetCustom:"自定义", svQuick:"快速添加", svBomb:"考虑炸弹", svBombCount:"炸弹数量", svRemainB:(n,b)=>"剩余镐头估算：约 "+n+" 把（已扣除用 "+b+" 个炸弹免费打开的格子）",
+    svLegendUnknown:"未打开", svLegendEmpty:"空", svLegendHit:"已定位", svLegendDug:"已挖出", svLegendBest:"概率最高的格子",
     svBest:(p)=>"下一次挖掘首选：概率 "+p+"% 的格子。", svCombos:(n)=>"符合条件的布局："+n.toLocaleString("en-US")+" 种",
     svRemain:(n)=>"剩余镐头估算：约 "+n+" 把",
     svCap:"棋盘与宝藏较大，枚举已在安全上限处停止。请减少宝藏数量或输入更多挖掘结果以缩小范围。",
     svConflict:"没有与当前标记一致的布局，请检查格子状态。",
     svDone:"所有宝藏都已挖出，辛苦了！",
     svNoTreasure:"请先设置宝藏的长度与数量。",
-    svNote:"※ 概率通过枚举所有与已输入标记一致的布局计算。剩余镐头为粗略估算：未打开格子中预计为空的数量，加上尚未挖出的宝藏格子。与命中格所接触宝藏方向矛盾的布局会被自动排除。",
+    svNote:"※ 概率通过枚举所有与已输入标记一致的布局计算（组合过大时会在安全上限处停止）。剩余镐头为在所有一致布局上平均的期望值，前提为：已定位格子每个消耗1把镐头，未打开格子按概率从高到低挖掘，并在找到最后一个宝藏时停止。若考虑炸弹，则假设1个炸弹可免费打开1个格子，并从估算中扣除相应数量。Shift+点击（电脑）或长按（触屏）可立即将格子标为空。预设为常见配置示例。",
     rmTitle:"进化路线图", rmIntro:"依据社区进化优先级攻略整理的进度指南（并非强度排行榜）。勾选已完成的阶段即可查看进度与下一步。勾选状态会保存在本设备上。",
     rmSteps:[["每个属性集齐5只T2","打基础：每个属性先备齐5只T2塔塔。"],["每个属性做出1只T3","每个属性的第一只T3。"],["每个属性增至3只T3","主力阵容开始成形。"],["集齐T3强势（Meta）塔塔","不限属性，优先确保通用性高的T3。"],["每个属性增至6只T3","迈向T4前的最后准备。"],["做出第一只T4","优先级：Monkey = Lion ＞ Crab ＞ Puppy = Mantis。"],["增至3只T4","属性优先级：岩 = 雷 ＞ 草 ＞ 火 ＞＞ 水。"]],
     rmProgress:(d,tt,p)=>"进度 "+d+" / "+tt+"（"+p+"%）", rmNext:"下一步：",
@@ -1690,22 +1696,40 @@ function updateGR() {
     + '</div>';
 }
 /* Treasure Hunt solver: enumerate every straight-line placement set consistent with the marks.
-   Cell states: 0 unopened, 1 empty, 2 hit (treasure found, not dug), 3 dug up.
-   Hit/dug cells are fixed treasure cells: each must be claimed by exactly one segment,
-   which automatically enforces orientation consistency for hits. */
+   Cell states: 0 unopened, 1 empty, 2 located (part of a treasure, not dug up yet), 3 dug up.
+   Located/dug cells are fixed treasure cells: each must be claimed by exactly one segment,
+   which automatically enforces orientation/connectivity consistency for located cells.
+   Remaining-pickaxe estimate: located cells cost exactly 1 pickaxe each; unopened cells are
+   dug in descending-probability order and digging stops when the last treasure is found, so
+   the estimate is the average, over all consistent layouts, of (position of the last treasure
+   cell in that dig order) — an exact expectation for that strategy. If enumeration hits the
+   safety cap, it falls back to an independence approximation from the partial probabilities.
+   Bombs: with the bomb option on, each bomb opens one cell without using a pickaxe,
+   so the bomb count is subtracted from the estimate (never below 0). */
 let svSize = 5;
 let svCells = new Array(25).fill(0);
 let svTreasures = [{ size: 3, count: 1 }, { size: 2, count: 1 }];
-let svResult = { counts: new Float64Array(25), total: 0, capped: false };
+let svBombOn = false;
+let svBombs = 3;
+let svPresetId = "";
+/* Sample stage configurations (generic examples to speed up setup; not measured game data). */
+const SV_PRESETS = {
+  p4: { size: 4, treasures: [{ size: 2, count: 2 }, { size: 3, count: 1 }] },
+  p5: { size: 5, treasures: [{ size: 3, count: 1 }, { size: 2, count: 2 }] },
+  p6: { size: 6, treasures: [{ size: 4, count: 1 }, { size: 3, count: 1 }, { size: 2, count: 2 }] },
+  p7: { size: 7, treasures: [{ size: 4, count: 1 }, { size: 3, count: 2 }, { size: 2, count: 2 }] },
+  p8: { size: 8, treasures: [{ size: 5, count: 1 }, { size: 4, count: 1 }, { size: 3, count: 2 }, { size: 2, count: 2 }] }
+};
+let svResult = { counts: new Float64Array(25), total: 0, capped: false, est: 0, estRaw: 0 };
 function svTreasureCells() { return svTreasures.reduce((s, x) => s + (x.size > 0 && x.count > 0 ? x.size * x.count : 0), 0); }
-function svSolve() {
+function svEnumerate(onSolution) {
   const N = svSize, total = N * N;
-  const counts = new Float64Array(total);
   const fixedCount = svCells.reduce((s, v) => s + (v === 2 || v === 3 ? 1 : 0), 0);
   const remCells = svTreasureCells() - fixedCount;
   const sizes = [];
   svTreasures.forEach(x => { if (x.size > 0) for (let i = 0; i < (x.count || 0); i++) sizes.push(x.size); });
-  if (remCells < 0 || sizes.length === 0) { svResult = { counts, total: 0, capped: false }; return; }
+  const out = { solutions: 0, capped: false };
+  if (remCells < 0 || sizes.length === 0) return out;
   const placementsBySize = {};
   [...new Set(sizes)].forEach(L => {
     const list = [];
@@ -1715,16 +1739,16 @@ function svSolve() {
   });
   const items = sizes.slice().sort((a, b) => b - a);
   const occ = new Uint8Array(total), claimed = new Uint8Array(total);
-  let placedCells = 0, solutions = 0, nodes = 0, capped = false;
+  let placedCells = 0, nodes = 0;
   function rec(idx, startPos) {
-    if (capped || placedCells > remCells) return;
-    if (++nodes > 6000000) { capped = true; return; }
+    if (out.capped || placedCells > remCells) return;
+    if (++nodes > 6000000) { out.capped = true; return; }
     if (idx === items.length) {
       if (placedCells !== remCells) return;
       for (let i = 0; i < total; i++) if ((svCells[i] === 2 || svCells[i] === 3) && !claimed[i]) return;
-      solutions++;
-      for (let i = 0; i < total; i++) if (occ[i]) counts[i]++;
-      if (solutions >= 1000000) capped = true;
+      out.solutions++;
+      onSolution(occ);
+      if (out.solutions >= 1000000) out.capped = true;
       return;
     }
     const L = items[idx], list = placementsBySize[L];
@@ -1740,18 +1764,47 @@ function svSolve() {
       rec(idx + 1, pi + 1);
       placedCells -= add;
       for (const i of p) { if (svCells[i] === 2 || svCells[i] === 3) claimed[i] = 0; else occ[i] = 0; }
-      if (capped) return;
+      if (out.capped) return;
     }
   }
   rec(0, 0);
-  svResult = { counts, total: solutions, capped };
+  return out;
+}
+function svSolve() {
+  const total = svSize * svSize;
+  const counts = new Float64Array(total);
+  const p1 = svEnumerate(occ => { for (let i = 0; i < total; i++) if (occ[i]) counts[i]++; });
+  let est = 0;
+  if (p1.solutions > 0) {
+    let known = 0;
+    const unopened = [];
+    for (let i = 0; i < total; i++) { if (svCells[i] === 2) known++; else if (svCells[i] === 0) unopened.push(i); }
+    if (!p1.capped) {
+      const order = unopened.slice().sort((a, b) => counts[b] - counts[a]);
+      const rank = new Int32Array(total).fill(-1);
+      order.forEach((cell, r) => { rank[cell] = r; });
+      let sumLast = 0;
+      svEnumerate(occ => { let last = -1; for (let i = 0; i < total; i++) if (occ[i] && rank[i] > last) last = rank[i]; sumLast += last + 1; });
+      est = known + sumLast / p1.solutions;
+    } else {
+      const ps = unopened.map(i => counts[i] / p1.solutions).sort((a, b) => b - a);
+      let suf = 1, sum = 0;
+      for (let i = ps.length - 1; i >= 0; i--) { suf *= (1 - ps[i]); sum += 1 - suf; }
+      est = known + sum;
+    }
+  }
+  const estB = svBombOn ? Math.max(0, est - Math.max(0, parseInt(svBombs) || 0)) : est;
+  svResult = { counts, total: p1.solutions, capped: p1.capped, est: estB, estRaw: est };
 }
 function renderSolverControls() {
   const t = I18N[lang];
   const ctrl = $("sv-ctrl"); if (!ctrl) return;
-  ctrl.innerHTML = '<label for="sv-size">' + t.svSize + '</label><select id="sv-size">' + [4, 5, 6, 7, 8].map(n => '<option value="' + n + '"' + (n === svSize ? " selected" : "") + '>' + n + ' × ' + n + '</option>').join("") + '</select>';
+  ctrl.innerHTML = '<label for="sv-size">' + t.svSize + '</label><select id="sv-size">' + [4, 5, 6, 7, 8].map(n => '<option value="' + n + '"' + (n === svSize ? " selected" : "") + '>' + n + ' × ' + n + '</option>').join("") + '</select>'
+    + '<label for="sv-preset">' + t.svPreset + '</label><select id="sv-preset"><option value=""' + (svPresetId === "" ? " selected" : "") + '>' + t.svPresetCustom + '</option>' + Object.keys(SV_PRESETS).map(k => '<option value="' + k + '"' + (k === svPresetId ? " selected" : "") + '>' + SV_PRESETS[k].size + ' × ' + SV_PRESETS[k].size + '</option>').join("") + '</select>'
+    + '<label><input type="checkbox" id="sv-bomb-on"' + (svBombOn ? " checked" : "") + '> ' + t.svBomb + '</label><input type="number" class="sv-bombs" id="sv-bombs" min="0" max="99" step="1" inputmode="numeric" value="' + svBombs + '"' + (svBombOn ? "" : " disabled") + ' aria-label="' + t.svBombCount + '">';
   $("sv-treasure").innerHTML = svTreasures.map((x, i) => '<span class="sv-trow"><span>' + t.svLen("") + '</span><input type="number" id="sv-ts' + i + '" min="1" max="8" step="1" inputmode="numeric" value="' + x.size + '"><span>' + t.svCount + '</span><input type="number" id="sv-tc' + i + '" min="0" max="20" step="1" inputmode="numeric" value="' + x.count + '"><button type="button" data-svdel="' + i + '" aria-label="remove">✕</button></span>').join("")
-    + '<button type="button" class="sv-add" id="sv-add">' + t.svAdd + '</button>';
+    + '<button type="button" class="sv-add" id="sv-add">' + t.svAdd + '</button>'
+    + '<span class="sv-quick"><span>' + t.svQuick + '</span>' + [1, 2, 3, 4, 5].map(s => '<button type="button" data-svquick="' + s + '" aria-label="' + t.svQuick + ' +' + s + '">+' + s + '</button>').join("") + '</span>';
   $("sv-legend").innerHTML = '<span><span class="sw"></span>' + t.svLegendUnknown + '</span><span><span class="sw sw-e"></span>' + t.svLegendEmpty + '</span><span><span class="sw sw-h"></span>' + t.svLegendHit + '</span><span><span class="sw sw-d"></span>' + t.svLegendDug + '</span><span><span class="sw sw-b"></span>' + t.svLegendBest + '</span>';
   $("sv-actions").innerHTML = '<button type="button" id="sv-reset">' + t.svReset + '</button>';
 }
@@ -1761,14 +1814,14 @@ function renderSolverBoard() {
   svSolve();
   const res = svResult;
   g.style.gridTemplateColumns = "repeat(" + svSize + ", 1fr)";
-  let bestP = 0, bestIdx = -1;
-  if (res.total > 0) for (let i = 0; i < svCells.length; i++) if (svCells[i] === 0) { const p = res.counts[i] / res.total; if (p > bestP) { bestP = p; bestIdx = i; } }
+  let bestP = 0;
+  if (res.total > 0) for (let i = 0; i < svCells.length; i++) if (svCells[i] === 0) { const p = res.counts[i] / res.total; if (p > bestP) bestP = p; }
   g.innerHTML = svCells.map((s, i) => {
     let cls = "sv-cell", txt = "";
     if (s === 1) { cls += " st-empty"; txt = "✕"; }
     else if (s === 2) { cls += " st-hit"; txt = "◆"; }
     else if (s === 3) { cls += " st-dug"; txt = "✓"; }
-    else if (res.total > 0) { txt = '<span class="sv-pct">' + Math.round(res.counts[i] / res.total * 100) + '%</span>'; if (i === bestIdx && bestP > 0) cls += " best"; }
+    else if (res.total > 0) { const p = res.counts[i] / res.total; if (bestP > 0 && Math.abs(p - bestP) < 1e-9) { cls += " best"; txt = '<span class="sv-star">★</span><span class="sv-pct">' + Math.round(p * 100) + '%</span>'; } else txt = '<span class="sv-pct">' + Math.round(p * 100) + '%</span>'; }
     return '<button type="button" class="' + cls + '" data-svcell="' + i + '" aria-label="cell ' + (i + 1) + '">' + txt + '</button>';
   }).join("");
   const el = $("sv-result");
@@ -1780,16 +1833,16 @@ function renderSolverBoard() {
     rows = '<div class="tr-row"><span>' + t.svCombos(res.total) + '</span></div>';
     if (dugCount >= svTreasureCells()) rows += '<div class="toolmsg">' + t.svDone + '</div>';
     else {
-      if (bestIdx >= 0 && bestP > 0) rows += '<div class="tr-row"><span>' + t.svBest(Math.round(bestP * 100)) + '</span></div>';
-      let expEmpty = 0;
-      for (let i = 0; i < svCells.length; i++) if (svCells[i] === 0) expEmpty += 1 - res.counts[i] / res.total;
-      rows += '<div class="tr-row"><span>' + t.svRemain(Math.round(expEmpty + (svTreasureCells() - dugCount))) + '</span></div>';
+      if (bestP > 0) rows += '<div class="tr-row"><span>' + t.svBest(Math.round(bestP * 100)) + '</span></div>';
+      const bombs = Math.max(0, parseInt(svBombs) || 0);
+      rows += '<div class="tr-row"><span>' + ((svBombOn && bombs > 0) ? t.svRemainB(Math.round(res.est), bombs) : t.svRemain(Math.round(res.est))) + '</span></div>';
     }
     if (res.capped) rows += '<div class="toolmsg">' + t.svCap + '</div>';
   }
   el.innerHTML = '<div class="toolres">' + rows + '</div>';
 }
 function renderSolver() { renderSolverControls(); renderSolverBoard(); }
+
 /* Evolution roadmap: staged progression from a community priority guide (not a tier list). Checks persist on-device. */
 let rmChecks = [];
 try { rmChecks = JSON.parse(localStorage.getItem("ms-roadmap") || "[]"); if (!Array.isArray(rmChecks)) rmChecks = []; } catch (e) { rmChecks = []; }
@@ -1911,22 +1964,33 @@ $("acc-tools").addEventListener("input", e => { const id = e.target.id; if (!id)
   else if (id.indexOf("gr-q") === 0) { grQty[Number(id.slice(4))] = e.target.value; updateGR(); }
   else if (id.indexOf("sv-ts") === 0) { const x = svTreasures[Number(id.slice(5))]; if (x) { x.size = Math.max(1, Math.min(8, parseInt(e.target.value) || 1)); renderSolverBoard(); } }
   else if (id.indexOf("sv-tc") === 0) { const x = svTreasures[Number(id.slice(5))]; if (x) { x.count = Math.max(0, Math.min(20, parseInt(e.target.value) || 0)); renderSolverBoard(); } }
+  else if (id === "sv-bombs") { svBombs = Math.max(0, Math.min(99, parseInt(e.target.value) || 0)); renderSolverBoard(); }
 });
 $("acc-tools").addEventListener("change", e => { const id = e.target.id; if (!id) return;
-  if (id === "sv-size") { svSize = Number(e.target.value); svCells = new Array(svSize * svSize).fill(0); renderSolver(); }
-  else if (id.indexOf("sv-ts") === 0 || id.indexOf("sv-tc") === 0) { renderSolverControls(); renderSolverBoard(); }
+  if (id === "sv-size") { svSize = Number(e.target.value); svPresetId = ""; svCells = new Array(svSize * svSize).fill(0); renderSolver(); }
+  else if (id === "sv-preset") { const p = SV_PRESETS[e.target.value]; if (p) { svPresetId = e.target.value; svSize = p.size; svTreasures = p.treasures.map(x => ({ size: x.size, count: x.count })); svCells = new Array(svSize * svSize).fill(0); } else svPresetId = ""; renderSolver(); }
+  else if (id === "sv-bomb-on") { svBombOn = !!e.target.checked; renderSolver(); }
+  else if (id.indexOf("sv-ts") === 0 || id.indexOf("sv-tc") === 0) { svPresetId = ""; renderSolverControls(); renderSolverBoard(); }
   else if (id.indexOf("rm-c") === 0) { const i = Number(id.slice(4)); rmChecks[i] = e.target.checked; saveRoadmap(); renderRoadmap(); }
 });
 $("acc-tools").addEventListener("click", e => {
   const cell = e.target.closest("[data-svcell]");
-  if (cell) { const i = Number(cell.getAttribute("data-svcell")); svCells[i] = (svCells[i] + 1) % 4; renderSolverBoard(); return; }
+  if (cell) { const i = Number(cell.getAttribute("data-svcell")); if (Date.now() - svLpAt < 800) return; if (e.shiftKey) { if (svCells[i] !== 1) { svCells[i] = 1; renderSolverBoard(); } return; } svCells[i] = (svCells[i] + 1) % 4; renderSolverBoard(); return; }
+  const quick = e.target.closest("[data-svquick]");
+  if (quick) { const s = Number(quick.getAttribute("data-svquick")); const ex = svTreasures.find(x => x.size === s); if (ex) ex.count = Math.min(20, (ex.count || 0) + 1); else if (svTreasures.length < 6) svTreasures.push({ size: s, count: 1 }); svPresetId = ""; renderSolver(); return; }
   const fw = e.target.closest("[data-fw]");
   if (fw) { farmTarget = Number(fw.getAttribute("data-fw")); document.querySelectorAll("#farmtargets button").forEach(b => b.classList.toggle("on", Number(b.getAttribute("data-fw")) === farmTarget)); updateFarm(); return; }
   const del = e.target.closest("[data-svdel]");
-  if (del) { svTreasures.splice(Number(del.getAttribute("data-svdel")), 1); if (!svTreasures.length) svTreasures.push({ size: 2, count: 1 }); renderSolver(); return; }
-  if (e.target.id === "sv-add") { if (svTreasures.length < 6) svTreasures.push({ size: 2, count: 1 }); renderSolver(); return; }
+  if (del) { svTreasures.splice(Number(del.getAttribute("data-svdel")), 1); if (!svTreasures.length) svTreasures.push({ size: 2, count: 1 }); svPresetId = ""; renderSolver(); return; }
+  if (e.target.id === "sv-add") { if (svTreasures.length < 6) svTreasures.push({ size: 2, count: 1 }); svPresetId = ""; renderSolver(); return; }
   if (e.target.id === "sv-reset") { svCells = new Array(svSize * svSize).fill(0); renderSolverBoard(); return; }
 });
+/* solver: long-press (touch) marks a cell as empty at once; the click event that follows a
+   long-press is ignored in the click handler via svLpAt. Shift+click does the same on PC. */
+let svLpTimer = null, svLpAt = 0;
+$("sv-grid").addEventListener("pointerdown", e => { const cell = e.target.closest("[data-svcell]"); if (!cell) return; const i = Number(cell.getAttribute("data-svcell")); clearTimeout(svLpTimer); svLpTimer = setTimeout(() => { svLpAt = Date.now(); if (svCells[i] !== 1) { svCells[i] = 1; renderSolverBoard(); } }, 550); });
+["pointerup", "pointerleave", "pointercancel"].forEach(ev => $("sv-grid").addEventListener(ev, () => clearTimeout(svLpTimer)));
+$("sv-grid").addEventListener("contextmenu", e => { if (e.target.closest("[data-svcell]")) e.preventDefault(); });
 $("morebtn").addEventListener("click", () => { packExpanded = !packExpanded; renderPacks(); });
 
 /* init pack type filter */
