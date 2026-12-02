@@ -5,17 +5,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>モンスターサバイバル イベントカレンダー｜新キャラ実装日・パックValue | Clash of Critters Event Calendar</title>
-<meta name="description" content="モンスターサバイバル（Clash of Critters）のイベントカレンダー。開催中イベントのローテーション、次回新キャラ（新タタ）実装日、課金パックのValue%ランキングを掲載。隔週水曜更新。">
+<meta name="description" content="モンスターサバイバル（Clash of Critters）のイベントカレンダー。開催中イベントのローテーション、次回新キャラ（新タタ）実装日と実装履歴、公式ギフトコード、課金パックのValue%ランキングを掲載。隔週水曜更新。">
+<meta name="google-site-verification" content="sK9jRihe_BfCPjZ8t7Wv23dpFFkRu2qBvvnB2em6aA8">
 <link rel="canonical" href="https://myaomya.github.io/clash-of-critters-event-calendar/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Clash of Critters Event Calendar">
 <meta property="og:title" content="モンスターサバイバル イベントカレンダー｜新キャラ実装日・パックValue | Clash of Critters Event Calendar">
-<meta property="og:description" content="モンスターサバイバル（Clash of Critters）のイベントカレンダー。開催中イベントのローテーション、次回新キャラ（新タタ）実装日、課金パックのValue%ランキングを掲載。隔週水曜更新。">
+<meta property="og:description" content="モンスターサバイバル（Clash of Critters）のイベントカレンダー。開催中イベントのローテーション、次回新キャラ（新タタ）実装日と実装履歴、公式ギフトコード、課金パックのValue%ランキングを掲載。隔週水曜更新。">
 <meta property="og:url" content="https://myaomya.github.io/clash-of-critters-event-calendar/">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="モンスターサバイバル イベントカレンダー｜新キャラ実装日・パックValue | Clash of Critters Event Calendar">
-<meta name="twitter:description" content="モンスターサバイバル（Clash of Critters）のイベントカレンダー。開催中イベントのローテーション、次回新キャラ（新タタ）実装日、課金パックのValue%ランキングを掲載。隔週水曜更新。">
+<meta name="twitter:description" content="モンスターサバイバル（Clash of Critters）のイベントカレンダー。開催中イベントのローテーション、次回新キャラ（新タタ）実装日と実装履歴、公式ギフトコード、課金パックのValue%ランキングを掲載。隔週水曜更新。">
 <style>
   :root {
     --bg: #f5f5f7; --card: #ffffff; --text: #1d1d1f; --sub: #6e6e73; --faint: #86868b;
@@ -202,6 +203,29 @@
   .rubyic { width: 15px; height: 15px; vertical-align: -2px; margin-right: 3px; }
   .recpack .rp-stat { display: flex; align-items: baseline; gap: 8px; margin-top: 5px; }
   .rp-lab { font-size: 11px; color: var(--faint); font-weight: 700; letter-spacing: .03em; flex: none; min-width: 54px; }
+  /* ===== gift codes / release history / materials ===== */
+  .codelist { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+  .coderow { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; background: var(--buffrow); border-radius: 12px; padding: 10px 12px; }
+  .coderow .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 16px; font-weight: 700; letter-spacing: .02em; }
+  .codetag { font-size: 11px; font-weight: 700; border-radius: 999px; padding: 2px 9px; color: #fff; background: #248a3d; white-space: nowrap; }
+  .codetag.ended { background: #8e8e93; }
+  .copybtn { margin-left: auto; border: 0; background: var(--filter-on-bg); color: var(--filter-on-text); border-radius: 999px; padding: 7px 16px; font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit; min-height: 38px; }
+  .coderow .cmeta { width: 100%; font-size: 12.5px; color: var(--sub); line-height: 1.5; }
+  .histlist { display: flex; flex-direction: column; margin-top: 6px; }
+  .histrow { display: flex; align-items: center; gap: 12px; padding: 10px 2px; border-bottom: 1px solid var(--row-line); }
+  .histrow:last-child { border-bottom: 0; }
+  .histrow img { width: 44px; height: 44px; border-radius: 10px; object-fit: cover; background: var(--buff-img-bg); flex: none; }
+  .histrow .hdate { font-size: 12.5px; color: var(--sub); white-space: nowrap; margin-right: 8px; }
+  .histrow .hname { font-weight: 700; font-size: 15px; }
+  .histrow .hver { font-size: 11.5px; color: var(--faint); margin-left: 6px; white-space: nowrap; }
+  .histrow .hnote { font-size: 12.5px; color: var(--sub); line-height: 1.5; }
+  .matlist { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+  .matrow { background: var(--buffrow); border-radius: 12px; padding: 12px 14px; }
+  .matrow .mname { font-size: 15.5px; font-weight: 700; }
+  .matrow .mev { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .matrow .mchars { margin-top: 8px; font-size: 12.5px; color: var(--sub); line-height: 1.6; }
+  .evchip { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 3px 11px; font-size: 12px; font-weight: 700; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.25); }
+  .evchip .evwhen { font-size: 11.5px; font-weight: 400; opacity: .95; }
   /* ===== responsive: tablet ===== */
   @media (max-width: 900px) {
     .evogrid { grid-template-columns: repeat(2, 1fr); }
@@ -372,6 +396,33 @@
     </div>
   </details>
 
+  <details class="acc" id="acc-codes">
+    <summary><span id="t-codes">ギフトコード一覧</span><span class="chev">▾</span></summary>
+    <div class="accbody">
+      <p class="intro" id="t-codesintro">モンスターサバイバル（モンサバ）の公式ギフトコード一覧です。コードはタップでコピーできます。コードは予告なく終了する場合があるため、お早めにご利用ください。</p>
+      <div class="codelist" id="codelist"></div>
+      <p class="intro" id="t-codeshowto">入力方法：ホーム画面右下の「フレンド／ソーシャル」→ 右上の歯車（設定）→「ギフトコード」を選び、コードを入力して「OK」をタップします。</p>
+      <p class="fxnote" id="t-codesnote">掲載は公式から配布されたコードのみです。有効期限が公表されていないものは「期限不明」としています。</p>
+    </div>
+  </details>
+
+  <details class="acc" id="acc-history">
+    <summary><span id="t-history">新キャラ・アップデート履歴</span><span class="chev">▾</span></summary>
+    <div class="accbody">
+      <p class="intro" id="t-historyintro">モンスターサバイバル（モンサバ）の新タタ（新キャラ）実装履歴です。新キャラは隔週水曜日に実装されます。過去の実装日とバージョンをまとめています。</p>
+      <div class="histlist" id="histlist"></div>
+    </div>
+  </details>
+
+  <details class="acc" id="acc-materials">
+    <summary><span id="t-materials">素材の逆引き（入手イベント）</span><span class="chev">▾</span></summary>
+    <div class="accbody">
+      <p class="intro" id="t-materialsintro">進化素材ごとに、必要なタタと、そのタタが進化できるイベント・次回開催日をまとめました。モンサバの素材集めの計画にご利用ください。</p>
+      <div class="matlist" id="matlist"></div>
+      <p class="fxnote" id="t-materialsnote">※おすすめ進化（T3）にもとづく一覧です。T4進化の素材は確認が取れたものだけを今後追加します。</p>
+    </div>
+  </details>
+
   <!-- AD SLOT 2: paste your ad network tag here (e.g. AdSense / AdMax) -->
   <div class="ad-slot" id="ad-slot-2"></div>
 
@@ -415,6 +466,45 @@ const NEW_CHARACTERS = [
   { date: "2026-12-16", name: null, icon: null },
   { date: "2026-12-30", name: null, icon: null }
 ];
+
+/* Gift codes: only codes distributed through official channels.
+   date: distribution date (null = unknown). rewards: {ja,en,ru,zh} or null = check in game.
+   ended: true = confirmed expired. Expiry is otherwise unknown (not officially announced). */
+const GIFT_CODES = [
+  { code: "tatamoon", date: null, ended: false, rewards: { ja: "ビー玉×20 / アメ×1,800 / 銀レンガ×15 / 金レンガ×3 / 青カプセル×1 / 青弁当箱×1 / クッキー×1", en: "Pinballs ×20 / Candy ×1,800 / Silver Bricks ×15 / Gold Bricks ×3 / Blue Capsule ×1 / Blue Bento Box ×1 / Cookie ×1", ru: "Пинболы ×20 / Конфеты ×1 800 / Серебряные кирпичи ×15 / Золотые кирпичи ×3 / Синяя капсула ×1 / Синяя коробка бенто ×1 / Печенье ×1", zh: "弹珠×20 / 糖果×1,800 / 银砖×15 / 金砖×3 / 蓝色胶囊×1 / 蓝色便当盒×1 / 饼干×1" } },
+  { code: "tatatata", date: "2026-10-01", ended: false, rewards: null },
+  { code: "openfesta26", date: "2026-09-04", ended: false, rewards: { ja: "アメ×3,000 / カプセル×1 / 青ショップチケット×5", en: "Candy ×3,000 / Tatari Capsule ×1 / Blue Shop Tickets ×5", ru: "Конфеты ×3 000 / Капсула Татари ×1 / Синие билеты магазина ×5", zh: "糖果×3,000 / 塔塔胶囊×1 / 蓝色商店票×5" } },
+  { code: "openfestb26", date: "2026-09-04", ended: false, rewards: { ja: "アメ×1,000 / 青ショップチケット / クッキー×1", en: "Candy ×1,000 / Blue Shop Tickets / Cookie ×1", ru: "Конфеты ×1 000 / Синие билеты магазина / Печенье ×1", zh: "糖果×1,000 / 蓝色商店票 / 饼干×1" } },
+  { code: "openfestc26", date: "2026-09-04", ended: false, rewards: { ja: "アメ×1,000 / 青ショップチケット / クッキー×1", en: "Candy ×1,000 / Blue Shop Tickets / Cookie ×1", ru: "Конфеты ×1 000 / Синие билеты магазина / Печенье ×1", zh: "糖果×1,000 / 蓝色商店票 / 饼干×1" } },
+  { code: "ttukkapet26", date: "2026-09-04", ended: false, rewards: null },
+  { code: "welcome2026", date: null, ended: false, rewards: { ja: "アメ×2,000 / 青弁当箱×1 / ビー玉×60 / 銀レンガ×100 / カプセル×1", en: "Candy ×2,000 / Blue Bento Box ×1 / Pinballs ×60 / Silver Bricks ×100 / Capsule ×1", ru: "Конфеты ×2 000 / Синяя коробка бенто ×1 / Пинболы ×60 / Серебряные кирпичи ×100 / Капсула ×1", zh: "糖果×2,000 / 蓝色便当盒×1 / 弹珠×60 / 银砖×100 / 胶囊×1" } },
+  { code: "Welcomegift", date: null, ended: false, rewards: { ja: "ビー玉×100 / カプセル×6", en: "Pinballs ×100 / Capsules ×6", ru: "Пинболы ×100 / Капсулы ×6", zh: "弹珠×100 / 胶囊×6" } },
+  { code: "Weeklygift", date: null, ended: false, rewards: { ja: "ビー玉×50 / カプセル×3", en: "Pinballs ×50 / Capsules ×3", ru: "Пинболы ×50 / Капсулы ×3", zh: "弹珠×50 / 胶囊×3" } },
+  { code: "hellotatari", date: null, ended: false, rewards: { ja: "ビー玉×100 / アメ×4,000 / カプセル×3", en: "Pinballs ×100 / Candy ×4,000 / Capsules ×3", ru: "Пинболы ×100 / Конфеты ×4 000 / Капсулы ×3", zh: "弹珠×100 / 糖果×4,000 / 胶囊×3" } },
+  { code: "goonbug", date: null, ended: false, rewards: { ja: "グリンビィ×1 / アメ×4,000 / 青弁当箱×1", en: "Goonbug ×1 / Candy ×4,000 / Blue Bento Box ×1", ru: "Татари Goonbug ×1 / Конфеты ×4 000 / Синяя коробка бенто ×1", zh: "限定塔塔×1 / 糖果×4,000 / 蓝色便当盒×1" } },
+  { code: "tata1031", date: "2026-10-31", ended: true, rewards: null }
+];
+
+/* Release history (newest first). The update watch appends one entry per release.
+   name: {ja, en?} — languages without a confirmed name fall back to ja. version: null = unconfirmed. */
+const RELEASE_HISTORY = [
+  { date: "2026-12-02", version: null, name: { ja: "パピツ", en: "Sharpup" }, icon: null, line: "パピツ → ワンピツ → ペンシロング" },
+  { date: "2026-11-19", version: "0.52.1", name: { ja: "ヒココ" }, icon: "https://monster-survival.com/assets/tata-wiki/hikoko/t1-512.webp", line: "ヒココ → ヒコケコ → ヒコケコッコ → フェニコケコッコ" },
+  { date: "2026-11-05", version: "0.51.1", name: { ja: "ビバボ" }, icon: "https://monster-survival.com/assets/tata-wiki/bibabo/t1-512.webp", line: "ビバボ → デンキゲシ → ボルティース → ビバントクロー" },
+  { date: "2026-10-22", version: "0.50.1", name: { ja: "シャイプ" }, icon: "https://monster-survival.com/assets/tata-wiki/shaipu/t1-512.webp", line: "シャイプ → プランキー → バナコング → バナナリアン" },
+  { date: "2026-10-07", version: "0.49.1", name: { ja: "サトリッサム", en: "Popa" }, icon: "https://monster-survival.com/assets/tata-provided/satorissamu/t1-512.webp", line: null }
+];
+
+/* Evolution materials (T3). The reverse index is built at runtime from EVO t3 data. */
+const MATERIALS = [
+  { key: "skate", names: { ja: "スケートボード", en: "Skateboards", ru: "Скейтборды", zh: "滑板" } },
+  { key: "rod", names: { ja: "釣竿", en: "Fishing Rods", ru: "Удочки", zh: "鱼竿" } },
+  { key: "ammo", names: { ja: "弾薬", en: "Ammo", ru: "Боеприпасы", zh: "弹药" } },
+  { key: "torch", names: { ja: "たいまつ", en: "Torches", ru: "Факелы", zh: "火把" } },
+  { key: "fert", names: { ja: "肥料", en: "Fertilizer", ru: "Удобрение", zh: "肥料" } },
+  { key: "treasure", names: { ja: "オタカラ", en: "Treasures", ru: "Сокровища", zh: "宝物" } }
+];
+const MAT_KEY = { "スケートボード": "skate", "釣竿": "rod", "弾薬": "ammo", "たいまつ": "torch", "肥料": "fert", "オタカラ": "treasure" };
 
 const BUFF_ICONS = {
   "弁当2倍": "https://img.atwiki.jp/monstersurvival/attach/83/973/%E9%9D%92%E5%BC%81%E5%BD%93%E7%AE%B1.webp",
@@ -559,6 +649,46 @@ const I18N3 = {
     rubyNote:"红宝石数量按官方商店的标准汇率换算（$1 = 100 红宝石，不含 +5% 等赠送）。" }
 };
 Object.keys(I18N3).forEach(k => Object.assign(I18N[k], I18N3[k]));
+/* Strings for gift codes / release history / materials lookup (added 2026-12-02) */
+const I18N4 = {
+  ja: { codes:"ギフトコード一覧", codesIntro:"モンスターサバイバル（モンサバ）の公式ギフトコード一覧です。コードはタップでコピーできます。コードは予告なく終了する場合があるため、お早めにご利用ください。",
+    codesHowto:"入力方法：ホーム画面右下の「フレンド／ソーシャル」→ 右上の歯車（設定）→「ギフトコード」を選び、コードを入力して「OK」をタップします。",
+    codesNote:"掲載は公式から配布されたコードのみです。有効期限が公表されていないものは「期限不明」としています。",
+    distributed:(d)=>"配布： "+d, distUnknown:"配布日不明", expiryUnknown:"期限不明", rewards:"報酬", checkInGame:"報酬はゲーム内で確認", copy:"コピー", copied:"コピーしました", ended:"終了",
+    history:"新キャラ・アップデート履歴", historyIntro:"モンスターサバイバル（モンサバ）の新タタ（新キャラ）実装履歴です。新キャラは隔週水曜日に実装されます。過去の実装日とバージョンをまとめています。",
+    version:"バージョン", checking:"名前確認中",
+    materials:"素材の逆引き（入手イベント）", materialsIntro:"進化素材ごとに、必要なタタと、そのタタが進化できるイベント・次回開催日をまとめました。モンサバの素材集めの計画にご利用ください。",
+    materialsNote:"※おすすめ進化（T3）にもとづく一覧です。T4進化の素材は確認が取れたものだけを今後追加します。",
+    neededBy:"必要なタタ", nextRun:(s,e)=>"次回： "+s+" 〜 "+e, ongoingNow:"開催中" },
+  en: { codes:"Gift Codes", codesIntro:"Official gift codes for Monster Survival (Clash of Critters). Tap the copy button to copy a code. Codes may end without notice, so redeem them early.",
+    codesHowto:"How to redeem: Friends / Social (bottom right of the home screen) → gear icon (Settings) → “Gift Code”, enter the code and tap OK.",
+    codesNote:"Only codes distributed through official channels are listed. Codes whose expiry has not been announced are marked “Expiry unknown”.",
+    distributed:(d)=>"Released: "+d, distUnknown:"Release date unknown", expiryUnknown:"Expiry unknown", rewards:"Rewards", checkInGame:"Check rewards in game", copy:"Copy", copied:"Copied", ended:"Ended",
+    history:"New Character & Update History", historyIntro:"Release history of new Tatari (new characters) in Monster Survival (Clash of Critters). New characters launch every other Wednesday; past release dates and versions are listed here.",
+    version:"Version", checking:"Name being confirmed",
+    materials:"Materials Lookup (Where to Get Them)", materialsIntro:"For each evolution material: the Tatari that need it, the events where they can evolve, and the next dates of those events. Plan your Monster Survival material farming.",
+    materialsNote:"* Based on the recommended T3 evolutions. T4 materials will be added only once verified.",
+    neededBy:"Needed by", nextRun:(s,e)=>"Next: "+s+" – "+e, ongoingNow:"Ongoing now" },
+  ru: { codes:"Промокоды (гифт-коды)", codesIntro:"Официальные промокоды Monster Survival (Clash of Critters). Нажмите кнопку, чтобы скопировать код. Коды могут перестать действовать без предупреждения — активируйте их заранее.",
+    codesHowto:"Как активировать: «Друзья / Соцсети» (внизу справа на главном экране) → шестерёнка (Настройки) → «Промокод», введите код и нажмите OK.",
+    codesNote:"Здесь только коды из официальных каналов. Коды, срок действия которых не объявлен, помечены как «Срок неизвестен».",
+    distributed:(d)=>"Выпущен: "+d, distUnknown:"Дата выпуска неизвестна", expiryUnknown:"Срок неизвестен", rewards:"Награды", checkInGame:"Награды — в игре", copy:"Копировать", copied:"Скопировано", ended:"Завершён",
+    history:"История новых персонажей и обновлений", historyIntro:"История выхода новых Татари (новых персонажей) в Monster Survival (Clash of Critters). Новые персонажи выходят раз в две недели по средам; ниже — даты и версии прошлых выходов.",
+    version:"Версия", checking:"Имя уточняется",
+    materials:"Материалы: где получить", materialsIntro:"По каждому материалу эволюции: какие Татари его требуют, в каких событиях они эволюционируют и когда эти события будут в следующий раз.",
+    materialsNote:"* Список основан на рекомендуемых эволюциях T3. Материалы T4 будут добавлены только после проверки.",
+    neededBy:"Нужен для", nextRun:(s,e)=>"Далее: "+s+" – "+e, ongoingNow:"Идёт сейчас" },
+  zh: { codes:"礼包码（兑换码）一览", codesIntro:"怪物生存（Clash of Critters）官方礼包码一览。点击复制按钮即可复制代码。代码可能随时失效，请尽早兑换。",
+    codesHowto:"兑换方法：主画面右下「好友/社交」→ 右上齿轮（设置）→「礼包码」，输入代码后点击「OK」。",
+    codesNote:"本站仅刊登官方渠道发放的代码。未公布有效期限的代码标注为「期限不明」。",
+    distributed:(d)=>"发放： "+d, distUnknown:"发放日期不明", expiryUnknown:"期限不明", rewards:"奖励", checkInGame:"奖励请在游戏内确认", copy:"复制", copied:"已复制", ended:"已结束",
+    history:"新角色・更新历史", historyIntro:"怪物生存（Clash of Critters）新塔塔（新角色）的上线历史。新角色隔周周三上线，这里汇总了过去的上线日期与版本。",
+    version:"版本", checking:"名称确认中",
+    materials:"素材反查（获取活动）", materialsIntro:"按进化素材整理：需要该素材的塔塔、可以进化的活动，以及这些活动的下次举办日期。方便规划素材收集。",
+    materialsNote:"※基于推荐进化（T3）整理。T4进化素材将在确认后追加。",
+    neededBy:"需要的塔塔", nextRun:(s,e)=>"下次： "+s+" 〜 "+e, ongoingNow:"正在举办" }
+};
+Object.keys(I18N4).forEach(k => Object.assign(I18N[k], I18N4[k]));
 
 const LINKS = [
   ["Official Site", "cc.farlightgames.com", "https://cc.farlightgames.com"],
@@ -614,6 +744,9 @@ function renderStatic() {
   $("linklist").innerHTML = LINKS.map(l => '<a href="'+l[2]+'" target="_blank" rel="noopener">'+l[0]+'<span>'+l[1]+'</span></a>').join("");
   if ($("typefilter").options.length) $("typefilter").options[0].text = t.typeAll;
   $("t-recpacks").textContent = t.recTitle;
+  $("t-codes").textContent = t.codes; $("t-codesintro").textContent = t.codesIntro; $("t-codeshowto").textContent = t.codesHowto; $("t-codesnote").textContent = t.codesNote;
+  $("t-history").textContent = t.history; $("t-historyintro").textContent = t.historyIntro;
+  $("t-materials").textContent = t.materials; $("t-materialsintro").textContent = t.materialsIntro; $("t-materialsnote").textContent = t.materialsNote;
   $("packsearch").placeholder = t.searchPh;
   $("fxnote").textContent = t.fxNote + " " + t.rubyNote;
   renderExplain();
@@ -932,7 +1065,77 @@ function renderExplain() {
   };
   $("explain").innerHTML = ex[lang];
 }
-function renderAll() { renderStatic(); renderStatus(); renderRecPacks(); renderCalendar(); renderBuffNote(); renderEvo(); renderPacks(); }
+/* ============ GIFT CODES / RELEASE HISTORY / MATERIALS ============ */
+function fmtShort(key) { const p = key.split("-").map(Number); const t = I18N[lang]; if (lang === "ja" || lang === "zh") return p[1] + "月" + p[2] + "日"; if (lang === "en") return t.months[p[1]-1] + " " + p[2]; return p[2] + " " + t.months[p[1]-1]; }
+function renderCodes() {
+  const t = I18N[lang];
+  $("codelist").innerHTML = GIFT_CODES.map(c => {
+    const meta = [c.date ? t.distributed(fmtDate(c.date)) : t.distUnknown];
+    meta.push(c.rewards ? (t.rewards + ": " + (c.rewards[lang] || c.rewards.ja)) : t.checkInGame);
+    return '<div class="coderow"><span class="code">' + c.code + '</span>'
+      + '<span class="codetag' + (c.ended ? " ended" : "") + '">' + (c.ended ? t.ended : t.expiryUnknown) + '</span>'
+      + '<button class="copybtn" data-code="' + c.code + '">' + t.copy + '</button>'
+      + '<div class="cmeta">' + meta.join(" ・ ") + '</div></div>';
+  }).join("");
+  document.querySelectorAll(".copybtn").forEach(b => b.addEventListener("click", () => {
+    const code = b.dataset.code;
+    const done = () => { const old = I18N[lang].copy; b.textContent = I18N[lang].copied; setTimeout(() => { b.textContent = old; }, 1600); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(done, done);
+    else { const ta = document.createElement("textarea"); ta.value = code; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); } catch (e) {} document.body.removeChild(ta); done(); }
+  }));
+}
+function renderHistory() {
+  const t = I18N[lang];
+  $("histlist").innerHTML = RELEASE_HISTORY.map(h => {
+    const nm = h.name ? (h.name[lang] || h.name.ja) : t.checking;
+    const icon = h.icon ? '<img src="' + h.icon + '" alt="" loading="lazy" onerror="this.style.display=\'none\'">' : "";
+    const ver = h.version ? '<span class="hver">' + t.version + " " + h.version + '</span>' : "";
+    const line = h.line ? '<div class="hnote">' + h.line + '</div>' : "";
+    return '<div class="histrow">' + icon + '<div><div><span class="hdate">' + fmtDate(h.date) + '</span><span class="hname">' + nm + '</span>' + ver + '</div>' + line + '</div></div>';
+  }).join("");
+}
+function nextEventRun(evKey) {
+  const today = todayJST();
+  let k = today;
+  for (let i = 0; i < 21; i++) {
+    const me = mainEvent(k);
+    if (me.key === evKey) {
+      const s = new Date(parseKey(k) - (me.day - 1) * DAY);
+      const sk = dkey(s.getUTCFullYear(), s.getUTCMonth() + 1, s.getUTCDate());
+      const e = new Date(parseKey(sk) + 2 * DAY);
+      const ek = dkey(e.getUTCFullYear(), e.getUTCMonth() + 1, e.getUTCDate());
+      return { start: sk, end: ek, ongoing: diffDays(today, sk) >= 0 && diffDays(ek, today) >= 0 };
+    }
+    const nx = new Date(parseKey(k) + DAY); k = dkey(nx.getUTCFullYear(), nx.getUTCMonth() + 1, nx.getUTCDate());
+  }
+  return null;
+}
+function renderMaterials() {
+  const t = I18N[lang];
+  const idx = {};
+  Object.keys(EVO).forEach(evKey => {
+    (EVO[evKey].t3 || []).forEach(c => {
+      c[1].split("/").forEach(mn => {
+        const mk = MAT_KEY[mn]; if (!mk) return;
+        if (!idx[mk]) idx[mk] = { chars: {}, evs: {} };
+        if (!idx[mk].chars[c[0]]) idx[mk].chars[c[0]] = {};
+        idx[mk].chars[c[0]][evKey] = true; idx[mk].evs[evKey] = true;
+      });
+    });
+  });
+  $("matlist").innerHTML = MATERIALS.filter(m => idx[m.key]).map(m => {
+    const d = idx[m.key];
+    const chips = Object.keys(d.evs).map(ek => {
+      const run = nextEventRun(ek);
+      const when = run ? (run.ongoing ? (t.ongoingNow + " 〜" + fmtShort(run.end)) : t.nextRun(fmtShort(run.start), fmtShort(run.end))) : "";
+      return '<span class="evchip" style="background:' + EV[ek].color + '">' + evName(ek) + (when ? '<span class="evwhen">' + when + '</span>' : "") + '</span>';
+    }).join("");
+    const chars = Object.keys(d.chars).map(ja => charName(ja)).join(", ");
+    return '<div class="matrow"><div class="mname">' + (m.names[lang] || m.names.ja) + '</div><div class="mev">' + chips + '</div>'
+      + '<div class="mchars">' + t.neededBy + ": " + chars + '</div></div>';
+  }).join("");
+}
+function renderAll() { renderStatic(); renderStatus(); renderRecPacks(); renderCalendar(); renderBuffNote(); renderEvo(); renderPacks(); renderCodes(); renderHistory(); renderMaterials(); }
 
 /* ============ EVENTS ============ */
 $("tzseg").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; tz = b.dataset.tz; document.querySelectorAll("#tzseg button").forEach(x => x.classList.toggle("on", x === b)); renderStatus(); renderRecPacks(); });
