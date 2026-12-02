@@ -2,10 +2,14 @@
 
 非公式ファンサイト。イベントローテーションカレンダー、おすすめ進化、課金パック Value % 一覧を1ページにまとめた静的サイトです。
 
+## 公開サイト
+
+**https://myaomya.github.io/clash-of-critters-event-calendar/**
+
 ## 公開方法（GitHub Pages）
 
 1. GitHub で新しいリポジトリを作成する（例: `monster-survival-calendar`）。
-2. このフォルダの中身（`index.html` / `README.md` / `BUILD_NOTES.md` / `.nojekyll`）をリポジトリ直下にアップロードする。
+2. このフォルダの中身（`index.html` / `README.md` / `BUILD_NOTES.md` / `.nojekyll` / `robots.txt` / `sitemap.xml`）をリポジトリ直下にアップロードする。
 3. リポジトリの Settings → Pages で、Source を「Deploy from a branch」、Branch を `main` / `(root)` に設定する。
 4. 数分後に `https://<ユーザー名>.github.io/<リポジトリ名>/` で公開される。
 

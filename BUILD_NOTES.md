@@ -94,3 +94,15 @@ AI生成UIにありがちな問題の9ポイント基準で全画面を点検し
 - 4言語すべての rubyNote から「データの換算値と一致する」旨のくだりを削除し、「公式ストアの通常レート（$1 = ルビー100個、ボーナス分を除く）に基づく」という趣旨のみに書き換えた。
 - サイト内（index.html 全文）を再スイープし、データの参照元への言及は rubyNote の4件のみで、除去後に残存ゼロを確認（特定の外部データの名称やそのリンクは従来どおり無し）。fxNote・Value解説・リンク集には参照元への言及なし。
 - 検証：4言語×TZ描画ハーネスで FAILURES なし、データ不変（PACKS 116 / NEW_TATARI_PACKS 6 / NEW_CHARACTERS 3 / CHARS 70）。
+
+## 2026-12-02 追記：SEO P0（土台整備）
+
+SEO_PLAN.md の P0 のうち Muse 側で完結する項目を実装。公開（GitHub 反映）はユーザーの「反映して」待ち。
+
+- **title 変更**：「モンスターサバイバル イベントカレンダー｜新キャラ実装日・パックValue | Clash of Critters Event Calendar」（日本語検索語を前半、ブランド英名を後半）。画面表示のブランド／H1 は JS 側の文言のままで不変。
+- **meta 追加**：description（日本語。検索語＋「隔週水曜更新」を含む文面）、canonical（https://myaomya.github.io/clash-of-critters-event-calendar/）、OGP（og:type=website / og:site_name / og:title / og:description / og:url / og:locale=ja_JP）、twitter:card=summary ほか twitter:title/description。**og:image は 1200×630 の画像アセットが未用意のため今回は見送り**（アセットを用意したら絶対URLで追加する）。
+- **robots.txt / sitemap.xml をルートに新規配置**。robots.txt は全許可＋Sitemap 行。sitemap.xml はトップURL 1件＋lastmod。lastmod は実更新日に合わせる運用とし、今回は 2026-12-02。今後のデータ更新時は sitemap の lastmod も同じ日に書き換えること（更新していないのに書き換えるのは厳禁＝鮮度偽装）。
+- **静的テキストセクション「このサイトについて」（#acc-about）を追加**：リンク集アコーディオンの下・フッターの上に置く通常の静的HTML（noscript ではない、JS の描画対象外、既定は閉じたアコーディオンで既存レイアウトに同化）。内容は日本語で、イベントローテーション（メイン6種・3日周期：ラフトレース→遺跡探索→ゾンビ包囲戦→魔法の農場→釣り大会→お宝探し／サブ4種・3日周期：餌付け→貯金箱→フェス→ルーレット／バフは月曜始まり3週サイクル A・B・C）、新キャラ実装サイクル（隔週水曜18:00頃、次回 2026-12-16・その次 12-30。曜日は水曜で実在確認済み、NEW_CHARACTERS のデータと一致）、パック Value % の計算式と見方（116種＋新タタ6種、$1＝100ルビー、基準パック100%、最高は Deepsea Dive Pass 970%、イベント素材等は計算対象外）、おすすめ進化の説明。数値・日付はすべて index.html 内データと照合済み。言語切替の対象外（初期表示＝日本語の静的本文として固定するのが SEO 上の意図）。
+- **README.md**：冒頭に公開サイトURL（https://myaomya.github.io/clash-of-critters-event-calendar/）の節を追加し、公開手順のファイル一覧に robots.txt / sitemap.xml を追記。
+- **未実施（ユーザー操作が必要）**：Google Search Console 登録＋インデックスリクエスト（手順は SEO_PLAN.md §4.3。所有権確認タグが発行されたら head に埋め込む）。
+- **検証**：head 内の title / description / canonical は各1件のみ（重複なし）、details/summary タグ開閉一致（5組）、HTML パーサーでタグ不整合なし、メインスクリプト node --check OK、データ不変（NEW_CHARACTERS 3件）。JS は acc-cal / acc-rec の ID 参照のみで、新設 #acc-about には干渉しないことを確認。

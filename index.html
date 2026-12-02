@@ -4,7 +4,18 @@
 <script>(function(){try{var t=localStorage.getItem("ms-theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Clash of Critters Event Calendar | イベント・新キャラ カレンダー</title>
+<title>モンスターサバイバル イベントカレンダー｜新キャラ実装日・パックValue | Clash of Critters Event Calendar</title>
+<meta name="description" content="モンスターサバイバル（Clash of Critters）のイベントカレンダー。開催中イベントのローテーション、次回新キャラ（新タタ）実装日、課金パックのValue%ランキングを掲載。隔週水曜更新。">
+<link rel="canonical" href="https://myaomya.github.io/clash-of-critters-event-calendar/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Clash of Critters Event Calendar">
+<meta property="og:title" content="モンスターサバイバル イベントカレンダー｜新キャラ実装日・パックValue | Clash of Critters Event Calendar">
+<meta property="og:description" content="モンスターサバイバル（Clash of Critters）のイベントカレンダー。開催中イベントのローテーション、次回新キャラ（新タタ）実装日、課金パックのValue%ランキングを掲載。隔週水曜更新。">
+<meta property="og:url" content="https://myaomya.github.io/clash-of-critters-event-calendar/">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="モンスターサバイバル イベントカレンダー｜新キャラ実装日・パックValue | Clash of Critters Event Calendar">
+<meta name="twitter:description" content="モンスターサバイバル（Clash of Critters）のイベントカレンダー。開催中イベントのローテーション、次回新キャラ（新タタ）実装日、課金パックのValue%ランキングを掲載。隔週水曜更新。">
 <style>
   :root {
     --bg: #f5f5f7; --card: #ffffff; --text: #1d1d1f; --sub: #6e6e73; --faint: #86868b;
@@ -177,6 +188,9 @@
   .acc[open] > summary .chev { transform: rotate(180deg); }
   .accbody { padding: 2px 20px 20px; }
   .accbody p.intro { color: var(--sub); font-size: 14px; margin-top: 8px; line-height: 1.6; }
+  .seotext h3 { font-size: 15.5px; margin: 16px 0 6px; color: var(--text); }
+  .seotext h3:first-child { margin-top: 6px; }
+  .seotext p { color: var(--sub); font-size: 14px; line-height: 1.7; margin: 0 0 8px; }
   .acc .panel { box-shadow: none; border-radius: 0; padding: 2px 0 6px; }
   /* ===== pack controls: labels + sort chips ===== */
   .ctrllabel { font-size: 12px; font-weight: 700; color: var(--sub); letter-spacing: .03em; flex: none; }
@@ -365,6 +379,22 @@
     <summary><span id="t-links"></span><span class="chev">▾</span></summary>
     <div class="accbody">
       <div class="links" id="linklist"></div>
+    </div>
+  </details>
+
+  <details class="acc" id="acc-about">
+    <summary><span>このサイトについて</span><span class="chev">▾</span></summary>
+    <div class="accbody seotext">
+      <h3>モンスターサバイバル イベントカレンダー</h3>
+      <p>モンスターサバイバル（Clash of Critters）の非公式イベントカレンダーです。今日開催中のイベントと今後のローテーション、新キャラ（新タタ）の実装日、課金パックの Value % ランキング、イベントごとのおすすめ進化を1ページで確認できます。表示は日本語・English・Русский・中文の4言語、時刻は JST／UTC の切り替えに対応しています。</p>
+      <h3>イベントのローテーションと順番</h3>
+      <p>メインイベントは3日ごとに切り替わり、ラフトレース → 遺跡探索 → ゾンビ包囲戦 → 魔法の農場 → 釣り大会 → お宝探し の6種類がこの順番で繰り返されます。同時に開催されるサブイベント（課金イベント）も3日ごとの切り替えで、餌付け → 貯金箱 → フェス → ルーレット の4種類のローテーションです。週替わりバフは月曜始まりの3週サイクルで、A週＝弁当2倍＆与ダメージ増加、B週＝ピカピカ2倍＆ボスダメージ増加、C週＝餌付け2倍＆ドリンク割引 が順に巡ります。</p>
+      <h3>新キャラ（新タタ）の実装日</h3>
+      <p>新キャラ（新タタ）は隔週水曜日の18:00ごろ（JST）に実装されます。次回の実装予定日は2026年12月16日（水）、その次は12月30日（水）です。カレンダー上では実装日に NEW マークが表示されます。</p>
+      <h3>課金パックの Value % の見方</h3>
+      <p>課金パックは全116種と、新タタパック6種を掲載しています。各パックのお得度は Value % で表し、Value % ＝ Σ（資源の数量 × ジェム単価）÷ パック価格（ジェム換算）× 100 で計算します。換算レートは公式ストアの通常レートに合わせた $1 ＝ 100ルビーで、基準パック（Standard Pack）を 100% とした相対指標です。数値が大きいほどお得で、現在の最高は Deepsea Dive Pass の 970% です。イベント素材や Candy などは計算に含まれないため、イベント系パックの % は実際のお得度より低めに表示されます。</p>
+      <h3>おすすめ進化</h3>
+      <p>カレンダーの日付を選ぶと、その日に開催中のイベントで進化できるおすすめのタタ（T3／T4）の一覧に切り替わります。進化に必要な素材と、T4進化の試練条件もあわせて確認できます。</p>
     </div>
   </details>
 
