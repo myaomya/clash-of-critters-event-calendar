@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<script>(function(){try{var t=localStorage.getItem("ms-theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>イベント・新キャラ カレンダー | モンスターサバイバル / Clash of Critters</title>
+<style>
+  :root {
+    --bg: #f5f5f7; --card: #ffffff; --text: #1d1d1f; --sub: #6e6e73; --faint: #86868b;
+    --accent: #0071e3; --link: #0066cc;
+    --panel: #ffffff; --panel-text: #1d1d1f; --panel-head: #1d1d1f; --sched: #0066cc;
+    --line: #e5e5ea; --evo-line: #e5e5ea;
+    --th-bg: #f5f5f7; --th-text: #3a3a3c;
+    --cell: #ffffff; --cell-border: #e5e5ea; --cell-hover: #b9c8dd; --sel: #0071e3;
+    --today-bg: rgba(255, 209, 102, .25); --todaybadge: #a86e00; --evname: #c77400;
+    --subev: #6e6e73; --note-text: #3a3a3c;
+    --buffrow: #f5f5f7; --buff-img-bg: #ececf0;
+    --evocell: #f5f5f7; --evocell-border: #e5e5ea; --evo-mt: #48484a; --evo-tr: #6e6e73; --evo-head: #1d1d1f;
+    --t4: #e06565;
+    --pill-bg: #eef1f6; --pill-text: #1d1d1f;
+    --seg-track: #e9e9ec; --seg-on: #ffffff; --seg-text: #1d1d1f; --seg-on-text: #1d1d1f;
+    --navbtn-bg: #eef1f6; --navbtn-text: #1d1d1f;
+    --filter-border: #0071e3; --filter-text: #0066cc; --filter-on-bg: #0071e3; --filter-on-text: #ffffff;
+    --input-bg: #f5f5f7; --input-border: #d2d2d7;
+    --th-line: #e8e8ed; --row-line: #f0f0f3;
+    --val-hot: #d70015; --val-good: #248a3d; --val-low: #6e6e73;
+    --evbadge-bg: #eef4ff; --evbadge-text: #2456a6;
+    --explain-bg: #f5f5f7; --code-bg: #ffffff; --code-border: #e8e8ed; --expl-cell-bg: #ffffff; --expl-border: #d2d2d7;
+    --linkcard-bg: #f5f5f7; --packcard-bg: #f5f5f7;
+    --shadow: 0 2px 12px rgba(0,0,0,.05); --panel-shadow: 0 4px 18px rgba(0,0,0,.06);
+  }
+  html[data-theme="dark"] {
+    --bg: #0d1830; --card: #1b365d; --text: #e8eef7; --sub: #a9b3c2; --faint: #8fa0b8;
+    --accent: #4da3ff; --link: #7ab8ff;
+    --panel: #1b365d; --panel-text: #e8eef7; --panel-head: #a0c4ff; --sched: #a0c4ff;
+    --line: #4b607f; --evo-line: #4b607f;
+    --th-bg: #152b4a; --th-text: #dbe7ff;
+    --cell: #233755; --cell-border: #233755; --cell-hover: #4b607f; --sel: #a0c4ff;
+    --today-bg: rgba(255, 209, 102, .14); --todaybadge: #ffd166; --evname: #ffd166;
+    --subev: #c9d8f2; --note-text: #c9d8f2;
+    --buffrow: #142845; --buff-img-bg: #2c4569;
+    --evocell: #2c4569; --evocell-border: #4b607f; --evo-mt: #c9d8f2; --evo-tr: #a9b3c2; --evo-head: #ffd166;
+    --t4: #ffadad;
+    --pill-bg: #3c5375; --pill-text: #ffffff;
+    --seg-track: #1f3350; --seg-on: #3c5375; --seg-text: #c9d8f2; --seg-on-text: #ffffff;
+    --navbtn-bg: #324a6d; --navbtn-text: #a0c4ff;
+    --filter-border: #3399ff; --filter-text: #a0c4ff; --filter-on-bg: #a0c4ff; --filter-on-text: #1b365d;
+    --input-bg: #233755; --input-border: #4b607f;
+    --th-line: #4b607f; --row-line: #2c4569;
+    --val-hot: #ff6961; --val-good: #30d158; --val-low: #a9b3c2;
+    --evbadge-bg: #324a6d; --evbadge-text: #a0c4ff;
+    --explain-bg: #16283f; --code-bg: #0f2038; --code-border: #4b607f; --expl-cell-bg: #1b365d; --expl-border: #4b607f;
+    --linkcard-bg: #233755; --packcard-bg: #233755;
+    --shadow: 0 2px 12px rgba(0,0,0,.35); --panel-shadow: 0 10px 30px rgba(0,0,0,.35);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Segoe UI", sans-serif; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; transition: background-color .25s ease, color .25s ease; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 28px 16px 56px; }
+  header.hero { text-align: center; padding: 18px 0 8px; }
+  header.hero h1 { font-size: 30px; font-weight: 700; letter-spacing: -0.01em; }
+  header.hero p { color: var(--sub); margin-top: 8px; font-size: 15px; }
+  .controls { display: flex; gap: 12px; justify-content: center; align-items: center; flex-wrap: wrap; margin: 18px 0 20px; }
+  .seg { display: inline-flex; background: var(--seg-track); border-radius: 999px; padding: 3px; }
+  .seg button { border: 0; background: transparent; padding: 7px 16px; border-radius: 999px; font-size: 14px; cursor: pointer; color: var(--seg-text); font-family: inherit; min-height: 38px; }
+  .seg button.on { background: var(--seg-on); color: var(--seg-on-text); box-shadow: 0 1px 4px rgba(0,0,0,.18); font-weight: 600; }
+  .themebtn { border: 0; background: var(--seg-track); color: var(--text); width: 40px; height: 40px; border-radius: 50%; font-size: 17px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin-bottom: 20px; }
+  .card { background: var(--card); border-radius: 18px; padding: 16px 18px; box-shadow: var(--shadow); }
+  .card .label { font-size: 12px; color: var(--sub); font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+  .card .big { font-size: 20px; font-weight: 700; margin-top: 6px; }
+  .card .sub { font-size: 13px; color: var(--sub); margin-top: 4px; line-height: 1.5; }
+  .panel { background: var(--panel); border-radius: 22px; padding: 22px 20px 26px; color: var(--panel-text); box-shadow: var(--panel-shadow); }
+  .panel h2 { color: var(--panel-head); font-size: 17px; font-weight: 700; }
+  .nowline { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 10px; font-size: 15px; }
+  .nowline .evname { color: var(--evname); font-weight: 700; font-size: 18px; }
+  .pill { background: var(--pill-bg); color: var(--pill-text); border-radius: 999px; padding: 4px 12px; font-size: 13px; }
+  .sched { color: var(--sched); margin-top: 16px; font-size: 15px; font-weight: 600; }
+  .monthnav { display: flex; align-items: center; justify-content: flex-end; gap: 14px; margin-top: 6px; }
+  .monthnav .m { font-size: 19px; font-weight: 700; color: var(--panel-text); }
+  .monthnav button { background: var(--navbtn-bg); color: var(--navbtn-text); border: 0; width: 40px; height: 40px; border-radius: 50%; font-size: 16px; cursor: pointer; }
+  table.cal { width: 100%; border-collapse: separate; border-spacing: 3px; margin-top: 8px; table-layout: fixed; }
+  table.cal th { background: var(--th-bg); color: var(--th-text); font-size: 13px; padding: 7px 0; border-radius: 8px; font-weight: 600; }
+  td.cell { background: var(--cell); border-radius: 10px; vertical-align: top; padding: 6px 5px 7px; height: 104px; cursor: pointer; border: 2px solid var(--cell-border); position: relative; }
+  td.cell:hover { border-color: var(--cell-hover); }
+  td.cell.today { border-color: #ffd166; border-width: 3px; background: var(--today-bg); }
+  td.cell.sel { border-color: var(--sel); border-width: 3px; }
+  td.cell.empty { background: transparent; border-color: transparent; cursor: default; }
+  .dnum { font-size: 13px; font-weight: 600; color: var(--panel-text); display: flex; align-items: center; gap: 5px; }
+  .newbadge { background: #ff3b30; color: #fff; font-size: 9px; font-weight: 800; border-radius: 5px; padding: 1px 5px; letter-spacing: .05em; }
+  .todaybadge { color: var(--todaybadge); font-size: 10px; font-weight: 700; }
+  .buffs { display: flex; gap: 4px; justify-content: center; margin: 4px 0 5px; min-height: 26px; }
+  .buffs img { width: 26px; height: 26px; border-radius: 6px; object-fit: cover; background: var(--buff-img-bg); }
+  .evbar { border-radius: 6px; color: #fff; font-size: 12px; font-weight: 700; text-align: center; padding: 3px 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 1px 2px rgba(0,0,0,.25); }
+  .subev { font-size: 11px; color: var(--subev); text-align: center; margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .buffnote { margin-top: 16px; font-size: 13px; color: var(--note-text); }
+  .buffrow { background: var(--buffrow); border-radius: 10px; padding: 8px 12px; margin-top: 8px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .buffrow .tag { border-radius: 999px; padding: 3px 11px; font-size: 12px; font-weight: 700; color: #fff; }
+  .tag.this { background: #8e8056; } .tag.prev { background: #4c6690; }
+  .buffrow img { width: 24px; height: 24px; border-radius: 6px; }
+  .buffrow .bname { color: var(--panel-text); font-size: 14px; }
+  /* evolution */
+  .evo { margin-top: 26px; border-top: 1px solid var(--evo-line); padding-top: 18px; }
+  .evo h3 { color: var(--evo-head); font-size: 17px; }
+  .evo .note { color: var(--sub); font-size: 12px; margin-top: 6px; }
+  .filters { display: flex; gap: 8px; margin: 14px 0 6px; flex-wrap: wrap; }
+  .filters button { background: transparent; border: 1.5px solid var(--filter-border); color: var(--filter-text); border-radius: 999px; padding: 6px 18px; font-size: 14px; cursor: pointer; font-family: inherit; min-height: 40px; }
+  .filters button.on { background: var(--filter-on-bg); color: var(--filter-on-text); font-weight: 700; border-color: var(--filter-on-bg); }
+  .tierhead { font-size: 16px; font-weight: 700; color: var(--panel-text); margin: 16px 0 10px; }
+  .tierhead .sq3 { color: #3399ff; } .tierhead .sq4 { color: var(--t4); }
+  .tierhead .scrollhint { font-size: 12px; color: var(--sub); font-weight: 400; }
+  .evogrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .evocell { background: var(--evocell); border: 1px solid var(--evocell-border); border-radius: 10px; padding: 8px; display: flex; gap: 8px; align-items: flex-start; min-height: 56px; }
+  .evocell img { width: 40px; height: 40px; border-radius: 8px; object-fit: cover; flex: none; background: var(--buff-img-bg); }
+  .evocell .nm { font-size: 13.5px; font-weight: 700; color: var(--panel-text); line-height: 1.3; }
+  .evocell .mt { font-size: 11.5px; color: var(--evo-mt); margin-top: 2px; line-height: 1.4; }
+  .evocell .tr { font-size: 11px; color: var(--evo-tr); margin-top: 2px; line-height: 1.4; }
+  .evoscroll { overflow-x: auto; padding-bottom: 6px; }
+  .evoscroll .evogrid { min-width: 640px; }
+  /* content sections */
+  section.light { background: var(--card); border-radius: 22px; padding: 24px 22px; margin-top: 22px; box-shadow: var(--shadow); }
+  section.light h2 { font-size: 21px; font-weight: 700; }
+  section.light p.intro { color: var(--sub); font-size: 14px; margin-top: 8px; line-height: 1.6; }
+  .packctrl { display: flex; gap: 10px; flex-wrap: wrap; margin: 16px 0 6px; align-items: center; }
+  .packctrl select { font-family: inherit; font-size: 14px; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--input-border); background: var(--input-bg); color: var(--text); min-height: 40px; }
+  .packctrl .cnt { color: var(--sub); font-size: 13px; }
+  .tablewrap { overflow-x: auto; }
+  table.packs { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 760px; }
+  table.packs th { text-align: left; color: var(--sub); font-size: 12px; padding: 10px 8px; border-bottom: 1px solid var(--th-line); white-space: nowrap; }
+  table.packs td { padding: 10px 8px; border-bottom: 1px solid var(--row-line); vertical-align: top; line-height: 1.5; color: var(--text); }
+  table.packs td.nm { font-weight: 600; }
+  .val { font-weight: 800; white-space: nowrap; }
+  .val.hot { color: var(--val-hot); } .val.good { color: var(--val-good); } .val.low { color: var(--val-low); }
+  .evbadge { display: inline-block; margin-top: 4px; background: var(--evbadge-bg); color: var(--evbadge-text); border-radius: 999px; padding: 2px 10px; font-size: 11.5px; font-weight: 700; text-decoration: none; cursor: pointer; }
+  .nt { font-size: 12px; color: var(--sub); }
+  .explain { background: var(--explain-bg); border-radius: 16px; padding: 18px; margin-top: 20px; font-size: 14px; line-height: 1.7; }
+  .explain h3 { font-size: 16px; margin-bottom: 8px; }
+  .explain code { background: var(--code-bg); border: 1px solid var(--code-border); color: var(--text); border-radius: 8px; padding: 8px 12px; display: block; margin: 10px 0; font-size: 13.5px; overflow-x: auto; white-space: nowrap; }
+  .explain table { border-collapse: collapse; margin: 10px 0; font-size: 13.5px; }
+  .explain table td, .explain table th { border: 1px solid var(--expl-border); padding: 5px 12px; background: var(--expl-cell-bg); }
+  .explain a { color: var(--link); }
+  .ad-slot { margin: 22px auto 0; min-height: 0; text-align: center; }
+  .links { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-top: 14px; }
+  .links a { display: block; background: var(--linkcard-bg); border-radius: 14px; padding: 14px 16px; color: var(--text); text-decoration: none; font-weight: 600; font-size: 14.5px; }
+  .links a span { display: block; color: var(--sub); font-weight: 400; font-size: 12.5px; margin-top: 3px; }
+  footer { text-align: center; color: var(--faint); font-size: 12px; margin-top: 30px; line-height: 1.7; }
+  footer a { color: var(--link); }
+  /* ===== responsive: tablet ===== */
+  @media (max-width: 900px) {
+    .evogrid { grid-template-columns: repeat(2, 1fr); }
+    .evoscroll .evogrid { min-width: 560px; }
+  }
+  /* ===== responsive: smartphone (<=640px) ===== */
+  @media (max-width: 640px) {
+    .wrap { padding: 20px 10px 44px; }
+    header.hero { padding: 10px 0 4px; }
+    header.hero h1 { font-size: 24px; }
+    header.hero p { font-size: 13.5px; }
+    .controls { gap: 8px; margin: 14px 0 16px; }
+    .seg button { padding: 8px 11px; font-size: 13px; min-height: 44px; }
+    #langseg button { padding: 8px 9px; }
+    .themebtn { width: 44px; height: 44px; }
+    .cards { gap: 10px; margin-bottom: 16px; }
+    .card { padding: 14px 16px; }
+    .card .big { font-size: 18px; }
+    .panel { padding: 16px 12px 20px; border-radius: 18px; }
+    .nowline { font-size: 14px; gap: 8px; }
+    .nowline .evname { font-size: 16px; }
+    .sched { font-size: 13.5px; }
+    .monthnav { gap: 10px; }
+    .monthnav .m { font-size: 17px; }
+    .monthnav button { width: 44px; height: 44px; }
+    td.cell { height: 96px; }
+    .filters button { min-height: 44px; padding: 8px 18px; }
+    .evocell img { width: 36px; height: 36px; }
+    section.light { padding: 18px 14px; border-radius: 18px; }
+    section.light h2 { font-size: 19px; }
+    .packctrl select { min-height: 44px; font-size: 13.5px; }
+    /* packs: table -> cards */
+    .tablewrap { overflow-x: visible; }
+    table.packs { min-width: 0; font-size: 13.5px; }
+    table.packs thead { display: none; }
+    table.packs, table.packs tbody, table.packs tr, table.packs td { display: block; width: 100%; }
+    table.packs tr { background: var(--packcard-bg); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; margin-bottom: 10px; }
+    table.packs td { border-bottom: 0; padding: 3px 0; }
+    table.packs td.nm { font-size: 14.5px; }
+    .explain { padding: 14px; }
+  }
+  /* ===== responsive: small smartphone (<=430px) ===== */
+  @media (max-width: 430px) {
+    table.cal { border-spacing: 2px; }
+    table.cal th { font-size: 11px; padding: 5px 0; border-radius: 6px; }
+    td.cell { height: 88px; padding: 4px 3px 5px; border-radius: 8px; }
+    .dnum { font-size: 12px; gap: 3px; }
+    .newbadge { font-size: 8px; padding: 1px 4px; }
+    .todaybadge { font-size: 9px; }
+    .buffs { min-height: 20px; margin: 3px 0 4px; gap: 3px; }
+    .buffs img { width: 19px; height: 19px; border-radius: 5px; }
+    .evbar { font-size: 10px; padding: 2px 1px; border-radius: 5px; }
+    .subev { font-size: 9.5px; margin-top: 3px; }
+    .seg button { font-size: 12.5px; padding: 8px 8px; }
+    #langseg button { padding: 8px 7px; }
+    .buffrow { padding: 7px 9px; gap: 7px; }
+    .buffnote { font-size: 12px; }
+    .evoscroll .evogrid { min-width: 520px; }
+    .tierhead { font-size: 15px; }
+  }
+  /* ===== responsive: very small (<=380px) ===== */
+  @media (max-width: 380px) {
+    td.cell { height: 84px; }
+    .buffs img { width: 17px; height: 17px; }
+    .buffs { min-height: 18px; gap: 2px; }
+    .evbar { font-size: 9.5px; }
+    .seg button { padding: 8px 6px; font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <h1 id="t-title"></h1>
+    <p id="t-subtitle"></p>
+    <div class="controls">
+      <div class="seg" id="tzseg">
+        <button data-tz="JST" class="on">JST</button><button data-tz="UTC">UTC</button>
+      </div>
+      <div class="seg" id="langseg">
+        <button data-lang="ja" class="on">日本語</button><button data-lang="en">English</button><button data-lang="ru">Русский</button><button data-lang="zh">中文</button>
+      </div>
+      <button id="themeToggle" class="themebtn" aria-label="Dark mode toggle">🌙</button>
+    </div>
+  </header>
+
+  <div class="cards">
+    <div class="card"><div class="label" id="t-ongoing"></div><div class="big" id="now-main"></div><div class="sub" id="now-main-sub"></div></div>
+    <div class="card"><div class="label" id="t-ongoingpaid"></div><div class="big" id="now-sub"></div><div class="sub" id="now-sub-sub"></div></div>
+    <div class="card"><div class="label" id="t-nextnew"></div><div class="big" id="next-new"></div><div class="sub" id="next-new-sub"></div></div>
+  </div>
+
+  <div class="panel">
+    <h2 id="t-rotation"></h2>
+    <div class="nowline"><span id="t-nowlabel"></span><span class="evname" id="now-ev"></span><span class="pill" id="now-count"></span></div>
+    <div class="sched" id="t-sched"></div>
+    <div class="monthnav">
+      <button id="prevM" aria-label="prev">&#9664;</button>
+      <span class="m" id="monthlabel"></span>
+      <button id="nextM" aria-label="next">&#9654;</button>
+    </div>
+    <table class="cal"><thead><tr id="wdrow"></tr></thead><tbody id="calbody"></tbody></table>
+    <div class="buffnote">
+      <div id="t-buffnote"></div>
+      <div class="buffrow"><span class="tag this" id="t-thisweek"></span><span id="buff-this"></span></div>
+      <div class="buffrow"><span class="tag prev" id="t-prevweek"></span><span id="buff-prev"></span></div>
+    </div>
+
+    <div class="evo">
+      <h3 id="evo-title"></h3>
+      <div class="note" id="t-evonote"></div>
+      <div class="filters" id="evofilters">
+        <button data-f="t3" id="f-t3"></button><button data-f="t4" id="f-t4"></button><button data-f="all" id="f-all" class="on"></button>
+      </div>
+      <div id="evo-body"></div>
+    </div>
+  </div>
+
+  <!-- AD SLOT 1: paste your ad network tag here (e.g. AdSense / AdMax) -->
+  <div class="ad-slot" id="ad-slot-1"></div>
+
+  <section class="light">
+    <h2 id="t-packs"></h2>
+    <p class="intro" id="t-packsintro"></p>
+    <div class="packctrl">
+      <select id="typefilter"></select>
+      <select id="sortsel">
+        <option value="value-desc"></option><option value="value-asc"></option>
+        <option value="price-desc"></option><option value="price-asc"></option><option value="name"></option>
+      </select>
+      <span class="cnt" id="packcount"></span>
+    </div>
+    <div class="tablewrap"><table class="packs">
+      <thead><tr><th id="c-name"></th><th id="c-type"></th><th id="c-price"></th><th id="c-value"></th><th id="c-contents"></th><th id="c-notes"></th></tr></thead>
+      <tbody id="packbody"></tbody>
+    </table></div>
+    <h3 style="margin-top:26px;font-size:17px;" id="t-newtatari"></h3>
+    <p class="intro" id="t-newtatariintro"></p>
+    <div class="tablewrap"><table class="packs">
+      <thead><tr><th id="c2-name"></th><th id="c2-price"></th><th id="c2-value"></th><th id="c2-contents"></th><th id="c2-notes"></th></tr></thead>
+      <tbody id="ntbody"></tbody>
+    </table></div>
+    <div class="explain" id="explain"></div>
+  </section>
+
+  <!-- AD SLOT 2: paste your ad network tag here (e.g. AdSense / AdMax) -->
+  <div class="ad-slot" id="ad-slot-2"></div>
+
+  <section class="light">
+    <h2 id="t-links"></h2>
+    <div class="links" id="linklist"></div>
+  </section>
+
+  <footer id="t-footer"></footer>
+</div>
+<script>
+"use strict";
+/* ============ DATA ============ */
+const CHARS = {"ウオダコ": {"en": "Dazopus", "icon": "https://monster-survival.com/assets/official/tata/sukedako/t2-512.webp"}, "トゲギョ": {"en": "Ospisces", "icon": "https://monster-survival.com/assets/official/tata/togegyo/t2-512.webp"}, "クマッシュ": {"en": "Polarpaw", "icon": "https://monster-survival.com/assets/tata-provided/pakuma/t2-512.webp"}, "パステルカ": {"en": "Blubbles", "icon": "https://monster-survival.com/assets/tata-provided/rukaron/t2-512.webp"}, "ダブザラシ": {"en": "Seaswirl", "icon": "https://monster-survival.com/assets/official/tata/boruzarashi/t3-512.webp"}, "ウミロップ": {"en": "Tideon", "icon": "https://monster-survival.com/assets/official/tata/umimi/t3-512.webp"}, "クラブロー": {"en": "Dreadclaw", "icon": "https://monster-survival.com/assets/official/tata/kenkani/t3-512.webp"}, "アクアガマ": {"en": "Ninjaguana", "icon": "https://monster-survival.com/assets/official/tata/potakage/t3-512.webp"}, "ルナドール": {"en": "Souverelle", "icon": "https://monster-survival.com/assets/official/tata/nemukurage/t3-512.webp"}, "オクドーム": {"en": "Fishopus", "icon": "https://monster-survival.com/assets/official/tata/sukedako/t3-512.webp"}, "ガイアーマ": {"en": "Armorjaw", "icon": "https://monster-survival.com/assets/official/tata/togegyo/t3-512.webp"}, "マリンベア": {"en": "Blizzgrizz", "icon": "https://monster-survival.com/assets/tata-provided/pakuma/t3-512.webp"}, "ミストリア": {"en": "Waveflutter", "icon": "https://monster-survival.com/assets/official/tata/shizukuchou/t3-512.webp"}, "メルフィン": {"en": "Aquariel", "icon": "https://monster-survival.com/assets/tata-provided/rukaron/t3-512.webp"}, "キングデン": {"en": "Blitzmane", "icon": "https://monster-survival.com/assets/official/tata/gaoden/t3-512.webp"}, "ビリビバシ": {"en": "Toucanzam", "icon": "https://monster-survival.com/assets/official/tata/biripiyo/t3-512.webp"}, "フレイモリ": {"en": "Ignisnap", "icon": "https://monster-survival.com/assets/official/tata/himori/t2-512.webp"}, "ニコン": {"en": "Flametail", "icon": "https://monster-survival.com/assets/official/tata/korokon/t2-512.webp"}, "ハンバーブー": {"en": "Grillhog", "icon": "https://monster-survival.com/assets/official/tata/kunbuu/t2-512.webp"}, "フレイムシ": {"en": "Firecoil", "icon": "https://monster-survival.com/assets/official/tata/fureimuji/t2-512.webp"}, "フレービ": {"en": "Pyroprawn", "icon": "https://monster-survival.com/assets/official/tata/fureebi/t2-512.webp"}, "ハーミットラ": {"en": "Kitjitsu", "icon": "https://monster-survival.com/assets/official/tata/haamitora/t2-512.webp"}, "クサンク": {"en": "Sulfunk", "icon": "https://monster-survival.com/assets/official/tata/pupunku/t2-512.webp"}, "ボルザラシ": {"en": "Sealoon", "icon": "https://monster-survival.com/assets/official/tata/boruzarashi/t2-512.webp"}, "ウミピョン": {"en": "Bubbit", "icon": "https://monster-survival.com/assets/official/tata/umimi/t2-512.webp"}, "タフペン": {"en": "Swaystroll", "icon": "https://monster-survival.com/assets/official/tata/tafupen/t2-512.webp"}, "ケンカニ": {"en": "Clawzor", "icon": "https://monster-survival.com/assets/official/tata/kenkani/t2-512.webp"}, "ピチャカゲ": {"en": "Skinkoon", "icon": "https://monster-survival.com/assets/official/tata/potakage/t2-512.webp"}, "スヤクラゲ": {"en": "Yawnelly", "icon": "https://monster-survival.com/assets/official/tata/nemukurage/t2-512.webp"}, "シズクチョウ": {"en": "Ripplewing", "icon": "https://monster-survival.com/assets/official/tata/shizukuchou/t2-512.webp"}, "ビリモリ": {"en": "Synthhog", "icon": "https://monster-survival.com/assets/official/tata/birimori/t2-512.webp"}, "ボルタル": {"en": "Phosflare", "icon": "https://monster-survival.com/assets/official/tata/hikaru/t2-512.webp"}, "ヒキコモル": {"en": "Hippiehog", "icon": "https://monster-survival.com/assets/official/tata/hikikomoru/t2-512.webp"}, "チルレオ": {"en": "Frostique", "icon": "https://monster-survival.com/assets/official/tata/nekoori/t3-512.webp", "zh": "冰雪猫王"}, "フブペン": {"en": "Stoodbeak", "icon": "https://monster-survival.com/assets/official/tata/tafupen/t3-512.webp"}, "ジバシカ": {"en": "Zapantler", "icon": "https://monster-survival.com/assets/official/tata/denjika/t3-512.webp"}, "ジンロウ": {"en": "Voltreaver", "icon": "https://monster-survival.com/assets/official/tata/denrou/t4-512.webp"}, "エレキリン": {"en": "Voltmare", "icon": "https://monster-survival.com/assets/official/tata/erekoon/t3-512.webp"}, "ステラビット": {"en": "Cheerspring", "icon": "https://monster-survival.com/assets/official/tata/purabi/t3-512.webp"}, "アラシープ": {"en": "Galewether", "icon": "https://monster-survival.com/assets/official/tata/shiiparusu/t3-512.webp"}, "パルバット": {"en": "Sonarbat", "icon": "https://monster-survival.com/assets/official/tata/birimori/t3-512.webp"}, "ルシフタル": {"en": "Glimmerwing", "icon": "https://monster-survival.com/assets/official/tata/hikaru/t3-512.webp"}, "モルターボ": {"en": "Wheekroller", "icon": "https://monster-survival.com/assets/official/tata/hikikomoru/t3-512.webp"}, "スピニャット": {"en": "Voltazar", "icon": "https://monster-survival.com/assets/official/tata/erekineko/t3-512.webp"}, "ワンピツ": {"en": "Scrawurst", "icon": "https://clashofcritters.wiki.gg/images/Scrawurst.png"}, "ペンシロング": {"en": "Sketchund", "icon": "https://clashofcritters.wiki.gg/images/Sketchund.png"}, "ドリルー": {"en": "Cragolin", "icon": "https://monster-survival.com/assets/official/tata/doriruu/t2-512.webp"}, "ラクディット": {"en": "Rizzler", "icon": "https://monster-survival.com/assets/tata-provided/nusuke/t2-512.webp"}, "コモリッサム": {"en": "Popapouch", "icon": "https://monster-survival.com/assets/tata-provided/satorissamu/t2-512.webp"}, "ガルルデン": {"en": "Electroar", "icon": "https://monster-survival.com/assets/official/tata/gaoden/t2-512.webp"}, "デンジカ": {"en": "Sparkdoe", "icon": "https://monster-survival.com/assets/official/tata/denjika/t2-512.webp"}, "デンロウ": {"en": "Voltling", "icon": "https://monster-survival.com/assets/official/tata/denrou/t2-512.webp"}, "エレコーン": {"en": "Surgehoof", "icon": "https://monster-survival.com/assets/official/tata/erekoon/t2-512.webp"}, "エレクトリ": {"en": "Buzzbeak", "icon": "https://monster-survival.com/assets/official/tata/biripiyo/t2-512.webp"}, "スタピョン": {"en": "Cheerlet", "icon": "https://monster-survival.com/assets/official/tata/purabi/t2-512.webp"}, "シーパルス": {"en": "Nimbuzzy", "icon": "https://monster-survival.com/assets/official/tata/shiiparusu/t2-512.webp"}, "デンニャン": {"en": "Nekowatt", "icon": "https://monster-survival.com/assets/official/tata/erekineko/t2-512.webp"}, "ジオジュラ": {"en": "Rockzilla", "icon": "https://monster-survival.com/assets/official/tata/rokuju/t3-512.webp"}, "ガンタス": {"en": "Rockshell", "icon": "https://monster-survival.com/assets/official/tata/gantoru/t3-512.webp"}, "イビルザル": {"en": "Rockwu", "icon": "https://monster-survival.com/assets/official/tata/yanzaru/t3-512.webp"}, "モグトリデ": {"en": "Bastogard", "icon": "https://monster-survival.com/assets/official/tata/mogurin/t3-512.webp"}, "ガルッキー": {"en": "Kangachamp", "icon": "https://monster-survival.com/assets/official/tata/kowagaru/t3-512.webp"}, "クォーツムリ": {"en": "Jewelsnail", "icon": "https://monster-survival.com/assets/official/tata/tsubutsumuri/t3-512.webp"}, "スカラーベ": {"en": "Zenscarab", "icon": "https://monster-survival.com/assets/official/tata/korotama/t3-512.webp"}, "ボンノオロチ": {"en": "Clangnaga", "icon": "https://monster-survival.com/assets/official/tata/nenbutsuhebi/t3-512.webp"}, "モンローバ": {"en": "Lilypo", "icon": "https://monster-survival.com/assets/official/tata/mumukaba/t3-512.webp"}, "マスクーン": {"en": "Zorrock", "icon": "https://monster-survival.com/assets/tata-provided/nusuke/t3-512.webp"}, "ボーランバ": {"en": "Borelord", "icon": "https://monster-survival.com/assets/official/tata/doriruu/t3-512.webp"}, "フタリッサム": {"en": "Popagrind", "icon": "https://monster-survival.com/assets/tata-provided/satorissamu/t3-512.webp"}, "サトリッサム": {"en": "Popa", "icon": "https://monster-survival.com/assets/tata-provided/satorissamu/t1-512.webp"}};           // JP name -> {en, zh?, icon}
+const PACKS = [["Deepsea Dive Pass", "Pass", "$19.99", "2,000", "970%", "3,120", "34", "30", "6", "—", "—", "—", "1,000", "Camp building; 100 Pinball Tree storage", "41 levels, 3,120 exp total over 4 weeks"], ["Growth Fund I & II", "One-Time; Pass", "$19.99", "2,000", "794%", "7,000", "30", "—", "—", "—", "—", "—", "—", "—", "Both funds are identical"], ["Feast Special - Tier 1a", "Pop-Up", "$4.99", "500", "685%", "1,500", "—", "5", "15", "—", "—", "1", "—", "—", "Choose one Tier 1a pack"], ["Feast Special - Tier 1a", "Pop-Up", "$2.99", "300", "600%", "450", "—", "3", "10", "—", "—", "—", "—", "—", "Choose one Tier 1a pack"], ["Island Gold Rush Victory Pack", "Gameplay Triggered", "$2.99", "300", "596%", "1,200", "2", "8", "—", "—", "—", "—", "—", "Candy", "Win Island Gold Rush to unlock; F2P/Low Spender Pack"], ["Weekly Pass", "Pass", "$4.99", "500", "589%", "1,440", "3", "20", "1", "—", "—", "—", "—", "100 Pinball Tree storage", "Total rewards over 7 days"], ["Feast Special - Tier 1a", "Pop-Up", "$1.99", "200", "541%", "260", "—", "2", "6", "—", "—", "—", "—", "—", "Choose one Tier 1a pack"], ["Feast Special - Tier 1b", "Pop-Up", "$2.99", "300", "514%", "360", "—", "5", "8", "—", "—", "—", "—", "—", "Choose one Tier 1b pack"], ["Feeding Pack", "Pop-Up", "$4.99", "500", "494%", "1,000", "2", "10", "5", "—", "—", "—", "—", "1 Card Pack; 1 Standard Card Pack", "Includes free pack"], ["Island Gold Rush Victory Pack", "Gameplay Triggered", "$4.99", "500", "492%", "1,400", "3", "12", "—", "—", "—", "—", "—", "Candy", "Win Island Gold Rush to unlock; F2P/Low Spender Pack"], ["Feast Special - Tier 1b", "Pop-Up", "$9.99", "1,000", "476%", "1,800", "—", "10", "20", "—", "—", "2", "—", "—", "Choose one Tier 1b pack"], ["Discount Pack", "Pop-Up", "$2.99", "300", "463%", "700", "2", "5", "—", "—", "—", "—", "—", "Candy", "—"], ["Discount Pack", "Pop-Up", "$1.99", "200", "439%", "500", "1", "5", "—", "—", "—", "—", "—", "Candy", "—"], ["Island Gold Rush Victory Pack", "Gameplay Triggered", "$19.99", "2,000", "412%", "4,600", "10", "42", "—", "—", "—", "—", "—", "Candy", "Win Island Gold Rush to unlock"], ["Island Gold Rush Victory Pack", "Gameplay Triggered", "$49.99", "5,000", "386%", "10,600", "24", "95", "—", "—", "—", "—", "—", "Candy", "Win Island Gold Rush to unlock"], ["Discount Pack", "Pop-Up", "$9.99", "1,000", "370%", "2,200", "5", "12", "—", "—", "—", "—", "—", "Candy", "—"], ["Feast Special - Tier 1b", "Pop-Up", "$4.99", "500", "365%", "800", "—", "6", "8", "—", "—", "—", "—", "—", "Choose one Tier 1b pack"], ["Island Gold Rush Victory Pack", "Gameplay Triggered", "$99.99", "10,000", "361%", "19,600", "45", "180", "—", "—", "—", "—", "—", "Candy", "Win Island Gold Rush to unlock"], ["Feast Special - Tier 2a", "Pop-Up", "$39.99", "4,000", "357%", "5,800", "—", "—", "45", "10", "5", "4", "—", "—", "Unlocked after Tier 1 purchase; Choose one Tier 2a pack"], ["Discount Pack", "Pop-Up", "$4.99", "500", "349%", "1,200", "2", "7", "—", "—", "—", "—", "—", "Candy", "—"], ["Discount Pack", "Pop-Up", "$14.99", "1,500", "344%", "3,250", "6", "24", "—", "—", "—", "—", "—", "Candy", "—"], ["Feast Special - Tier 1c", "Pop-Up", "$29.99", "3,000", "340%", "4,500", "—", "—", "35", "4", "4", "3", "—", "—", "Choose one Tier 1c pack"], ["Feast Special - Tier 2a", "Pop-Up", "$49.99", "5,000", "338%", "6,200", "—", "—", "60", "10", "5", "5", "—", "—", "Unlocked after Tier 1 purchase; Choose one Tier 2a pack"], ["First Purchase Pack", "One-Time", "$19.99", "2,000", "328%", "6,400", "—", "75", "—", "—", "—", "—", "—", "Rubblet; Cosmetic Frame", "Choose 1 & one-time purchase; Candy and cosmetics excluded"], ["Feeding Pack", "Pop-Up", "$9.99", "1,000", "322%", "1,500", "2", "—", "6", "2", "1", "—", "—", "1 Card Pack; 1 Standard Card Pack", "Includes free pack"], ["Discount Pack", "Pop-Up", "$19.99", "2,000", "321%", "4,000", "8", "25", "—", "—", "—", "—", "—", "Candy", "—"], ["Feast Special - Tier 1d", "Pop-Up", "$29.99", "3,000", "319%", "4,600", "—", "—", "32", "5", "3", "2", "—", "—", "Choose one Tier 1d pack"], ["Marathon Pack (Low Spender)", "Event", "$5.99", "600", "317%", "2,700", "—", "10", "—", "—", "—", "—", "—", "320 Skateboards", "Skateboard Value Excluded"], ["Discount Pack", "Pop-Up", "$39.99", "4,000", "300%", "6,500", "15", "60", "—", "—", "—", "—", "—", "Candy", "—"], ["Discount Pack", "Pop-Up", "$29.99", "3,000", "294%", "5,200", "10", "48", "—", "—", "—", "—", "—", "Candy", "—"], ["Feeding Pack", "Pop-Up", "$49.99", "5,000", "290%", "3,500", "5", "25", "50", "6", "4", "—", "—", "3 Cards Packs; 1 Deluxe Card Pack", "Includes free pack"], ["First Purchase Pack", "One-Time", "$9.99", "1,000", "287%", "3,000", "—", "30", "—", "—", "—", "—", "—", "Rubblet; Cosmetic Frame", "Choose 1 & one-time purchase; Candy and cosmetics excluded"], ["Discount Pack", "Pop-Up", "$49.99", "5,000", "282%", "7,500", "18", "68", "—", "—", "—", "—", "—", "Candy", "—"], ["Piggy Bank", "Pop-Up", "$4.99", "500", "278%", "2,500", "—", "—", "—", "—", "—", "—", "—", "—", "Use pinballs to fill up the piggybank"], ["First Purchase Pack", "One-Time", "$4.99", "500", "271%", "1,000", "—", "20", "—", "—", "—", "—", "—", "Candy", "Choose 1 & one-time purchase"], ["Feeding Pack", "Pop-Up", "$19.99", "2,000", "269%", "2,500", "—", "10", "15", "4", "2", "—", "—", "2 Cards Packs; 1 Standard Card Pack", "Includes free pack"], ["Feeding Pack", "Pop-Up", "$14.99", "1,500", "267%", "2,100", "—", "5", "10", "3", "1", "1", "—", "1 Card Pack; 2 Standard Card Packs", "Includes free pack"], ["Feast Special - Tier 2a", "Pop-Up", "$29.99", "3,000", "264%", "3,200", "—", "—", "26", "5", "3", "2", "—", "—", "Unlocked after Tier 1 purchase; Choose one Tier 2a pack"], ["Feeding Pack", "Pop-Up", "$99.99", "10,000", "261%", "10,000", "5", "35", "70", "8", "16", "5", "—", "3 Standard Card Packs; 2 Deluxe Card Packs", "Includes free pack"], ["Value Pack", "Mall", "$14.99", "1,500", "258%", "4,800", "—", "30", "—", "—", "—", "—", "—", "—", "2 purchase limit per month"], ["Discount Pack", "Pop-Up", "$99.99", "10,000", "257%", "17,500", "30", "100", "—", "—", "—", "—", "—", "Candy", "—"], ["Discount Pack", "Pop-Up", "$69.99", "7,000", "255%", "12,000", "20", "80", "—", "—", "—", "—", "—", "Candy", "—"], ["Feeding Pack", "Pop-Up", "$29.99", "3,000", "254%", "2,600", "—", "10", "20", "7", "3", "2", "—", "2 Cards Packs; 2 Standard Card Pack", "Includes free pack"], ["Feast Special - Tier 1d", "Pop-Up", "$19.99", "2,000", "252%", "2,800", "—", "—", "16", "4", "—", "1", "—", "—", "Choose one Tier 1d pack"], ["Discount Pack", "Pop-Up", "$149.99", "15,000", "249%", "22,000", "45", "180", "—", "—", "—", "—", "—", "Candy", "—"], ["Starter Pack", "One-Time", "$49.99", "5,000", "247%", "15,000", "—", "100", "—", "—", "—", "—", "—", "Candy", "—"], ["Starter Pack", "One-Time", "$29.99", "3,000", "247%", "9,000", "—", "60", "—", "—", "—", "—", "—", "Candy", "—"], ["Starter Pack", "One-Time", "$14.99", "1,500", "247%", "4,500", "—", "30", "—", "—", "—", "—", "—", "Candy", "—"], ["Starter Pack", "One-Time", "$4.99", "500", "247%", "1,500", "—", "10", "—", "—", "—", "—", "—", "Candy", "—"], ["Discount Pack", "Pop-Up", "$199.99", "20,000", "246%", "28,000", "60", "240", "—", "—", "—", "—", "—", "Candy", "—"], ["Value Pack", "Mall", "$49.99", "5,000", "242%", "16,000", "—", "80", "—", "—", "—", "—", "—", "—", "2 purchase limit per month"], ["Treasure Pack", "Event", "$4.99", "500", "240%", "1,800", "—", "5", "—", "—", "—", "—", "—", "100 Pickaxes", "—"], ["Feast Special - Tier 3", "Pop-Up", "$199.99", "20,000", "238%", "20,000", "—", "—", "150", "30", "20", "12", "—", "—", "Unlocked after Tier 2 purchase; Choose one Tier 3 pack; repeats for 72hrs"], ["Feast Special - Tier 1c", "Pop-Up", "$14.99", "1,500", "238%", "1,600", "—", "—", "12", "3", "—", "1", "—", "—", "Choose one Tier 1c pack"], ["Feeding Pack", "Pop-Up", "$99.99", "10,000", "233%", "10,000", "5", "—", "50", "15", "15", "5", "—", "4 Card Packs; 2 Standard Card Packs; 1 Deluxe Card Pack", "Includes free pack"], ["Feast Special - Tier 2b", "Pop-Up", "$99.99", "10,000", "230%", "9,800", "—", "—", "80", "12", "8", "5", "—", "—", "Unlocked after Tier 1 purchase; Choose one Tier 2b pack"], ["Ch. 5 Victory Pack I & II", "One-Time", "$9.99", "1,000", "222%", "4,000", "—", "—", "—", "—", "—", "—", "—", "—", "Both packs are identical"], ["Ch. 4 Victory Pack I & II", "One-Time", "$9.99", "1,000", "222%", "4,000", "—", "—", "—", "—", "—", "—", "—", "—", "Both packs are identical"], ["Ch. 1 Victory Pack I & II", "One-Time", "$4.99", "500", "222%", "2,000", "—", "—", "—", "—", "—", "—", "—", "—", "Both packs are identical"], ["Feast Special - Tier 1c", "Pop-Up", "$9.99", "1,000", "217%", "1,000", "—", "—", "8", "2", "—", "—", "—", "—", "—"], ["Feast Special - Tier 1d", "Pop-Up", "$9.99", "1,000", "217%", "1,000", "—", "—", "8", "2", "—", "—", "—", "—", "—"], ["Standard Pack", "1st Purchase", "$99.99", "10,000", "200%", "36,000", "—", "—", "—", "—", "—", "—", "—", "—", "One-time 100% Pinball bonus"], ["Standard Pack", "1st Purchase", "$19.99", "2,000", "200%", "7,200", "—", "—", "—", "—", "—", "—", "—", "—", "One-time 100% Pinball bonus"], ["Standard Pack", "1st Purchase", "$4.99", "500", "200%", "1,800", "—", "—", "—", "—", "—", "—", "—", "—", "One-time 100% Pinball bonus"], ["Feast Special - Tier 3", "Pop-Up", "$99.99", "10,000", "194%", "8,000", "—", "—", "65", "10", "8", "5", "—", "—", "Unlocked after Tier 2 purchase; Choose one Tier 3 pack; repeats for 72hrs"], ["Treasure Pack", "Event", "$9.99", "1,000", "190%", "2,700", "—", "10", "—", "—", "—", "—", "—", "320 Pickaxes", "—"], ["Feast Special - Tier 2b", "Pop-Up", "$49.99", "5,000", "188%", "4,000", "—", "—", "30", "7", "3", "2", "—", "—", "Unlocked after Tier 1 purchase; Choose one Tier 2b pack"], ["Marathon Pack (Low Spender)", "Event", "$2.99", "300", "185%", "1,000", "—", "—", "—", "—", "—", "—", "—", "100 Skateboards", "Skateboard Value Excluded"], ["Starter Pack", "One-Time", "$99.99", "10,000", "181%", "24,000", "—", "120", "—", "—", "—", "—", "—", "Cosmetic Fountain", "Fountain value excluded"], ["Feast Special - Tier 2a", "Pop-Up", "$19.99", "2,000", "178%", "1,600", "—", "—", "12", "4", "—", "—", "—", "—", "—"], ["Feeding Pack", "Pop-Up", "$149.99", "15,000", "174%", "10,000", "5", "35", "70", "8", "16", "5", "—", "3 Standard Card Packs, 2 Deluxe Card Packs", "Includes free pack"], ["Feast Special - Tier 2b", "Pop-Up", "$29.99", "3,000", "169%", "2,800", "—", "—", "16", "3", "2", "—", "—", "—", "Unlocked after Tier 1 purchase; Choose one Tier 2b pack"], ["Cozy Farm Pack", "Event", "$9.99", "1,000", "156%", "2,800", "—", "—", "—", "—", "—", "—", "—", "700 Fertilizer; +10m 2x Exp", "Fertilizer Value Excluded"], ["Treasure Pack", "Event", "$9.99", "1,000", "156%", "2,800", "—", "—", "—", "—", "—", "—", "—", "350 Pickaxes; +10m 2x Exp", "Pickaxe Value Excluded"], ["Marathon Pack", "Event", "$9.99", "1,000", "156%", "2,800", "—", "—", "—", "—", "—", "—", "—", "350 Skateboards; +10m 2x Exp", "Skateboard Value Excluded"], ["Zobo Shooter Pack", "Event", "$9.99", "1,000", "156%", "2,800", "—", "—", "—", "—", "—", "—", "—", "35k Shooter Coins; +10m 2x Exp", "Shooter Coin Value Excluded"], ["Fishing Pack", "Event", "$9.99", "1,000", "156%", "2,800", "—", "—", "—", "—", "—", "—", "—", "350 Rods; +10min 2x Exp", "Rods Value Excluded"], ["Feast Special - Tier 3", "Pop-Up", "$49.99", "5,000", "156%", "3,200", "—", "—", "25", "6", "4", "—", "—", "—", "Unlocked after Tier 2 purchase; Choose one Tier 3 pack; repeats for 72hrs"], ["Value Pack", "Mall", "$9.99", "1,000", "152%", "1,200", "—", "—", "6", "—", "—", "—", "—", "—", "2 purchase limit per month"], ["Value Pack", "Mall", "$4.99", "500", "152%", "600", "—", "—", "3", "—", "—", "—", "—", "—", "2 purchase limit per month"], ["Cozy Farm Pack", "Event", "$19.99", "2,000", "135%", "4,000", "—", "—", "—", "2", "—", "—", "—", "2k Fertilizer", "Fertilizer Value Excluded"], ["Treasure Pack", "Event", "$19.99", "2,000", "135%", "4,000", "—", "—", "—", "2", "—", "—", "—", "1k Pickaxes", "Pickaxe Value Excluded"], ["Zobo Shooter Pack", "Event", "$19.99", "2,000", "135%", "4,000", "—", "—", "—", "2", "—", "—", "—", "100k Shooter Coins", "Shooter Coin Value Excluded"], ["Fishing Pack", "Event", "$19.99", "2,000", "135%", "4,000", "—", "—", "—", "2", "—", "—", "—", "1k Rods", "Rods Value Excluded"], ["Pinball Replenishment", "Gameplay Triggered", "$19.99", "2,000", "133%", "4,800", "—", "—", "—", "—", "—", "—", "—", "—", "Triggers when you run out of pinballs"], ["Pinball Replenishment", "Gameplay Triggered", "$9.99", "1,000", "133%", "2,400", "—", "—", "—", "—", "—", "—", "—", "—", "Triggers when you run out of pinballs"], ["Pinball Replenishment", "Gameplay Triggered", "$4.99", "500", "133%", "1,200", "—", "—", "—", "—", "—", "—", "—", "—", "Triggers when you run out of pinballs"], ["Marathon Pack (Low Spender)", "Event", "$9.99", "1,000", "120%", "1,800", "—", "5", "—", "—", "—", "—", "—", "100 Skateboards", "Skateboard Value Excluded"], ["Marathon Pack", "Event", "$19.99", "2,000", "111%", "4,000", "—", "—", "—", "—", "—", "—", "—", "1k Skateboards", "Skateboard Value Excluded"], ["Cozy Farm Pack", "Event", "$29.99", "3,000", "106%", "5,700", "—", "—", "—", "—", "—", "—", "—", "3k Fertilizer; +40min 2x Exp", "Fertilizer Value Excluded"], ["Treasure Pack", "Event", "$29.99", "3,000", "106%", "5,700", "—", "—", "—", "—", "—", "—", "—", "1.3k Pickaxes; +40min 2x Exp", "Pickaxe Value Excluded"], ["Marathon Pack", "Event", "$49.99", "5,000", "105%", "8,200", "—", "—", "5", "—", "—", "—", "—", "2.35k Skateboards", "Skateboard Value Excluded"], ["Zobo Shooter Pack", "Event", "$49.99", "5,000", "105%", "8,200", "—", "—", "5", "—", "—", "—", "—", "235k Shooter Coins", "Shooter Coin Value Excluded"], ["Fishing Pack", "Event", "$49.99", "5,000", "105%", "8,200", "—", "—", "5", "—", "—", "—", "—", "2.35k Rods", "Rods Value Excluded"], ["Standard Pack", "Mall", "$4.99", "500", "100%", "—", "—", "—", "—", "—", "2", "—", "—", "—", "Poor value"], ["Cozy Farm Pack", "Event", "$49.99", "5,000", "100%", "7,700", "—", "—", "5", "—", "—", "—", "—", "Fertilizer Rods", "Fertilizer Value Excluded"], ["Treasure Pack", "Event", "$49.99", "5,000", "100%", "7,700", "—", "—", "5", "—", "—", "—", "—", "xxx Pickaxes", "Pickaxe Value Excluded"], ["Cozy Farm Pack", "Event", "$49.99", "5,000", "97%", "8,700", "—", "—", "—", "—", "—", "—", "—", "xxx Fertilizer; +40 min 2x Exp", "Fertilizer Value Excluded"], ["Treasure Pack", "Event", "$49.99", "5,000", "97%", "8,700", "—", "—", "—", "—", "—", "—", "—", "xxx Pickaxes; +40min 2x Exp", "Pickaxe Value Excluded"], ["Marathon Pack", "Event", "$29.99", "3,000", "94%", "5,100", "—", "—", "—", "—", "—", "—", "—", "1.6k Skateboards; +40min 2x Exp", "Skateboard Value Excluded"], ["Zobo Shooter Pack", "Event", "$29.99", "3,000", "94%", "5,100", "—", "—", "—", "—", "—", "—", "—", "160k Shooter Coins; +40m 2x Exp", "Shooter Coin Value Excluded"], ["Fishing Pack", "Event", "$29.99", "3,000", "94%", "5,100", "—", "—", "—", "—", "—", "—", "—", "1.6k Rods; +40min 2x Exp", "Rods Value Excluded"], ["Marathon Pack", "Event", "$49.99", "5,000", "91%", "8,200", "—", "—", "—", "—", "—", "—", "—", "2.35k Skateboards; +50 min 2x Exp", "Skateboard Value Excluded"], ["Zobo Shooter Pack", "Event", "$49.99", "5,000", "91%", "8,200", "—", "—", "—", "—", "—", "—", "—", "235k Shooter Coins; +50 min 2x Exp", "Shooter Coin Value Excluded"], ["Fishing Pack", "Event", "$49.99", "5,000", "91%", "8,200", "—", "—", "—", "—", "—", "—", "—", "2.35k Rods; +50min 2x Exp", "Rods Value Excluded"], ["Marathon Pack", "Event", "$199.99", "20,000", "90%", "28,000", "—", "—", "—", "10", "—", "—", "—", "7.8k Skateboards", "Skateboard Value Excluded"], ["Zobo Shooter Pack", "Event", "$199.99", "20,000", "90%", "28,000", "—", "—", "—", "10", "—", "—", "—", "780k Shooter Coins", "Shooter Coin Value Excluded"], ["Fishing Pack", "Event", "$199.99", "20,000", "90%", "28,000", "—", "—", "—", "10", "—", "—", "—", "7.8k Rods", "Rods Value Excluded"], ["Marathon Pack", "Event", "$99.99", "10,000", "89%", "13,800", "—", "—", "—", "5", "—", "—", "—", "4.8k Skateboards", "Skateboard Value Excluded"], ["Zobo Shooter Pack", "Event", "$99.99", "10,000", "89%", "13,800", "—", "—", "—", "5", "—", "—", "—", "480k Shooter Coins", "Shooter Coin Value Excluded"], ["Fishing Pack", "Event", "$99.99", "10,000", "89%", "13,800", "—", "—", "—", "5", "—", "—", "—", "3.8k Rods", "Rods Value Excluded"], ["Standard Pack", "Mall", "$19.99", "2,000", "86%", "—", "—", "—", "12", "—", "—", "—", "—", "—", "Poor value"], ["Standard Pack", "Mall", "$4.99", "500", "80%", "—", "1", "—", "—", "—", "—", "—", "—", "—", "Poor value"], ["Marathon Pack", "Event", "$129.99", "13,000", "67%", "15,680", "—", "—", "—", "—", "—", "—", "—", "6.8k Skateboards; +60 min 2x Exp", "—"], ["Zobo Shooter Pack", "Event", "$129.99", "13,000", "67%", "15,680", "—", "—", "—", "—", "—", "—", "—", "680k Shooter Coins; +60 min 2x Exp", "Shooter Coin Value Excluded"], ["Fishing Pack", "Event", "$129.99", "13,000", "67%", "15,680", "—", "—", "—", "—", "—", "—", "—", "6.8k Rods; +60min 2x Exp", "Rods Value Excluded"]];           // [name,type,usd,gems,value,pin,wish,cap,delicate,deluxe,glitter,pills,scan,other,notes]
+const NEW_TATARI_PACKS = [["New Tatari Selection Pack", "Choice", "$14.99", "1,500", "480%", "1,800", "10", "55", "10", "5", "—", "Candy", "Choose 2 resources in addition to the capsules; Uncheck resources that you don't want"], ["New Tatari Selection Pack", "Choice", "$29.99", "3,000", "384%", "3,100", "15", "95", "18", "9", "10", "Candy", "Choose 2 resources in addition to the capsules; Uncheck resources that you don't want"], ["New Tatari Selection Pack", "Choice", "$49.99", "5,000", "413%", "4,800", "30", "150", "30", "14", "15", "Candy", "Choose 2 resources in addition to the capsules; Uncheck resources that you don't want"], ["New Tatari Selection Pack", "Choice", "$99.99", "10,000", "385%", "9,500", "55", "280", "50", "26", "25", "Candy", "Choose 2 resources in addition to the capsules; Uncheck resources that you don't want"], ["New Tatari Selection Pack", "Choice", "$149.99", "15,000", "360%", "13,800", "75", "410", "75", "38", "40", "Candy", "Choose 2 resources in addition to the capsules; Uncheck resources that you don't want"], ["New Tatari Selection Pack", "Choice", "$199.99", "20,000", "336%", "16,700", "95", "500", "90", "47", "45", "Candy", "Choose 2 resources in addition to the capsules; Uncheck resources that you don't want"]]; // [name,type,usd,gems,value,pin,wish,cap,delicate,deluxe,glitter,other,notes]
+const EVO = {"race": {"t3": [["フレイモリ", "スケートボード/肥料"], ["ニコン", "スケートボード/肥料"], ["ハンバーブー", "スケートボード/肥料"], ["フレイムシ", "スケートボード/肥料"], ["フレービ", "スケートボード/肥料"], ["ハーミットラ", "スケートボード/肥料"], ["クサンク", "スケートボード/肥料"], ["ボルザラシ", "スケートボード/弾薬"], ["ウミピョン", "スケートボード/弾薬"], ["タフペン", "スケートボード/弾薬"], ["ケンカニ", "スケートボード/弾薬"], ["ピチャカゲ", "スケートボード/弾薬"], ["スヤクラゲ", "スケートボード/弾薬"], ["シズクチョウ", "スケートボード/弾薬"], ["ビリモリ", "スケートボード/弾薬"], ["ボルタル", "スケートボード/弾薬"], ["ヒキコモル", "スケートボード/弾薬"]], "t4": [["チルレオ", "スケートボード6000個/弾600,000個", "24星の水タタを3体所有"], ["フブペン", "スケートボード6000個/弾600,000個", "ゾンビラッシュで5回lv7にする"], ["キングデン", "スケートボード6000/釣竿6000", "24星の雷タタを3体所有"], ["ジバシカ", "スケートボード6000個/弾600,000個", "カミナリ天ぷら盛り合わせを15個与える"], ["ジンロウ", "スケートボード6000個/弾600,000個", "雷バッジ5個所有"], ["エレキリン", "スケートボード6000個/弾600,000個", "24星の雷タタを4体所有"], ["ビリビバシ", "スケートボード6000/釣竿6000", "ゾンビラッシュで5回lv7にする"], ["ステラビット", "スケートボード6000個/弾600,000個", "カミナリ天ぷら盛り合わせを15個与える"], ["アラシープ", "スケートボード6000個/弾600,000個", "ビリビリマシュマロを60個与える"], ["パルバット", "スケートボード6000個/弾600,000個", "ゾンビラッシュで5回lv7にする"], ["ルシフタル", "スケートボード6000個/弾600,000個", "ピカピカの実を15個獲得する"], ["モルターボ", "スケートボード6000個/弾600,000個", "タタボックスを50個獲得する"], ["スピニャット", "スケートボード6000個/弾600,000個", "ビー玉40,000個発射するか、ネコノミコトの図鑑を開放する"]]}, "ruins": {"t3": [["ウオダコ", "釣竿/たいまつ"], ["トゲギョ", "釣竿/たいまつ"], ["クマッシュ", "釣竿/たいまつ"], ["パステルカ", "釣竿/たいまつ"]], "t4": [["ダブザラシ", "釣竿6000本/たいまつ6,000個", "ビー玉40,000個発射"], ["ウミロップ", "釣竿6000本/たいまつ6,000個", "パックからカードを60枚獲得"], ["クラブロー", "釣竿6000本/たいまつ6,000個", "タタボックスを50個獲得"], ["アクアガマ", "釣竿6000本/たいまつ6,000個", "タタボックスを50個獲得"], ["ルナドール", "釣竿6000本/たいまつ6,000個", "水バッジ5個所有"], ["オクドーム", "釣竿6000本/たいまつ6,000個", "総攻撃を20回発動または参加する"], ["ガイアーマ", "釣竿6000本/たいまつ6,000個", "パックからカードを60枚獲得"], ["マリンベア", "釣竿6000本/たいまつ6,000個", "寿司の荒波盛りを15個与える"], ["ミストリア", "釣竿6000本/たいまつ6,000個", "水バッジ5個所有"], ["メルフィン", "釣竿6000本/たいまつ6,000個", "総攻撃を20回発動または参加する"]]}, "siege": {"t3": [["ワンピツ", "オタカラ/弾薬"], ["ボルザラシ", "スケートボード/弾薬"], ["ウミピョン", "スケートボード/弾薬"], ["タフペン", "スケートボード/弾薬"], ["ケンカニ", "スケートボード/弾薬"], ["ピチャカゲ", "スケートボード/弾薬"], ["スヤクラゲ", "スケートボード/弾薬"], ["シズクチョウ", "スケートボード/弾薬"], ["ビリモリ", "スケートボード/弾薬"], ["ボルタル", "スケートボード/弾薬"], ["ヒキコモル", "スケートボード/弾薬"]], "t4": [["チルレオ", "スケートボード6000個/弾600,000個", "24星の水タタを3体所有"], ["フブペン", "スケートボード6000個/弾600,000個", "ゾンビラッシュで5回lv7にする"], ["ペンシロング", "オタカラ120/弾600,000個", "タタボックスを50個獲得"], ["ジバシカ", "スケートボード6000個/弾600,000個", "カミナリ天ぷら盛り合わせを15個与える"], ["ジンロウ", "スケートボード6000個/弾600,000個", "雷バッジ5個所有"], ["エレキリン", "スケートボード6000個/弾600,000個", "24星の雷タタを4体所有"], ["ステラビット", "スケートボード6000個/弾600,000個", "カミナリ天ぷら盛り合わせを15個与える"], ["アラシープ", "スケートボード6000個/弾600,000個", "ビリビリマシュマロを60個与える"], ["パルバット", "スケートボード6000個/弾600,000個", "ゾンビラッシュで5回lv7にする"], ["ルシフタル", "スケートボード6000個/弾600,000個", "ピカピカの実を15個獲得する"], ["モルターボ", "スケートボード6000個/弾600,000個", "タタボックスを50個獲得する"], ["スピニャット", "スケートボード6000個/弾600,000個", "ビー玉40,000個発射するか、ネコノミコトの図鑑を開放する"]]}, "farm": {"t3": [["ドリルー", "オタカラ/肥料"], ["ラクディット", "オタカラ/肥料"], ["コモリッサム", "オタカラ/肥料"], ["ガルルデン", "オタカラ/肥料"], ["デンジカ", "オタカラ/肥料"], ["デンロウ", "オタカラ/肥料"], ["エレコーン", "オタカラ/肥料"], ["エレクトリ", "オタカラ/肥料"], ["スタピョン", "オタカラ/肥料"], ["シーパルス", "オタカラ/肥料"], ["デンニャン", "オタカラ/肥料"], ["フレイモリ", "スケートボード/肥料"], ["ニコン", "スケートボード/肥料"], ["ハンバーブー", "スケートボード/肥料"], ["フレイムシ", "スケートボード/肥料"], ["フレービ", "スケートボード/肥料"], ["ハーミットラ", "スケートボード/肥料"], ["クサンク", "スケートボード/肥料"]], "t4": [["ジオジュラ", "オタカラ120/肥料消費7,200", "ゾンビラッシュで5回lv7にする"], ["ガンタス", "オタカラ120/肥料消費7,200", "岩バッジ5個所有"], ["イビルザル", "オタカラ120/肥料消費7,200", "24星の岩タタを3体所有"], ["モグトリデ", "オタカラ120/肥料消費7,200", "タタボックスを50個獲得"], ["ガルッキー", "オタカラ120/肥料消費7,200", "24星の岩タタを3体所有"], ["クォーツムリ", "オタカラ120/肥料消費7,200", "タタボックスを50個獲得"], ["スカラーベ", "オタカラ120/肥料消費7,200", "タタ捕獲でタタを200体捕獲する"], ["ボンノオロチ", "オタカラ120/肥料消費7,200", "総攻撃を20回発動または参加する"], ["モンローバ", "オタカラ120/肥料消費7,200", "パックからカードを60枚獲得"], ["マスクーン", "オタカラ120/肥料消費7,200", "ピカピカの実を15個獲得する"], ["ボーランバ", "オタカラ120/肥料消費7,200", "ロックケーキを15個与える"], ["フタリッサム", "オタカラ120/肥料消費7,200", "サトリッサムを15匹獲得"]]}, "fishing": {"t3": [["ウオダコ", "釣竿/たいまつ"], ["トゲギョ", "釣竿/たいまつ"], ["クマッシュ", "釣竿/たいまつ"], ["パステルカ", "釣竿/たいまつ"]], "t4": [["ダブザラシ", "釣竿6000本/たいまつ6,000個", "ビー玉40,000個発射"], ["ウミロップ", "釣竿6000本/たいまつ6,000個", "パックからカードを60枚獲得"], ["クラブロー", "釣竿6000本/たいまつ6,000個", "タタボックスを50個獲得"], ["アクアガマ", "釣竿6000本/たいまつ6,000個", "タタボックスを50個獲得"], ["ルナドール", "釣竿6000本/たいまつ6,000個", "水バッジ5個所有"], ["オクドーム", "釣竿6000本/たいまつ6,000個", "総攻撃を20回発動または参加する"], ["ガイアーマ", "釣竿6000本/たいまつ6,000個", "パックからカードを60枚獲得"], ["マリンベア", "釣竿6000本/たいまつ6,000個", "寿司の荒波盛りを15個与える"], ["ミストリア", "釣竿6000本/たいまつ6,000個", "水バッジ5個所有"], ["メルフィン", "釣竿6000本/たいまつ6,000個", "総攻撃を20回発動または参加する"], ["キングデン", "スケートボード6000/釣竿6000", "24星の雷タタを3体所有"], ["ビリビバシ", "スケートボード6000/釣竿6000", "ゾンビラッシュで5回lv7にする"]]}, "treasure": {"t3": [["ドリルー", "オタカラ/肥料"], ["ラクディット", "オタカラ/肥料"], ["コモリッサム", "オタカラ/肥料"], ["ガルルデン", "オタカラ/肥料"], ["デンジカ", "オタカラ/肥料"], ["デンロウ", "オタカラ/肥料"], ["エレコーン", "オタカラ/肥料"], ["エレクトリ", "オタカラ/肥料"], ["スタピョン", "オタカラ/肥料"], ["シーパルス", "オタカラ/肥料"], ["デンニャン", "オタカラ/肥料"], ["ワンピツ", "オタカラ/弾薬"]], "t4": [["ジオジュラ", "オタカラ120/肥料消費7,200", "ゾンビラッシュで5回lv7にする"], ["ガンタス", "オタカラ120/肥料消費7,200", "岩バッジ5個所有"], ["イビルザル", "オタカラ120/肥料消費7,200", "24星の岩タタを3体所有"], ["モグトリデ", "オタカラ120/肥料消費7,200", "タタボックスを50個獲得"], ["ガルッキー", "オタカラ120/肥料消費7,200", "24星の岩タタを3体所有"], ["クォーツムリ", "オタカラ120/肥料消費7,200", "タタボックスを50個獲得"], ["スカラーベ", "オタカラ120/肥料消費7,200", "タタ捕獲でタタを200体捕獲する"], ["ボンノオロチ", "オタカラ120/肥料消費7,200", "総攻撃を20回発動または参加する"], ["モンローバ", "オタカラ120/肥料消費7,200", "パックからカードを60枚獲得"], ["マスクーン", "オタカラ120/肥料消費7,200", "ピカピカの実を15個獲得する"], ["ボーランバ", "オタカラ120/肥料消費7,200", "ロックケーキを15個与える"], ["フタリッサム", "オタカラ120/肥料消費7,200", "サトリッサムを15匹獲得"], ["ペンシロング", "オタカラ120/弾600,000個", "タタボックスを50個獲得"]]}};               // eventKey -> {t3:[[name,material]...], t4:[[name,material,trial]...]}
+
+/* New characters: one entry per release date. To update, add one line here.
+   name: {ja,en,ru,zh} or null = name not yet known. icon: image URL or null. */
+const NEW_CHARACTERS = [
+  { date: "2026-12-02", name: null, icon: null },
+  { date: "2026-12-16", name: null, icon: null },
+  { date: "2026-12-30", name: null, icon: null }
+];
+
+const BUFF_ICONS = {
+  "弁当2倍": "https://img.atwiki.jp/monstersurvival/attach/83/973/%E9%9D%92%E5%BC%81%E5%BD%93%E7%AE%B1.webp",
+  "与ダメージ増加": "https://img.atwiki.jp/monstersurvival/attach/83/2488/%E3%82%B9%E3%83%91%E3%83%9C%E3%82%B9%E3%83%80%E3%83%A1%E3%83%BC%E3%82%B8.webp",
+  "ピカピカ2倍": "https://img.atwiki.jp/monstersurvival/attach/83/2486/%E3%82%B9%E3%83%91DNA.webp",
+  "ボスダメージ増加": "https://img.atwiki.jp/monstersurvival/attach/83/1075/%E9%80%B2%E5%8C%96%E3%83%9C%E3%82%B9%E3%83%A9%E3%83%AA%E3%83%BC.webp",
+  "餌付け2倍": "https://img.atwiki.jp/monstersurvival/attach/83/2487/%E3%82%B9%E3%83%91%E3%82%AF%E3%83%83%E3%82%AD%E3%83%BC.webp",
+  "ドリンク割引": "https://img.atwiki.jp/monstersurvival/attach/83/2490/%E3%82%B9%E3%83%91%E3%82%A8%E3%83%8A%E3%83%89%E3%83%AA.webp"
+};
+const BUFF_SETS = [["弁当2倍","与ダメージ増加"],["ピカピカ2倍","ボスダメージ増加"],["餌付け2倍","ドリンク割引"]]; // A,B,C
+
+const EV = {
+  fishing:  { ja:"釣り大会", short:"釣り", en:"Fishing Tournament", ru:"Рыболовный турнир", zh:"钓鱼大赛", color:"#219ebc" },
+  treasure: { ja:"お宝探し", short:"お宝", en:"Treasure Hunt", ru:"Охота за сокровищами", zh:"寻宝", color:"#ffb703" },
+  race:     { ja:"ラフトレース", short:"レース", en:"Raft Race", ru:"Гонка на плотах", zh:"木筏竞速", color:"#06d6a0" },
+  ruins:    { ja:"遺跡探索", short:"遺跡", en:"Ruins Exploration", ru:"Исследование руин", zh:"遗迹探险", color:"#e07a5f" },
+  siege:    { ja:"ゾンビ包囲戦", short:"包囲戦", en:"Zombie Siege", ru:"Осада зомби", zh:"僵尸围攻", color:"#ef476f" },
+  farm:     { ja:"魔法の農場", short:"農場", en:"Magic Farm", ru:"Волшебная ферма", zh:"魔法农场", color:"#9b5de5" },
+  island:   { ja:"アイランドトレジャー", short:"アイランド", en:"Island Treasure", ru:"Остров сокровищ", zh:"岛屿宝藏", color:"#f4a261" }
+};
+const EVO_HEADING = { race: { ja:"ランニングパーティ", en:"Marathon Party", ru:"Гонка на плотах", zh:"木筏竞速" } };
+const SUB = {
+  feeding:  { ja:"餌付け", en:"Feeding", ru:"Кормление", zh:"喂食" },
+  piggy:    { ja:"貯金箱", en:"Piggy Bank", ru:"Копилка", zh:"存钱罐" },
+  festival: { ja:"フェス", en:"Festival Sale", ru:"Фестивальная распродажа", zh:"节日特卖" },
+  roulette: { ja:"ルーレット", en:"Roulette", ru:"Рулетка", zh:"轮盘" }
+};
+const MAIN_CYCLE = ["race","ruins","siege","farm","fishing","treasure"]; // block starting 2026-11-29 = race
+const SUB_CYCLE = ["feeding","piggy","festival","roulette"];              // block starting 2026-11-30 = feeding
+
+const I18N = {
+  ja: { title:"🗓️ イベント・新キャラ カレンダー", subtitle:"開催中のイベントと新キャラ実装日をひと目で確認",
+    ongoing:"開催中イベント", ongoingPaid:"開催中の課金イベント", nextNew:"次の新キャラ実装", today:"今日",
+    rotation:"📅 イベントローテーション情報", nowLabel:"現在開催中:", sched:"📆 スケジュール (日付タップで下の進化表切替)",
+    buffNote:"※開放から1週間効果が継続するため、以下のどちらかになります", thisWeek:"今週開放", prevWeek:"前週継続",
+    evoSuffix:"のおすすめ進化", evoNote:"※アイランドトレジャーと、ビー玉に関しては載りません。",
+    fT3:"T3のみ", fT4:"T4のみ", fAll:"すべて", t3:"T3 進化", t4:"T4 進化", scroll:"(↔ 横スクロール可能)",
+    packs:"課金パック Value 一覧", packsIntro:"海外コミュニティで使われているパック価値指標（Value %）の一覧です。100%が基準パック相当、高いほどお得です。イベント系パックには対応イベントのバッジが付きます。",
+    cName:"パック名", cType:"タイプ", cPrice:"価格", cValue:"Value %", cContents:"内容", cNotes:"備考",
+    typeAll:"すべてのタイプ", sortVDesc:"Value % 高い順", sortVAsc:"Value % 低い順", sortPDesc:"価格 高い順", sortPAsc:"価格 安い順", sortName:"名前順",
+    count:(n)=>n+" 件", newTatari:"新タタ（New Tatari）パック", newTatariIntro:"新キャラ登場時に買える選択式パック。Value % は Pinballs / Wishboxes / Tatari Capsules のみで計算されています（弁当・フルーツ類は選択枠のため計算外）。",
+    links:"リンク", unknown:"名前未判明", releasingToday:"本日実装日！",
+    dayOf:(a,b)=>a+"日目 / "+b+"日間", starts:(t)=>t+" 開始", newAt:(t)=>"~"+t,
+    countMain:(n,next)=>"あと"+n+"日で「"+next+"」へ", countSub:(n,next)=>"あと"+n+"日で「"+next+"」へ",
+    nextNewIn:(d)=>"次の実装日: "+d, evBadge:(n)=>"▶ "+n,
+    footer:"非公式ファンサイトです。「モンスターサバイバル / Clash of Critters」は FARLIGHT のゲームです。本サイトは個人が作成した非公式の情報まとめです。",
+    months:["1月","2月","3月","4月","5月","6月","7月","8月","9月","10月","11月","12月"], monthFmt:(y,m)=>y+"年 "+m,
+    wd:["日","月","火","水","木","金","土"] },
+  en: { title:"🗓️ Event & New Character Calendar", subtitle:"See ongoing events and new character release dates at a glance",
+    ongoing:"Ongoing Event", ongoingPaid:"Ongoing Paid Event", nextNew:"Next New Character", today:"Today",
+    rotation:"📅 Event Rotation", nowLabel:"Now:", sched:"📆 Schedule (tap a date to switch the evolution table below)",
+    buffNote:"* Effects last 1 week from release, so one of the following applies", thisWeek:"This week", prevWeek:"Continuing",
+    evoSuffix:" — Recommended Evolution", evoNote:"* Island Treasure and pinballs are not listed.",
+    fT3:"T3 only", fT4:"T4 only", fAll:"All", t3:"T3 Evolution", t4:"T4 Evolution", scroll:"(↔ scrollable)",
+    packs:"Paid Packs — Value % List", packsIntro:"Pack value index used by the overseas community. 100% = baseline pack; higher is better value. Event packs carry a badge of their event.",
+    cName:"Pack", cType:"Type", cPrice:"Price", cValue:"Value %", cContents:"Contents", cNotes:"Notes",
+    typeAll:"All types", sortVDesc:"Value % high → low", sortVAsc:"Value % low → high", sortPDesc:"Price high → low", sortPAsc:"Price low → high", sortName:"Name",
+    count:(n)=>n+" packs", newTatari:"New Tatari Packs", newTatariIntro:"Choice packs sold when a new character launches. Their Value % counts only Pinballs / Wishboxes / Tatari Capsules (bento & fruit are choice slots, excluded).",
+    links:"Links", unknown:"Name TBA", releasingToday:"Releasing today!",
+    dayOf:(a,b)=>"Day "+a+" of "+b, starts:(t)=>"Starts "+t, newAt:(t)=>"~"+t,
+    countMain:(n,next)=>n+" day(s) until \""+next+"\"", countSub:(n,next)=>n+" day(s) until \""+next+"\"",
+    nextNewIn:(d)=>"Next release: "+d, evBadge:(n)=>"▶ "+n,
+    footer:"Unofficial fan site. Monster Survival / Clash of Critters is a game by FARLIGHT. This is a personal, unofficial information summary.",
+    months:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"], monthFmt:(y,m)=>m+" "+y,
+    wd:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"] },
+  ru: { title:"🗓️ Календарь событий и персонажей", subtitle:"Текущие события и даты выхода новых персонажей — в одном месте",
+    ongoing:"Текущее событие", ongoingPaid:"Текущее платное событие", nextNew:"Следующий новый персонаж", today:"Сегодня",
+    rotation:"📅 Ротация событий", nowLabel:"Сейчас:", sched:"📆 Расписание (нажмите дату, чтобы сменить таблицу эволюции)",
+    buffNote:"* Эффект длится 1 неделю с момента открытия — применяется один из вариантов ниже", thisWeek:"Эта неделя", prevWeek:"Продолжается",
+    evoSuffix:" — Рекомендуемая эволюция", evoNote:"* Остров сокровищ и пинболы не указаны.",
+    fT3:"Только T3", fT4:"Только T4", fAll:"Все", t3:"Эволюция T3", t4:"Эволюция T4", scroll:"(↔ прокрутка)",
+    packs:"Платные наборы — список Value %", packsIntro:"Индекс ценности наборов, используемый зарубежным сообществом. 100% = базовый набор; чем выше, тем выгоднее. У событийных наборов есть значок события.",
+    cName:"Набор", cType:"Тип", cPrice:"Цена", cValue:"Value %", cContents:"Содержимое", cNotes:"Примечания",
+    typeAll:"Все типы", sortVDesc:"Value % по убыванию", sortVAsc:"Value % по возрастанию", sortPDesc:"Цена по убыванию", sortPAsc:"Цена по возрастанию", sortName:"По имени",
+    count:(n)=>n+" наборов", newTatari:"Наборы New Tatari", newTatariIntro:"Наборы с выбором, продающиеся при выходе нового персонажа. Их Value % считается только по Pinballs / Wishboxes / Tatari Capsules.",
+    links:"Ссылки", unknown:"Имя неизвестно", releasingToday:"Выходит сегодня!",
+    dayOf:(a,b)=>"День "+a+" из "+b, starts:(t)=>"Старт "+t, newAt:(t)=>"~"+t,
+    countMain:(n,next)=>"Через "+n+" дн. — «"+next+"»", countSub:(n,next)=>"Через "+n+" дн. — «"+next+"»",
+    nextNewIn:(d)=>"Следующий выход: "+d, evBadge:(n)=>"▶ "+n,
+    footer:"Неофициальный фан-сайт. Monster Survival / Clash of Critters — игра FARLIGHT. Это личный неофициальный обзор информации.",
+    months:["Январь","Февраль","Март","Апрель","Май","Июнь","Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"], monthFmt:(y,m)=>m+" "+y,
+    wd:["Вс","Пн","Вт","Ср","Чт","Пт","Сб"] },
+  zh: { title:"🗓️ 活动与新角色日历", subtitle:"一眼查看正在进行的活动与新角色上线日期",
+    ongoing:"进行中的活动", ongoingPaid:"进行中的付费活动", nextNew:"下一个新角色", today:"今天",
+    rotation:"📅 活动轮换信息", nowLabel:"当前进行中:", sched:"📆 日程（点击日期可切换下方进化表）",
+    buffNote:"※效果自开放起持续1周，因此为以下两种之一", thisWeek:"本周开放", prevWeek:"上周延续",
+    evoSuffix:" 的推荐进化", evoNote:"※不包含岛屿宝藏与弹珠。",
+    fT3:"仅T3", fT4:"仅T4", fAll:"全部", t3:"T3 进化", t4:"T4 进化", scroll:"(↔ 可横向滚动)",
+    packs:"付费礼包 Value 一览", packsIntro:"海外社区使用的礼包价值指标（Value %）。100% 为基准礼包，数值越高越划算。活动礼包带有对应活动徽章。",
+    cName:"礼包名", cType:"类型", cPrice:"价格", cValue:"Value %", cContents:"内容", cNotes:"备注",
+    typeAll:"全部类型", sortVDesc:"Value % 从高到低", sortVAsc:"Value % 从低到高", sortPDesc:"价格从高到低", sortPAsc:"价格从低到高", sortName:"按名称",
+    count:(n)=>n+" 个", newTatari:"新塔塔（New Tatari）礼包", newTatariIntro:"新角色上线时可购买的自选礼包。其 Value % 仅按 Pinballs / Wishboxes / Tatari Capsules 计算（便当、水果为自选枠，不计入）。",
+    links:"链接", unknown:"名称未公布", releasingToday:"今天上线！",
+    dayOf:(a,b)=>"第"+a+"天 / 共"+b+"天", starts:(t)=>t+" 开始", newAt:(t)=>"约"+t,
+    countMain:(n,next)=>"还有"+n+"天到「"+next+"」", countSub:(n,next)=>"还有"+n+"天到「"+next+"」",
+    nextNewIn:(d)=>"下次上线: "+d, evBadge:(n)=>"▶ "+n,
+    footer:"非官方粉丝网站。《怪物生存 / Clash of Critters》是 FARLIGHT 的游戏。本站为个人整理的非官方信息汇总。",
+    months:["1月","2月","3月","4月","5月","6月","7月","8月","9月","10月","11月","12月"], monthFmt:(y,m)=>y+"年"+m,
+    wd:["日","一","二","三","四","五","六"] }
+};
+
+const LINKS = [
+  ["TataDex", "tatadex.org", "https://tatadex.org"],
+  ["TataCalc", "tatacalc.shop", "https://tatacalc.shop"],
+  ["TatariHub", "tatarihub.com", "https://tatarihub.com"],
+  ["モンサバ攻略DB", "monster-survival.com", "https://monster-survival.com"],
+  ["モンサバ攻略Wiki", "monsabawiki.com", "https://www.monsabawiki.com"],
+  ["Official Site", "cc.farlightgames.com", "https://cc.farlightgames.com"],
+  ["Official Store", "store.farlightgames.com/coc", "https://store.farlightgames.com/coc"]
+];
+
+/* ============ STATE & DATE UTILS ============ */
+let lang = "ja", tz = "JST", evoFilter = "all";
+const DAY = 86400000;
+function dkey(y, m, d) { return y + "-" + String(m).padStart(2,"0") + "-" + String(d).padStart(2,"0"); }
+function parseKey(k) { const p = k.split("-").map(Number); return Date.UTC(p[0], p[1]-1, p[2]); }
+function diffDays(aKey, bKey) { return Math.round((parseKey(aKey) - parseKey(bKey)) / DAY); }
+function todayJST() { const n = new Date(Date.now() + 9*3600000); return dkey(n.getUTCFullYear(), n.getUTCMonth()+1, n.getUTCDate()); }
+let selected = todayJST();
+let viewY = Number(selected.slice(0,4)), viewM = Number(selected.slice(5,7));
+
+function mainEvent(key) { const d = diffDays(key, "2026-11-29"); const blk = Math.floor(d/3); const idx = ((blk % 6)+6)%6; return { key: MAIN_CYCLE[idx], day: ((d % 3)+3)%3 + 1, daysLeft: 3 - (((d % 3)+3)%3) }; }
+function nextMainKey(key) { const cyc = MAIN_CYCLE; const cur = mainEvent(key).key; return cyc[(cyc.indexOf(cur)+1)%6]; }
+function subEvent(key) { const d = diffDays(key, "2026-11-30"); const blk = Math.floor(d/3); const idx = ((blk % 4)+4)%4; return { key: SUB_CYCLE[idx], day: ((d % 3)+3)%3 + 1, daysLeft: 3 - (((d % 3)+3)%3) }; }
+function nextSubKey(key) { const cur = subEvent(key).key; return SUB_CYCLE[(SUB_CYCLE.indexOf(cur)+1)%4]; }
+function buffIndex(key) { const t = parseKey(key); const dow = new Date(t).getUTCDay(); const mon = t - ((dow + 6) % 7) * DAY; const weeks = Math.round((mon - parseKey("2026-11-30")) / (7*DAY)); return ((weeks % 3)+3)%3; }
+function isNewDay(key) { const d = diffDays(key, "2026-12-02"); return ((d % 14)+14)%14 === 0; }
+function newCharEntry(key) { return NEW_CHARACTERS.find(e => e.date === key) || null; }
+function nextNewDate(fromKey) { let d = diffDays(fromKey, "2026-12-02"); let add = ((14 - ((d % 14)+14)%14) % 14); if (add === 0 && fromKey !== todayJST()) add = 0; const t = parseKey(fromKey) + add*DAY; const dt = new Date(t); return dkey(dt.getUTCFullYear(), dt.getUTCMonth()+1, dt.getUTCDate()); }
+function evName(k) { const e = EV[k]; return lang === "ja" ? e.ja : e[lang]; }
+function evBarName(k) { const e = EV[k]; return lang === "ja" ? e.short : e[lang]; }
+function subName(k) { return SUB[k][lang]; }
+function charName(ja) { if (lang === "ja" || lang === "ru") return ja; const c = CHARS[ja]; if (!c) return ja; if (lang === "en") return c.en || ja; if (lang === "zh") return c.zh || ja; return ja; }
+function startTime() { return tz === "JST" ? "9:00 JST" : "0:00 UTC"; }
+function newTime() { return tz === "JST" ? "18:00 JST" : "9:00 UTC"; }
+function fmtDate(key) { const p = key.split("-").map(Number); const t = I18N[lang]; if (lang==="ja"||lang==="zh") return p[0]+"年"+p[1]+"月"+p[2]+"日"; if (lang==="en") return t.months[p[1]-1]+" "+p[2]+", "+p[0]; return p[2]+" "+t.months[p[1]-1]+" "+p[0]; }
+
+/* ============ RENDER ============ */
+const $ = id => document.getElementById(id);
+function renderStatic() {
+  const t = I18N[lang];
+  document.documentElement.lang = lang;
+  $("t-title").textContent = t.title; $("t-subtitle").textContent = t.subtitle;
+  $("t-ongoing").textContent = t.ongoing; $("t-ongoingpaid").textContent = t.ongoingPaid; $("t-nextnew").textContent = t.nextNew;
+  $("t-rotation").textContent = t.rotation; $("t-nowlabel").textContent = t.nowLabel; $("t-sched").textContent = t.sched;
+  $("t-buffnote").textContent = t.buffNote; $("t-thisweek").textContent = t.thisWeek; $("t-prevweek").textContent = t.prevWeek;
+  $("t-evonote").textContent = t.evoNote;
+  $("f-t3").textContent = t.fT3; $("f-t4").textContent = t.fT4; $("f-all").textContent = t.fAll;
+  $("t-packs").textContent = t.packs; $("t-packsintro").textContent = t.packsIntro;
+  $("c-name").textContent = t.cName; $("c-type").textContent = t.cType; $("c-price").textContent = t.cPrice; $("c-value").textContent = t.cValue; $("c-contents").textContent = t.cContents; $("c-notes").textContent = t.cNotes;
+  $("c2-name").textContent = t.cName; $("c2-price").textContent = t.cPrice; $("c2-value").textContent = t.cValue; $("c2-contents").textContent = t.cContents; $("c2-notes").textContent = t.cNotes;
+  $("t-newtatari").textContent = t.newTatari; $("t-newtatariintro").textContent = t.newTatariIntro;
+  $("t-links").textContent = t.links; $("t-footer").textContent = t.footer;
+  const so = $("sortsel").options; so[0].text = t.sortVDesc; so[1].text = t.sortVAsc; so[2].text = t.sortPDesc; so[3].text = t.sortPAsc; so[4].text = t.sortName;
+  $("wdrow").innerHTML = t.wd.map(w => "<th>"+w+"</th>").join("");
+  $("linklist").innerHTML = LINKS.map(l => '<a href="'+l[2]+'" target="_blank" rel="noopener">'+l[0]+'<span>'+l[1]+'</span></a>').join("");
+  if ($("typefilter").options.length) $("typefilter").options[0].text = t.typeAll;
+  renderExplain();
+}
+function renderStatus() {
+  const t = I18N[lang], today = todayJST();
+  const me = mainEvent(today), se = subEvent(today);
+  $("now-main").textContent = evName(me.key);
+  $("now-main-sub").textContent = t.dayOf(me.day, 3) + " ・ " + t.starts(startTime()) + " ・ " + t.countMain(me.daysLeft, evName(nextMainKey(today)));
+  $("now-sub").textContent = subName(se.key);
+  $("now-sub-sub").textContent = t.dayOf(se.day, 3) + " ・ " + t.countSub(se.daysLeft, subName(nextSubKey(today)));
+  $("now-ev").textContent = "【" + evName(me.key) + "】";
+  $("now-count").textContent = t.countMain(me.daysLeft, evName(nextMainKey(today)));
+  const nd = nextNewDate(today), entry = newCharEntry(nd);
+  let nm = t.unknown;
+  if (entry && entry.name) nm = entry.name[lang] || entry.name.ja;
+  $("next-new").textContent = nm;
+  $("next-new-sub").textContent = (nd === today ? t.releasingToday + " " : "") + fmtDate(nd) + " " + t.newAt(newTime());
+}
+function buffImgs(set) { return set.map(b => '<img src="'+BUFF_ICONS[b]+'" alt="'+b+'" title="'+b+'">').join(""); }
+function buffText(set) { return set.join(" ＆ "); }
+function renderCalendar() {
+  const t = I18N[lang], today = todayJST();
+  $("monthlabel").textContent = t.monthFmt(viewY, t.months[viewM-1]);
+  const first = new Date(Date.UTC(viewY, viewM-1, 1)).getUTCDay();
+  const dim = new Date(Date.UTC(viewY, viewM, 0)).getUTCDate();
+  let html = "", row = "";
+  for (let i = 0; i < first; i++) row += '<td class="cell empty"></td>';
+  for (let d = 1; d <= dim; d++) {
+    const key = dkey(viewY, viewM, d), me = mainEvent(key), se = subEvent(key), bi = buffIndex(key);
+    const cls = ["cell"]; if (key === today) cls.push("today"); if (key === selected) cls.push("sel");
+    row += '<td class="'+cls.join(" ")+'" data-date="'+key+'">'
+      + '<div class="dnum">'+d + (isNewDay(key) ? '<span class="newbadge">NEW</span>' : "") + (key === today ? '<span class="todaybadge">'+t.today+'</span>' : "") + '</div>'
+      + '<div class="buffs">'+buffImgs(BUFF_SETS[bi])+'</div>'
+      + '<div class="evbar" style="background:'+EV[me.key].color+'">'+evBarName(me.key)+'</div>'
+      + '<div class="subev">'+subName(se.key)+'</div></td>';
+    if ((first + d) % 7 === 0) { html += "<tr>"+row+"</tr>"; row = ""; }
+  }
+  if (row) { const rem = 7 - ((first + dim) % 7); if (rem < 7) for (let i = 0; i < rem; i++) row += '<td class="cell empty"></td>'; html += "<tr>"+row+"</tr>"; }
+  $("calbody").innerHTML = html;
+  document.querySelectorAll("td.cell[data-date]").forEach(td => td.addEventListener("click", () => {
+    selected = td.dataset.date; evoFilter = "t3"; syncFilterBtns(); renderCalendar(); renderBuffNote(); renderEvo();
+  }));
+}
+function renderBuffNote() {
+  const bi = buffIndex(selected), prev = (bi + 2) % 3;
+  $("buff-this").innerHTML = buffImgs(BUFF_SETS[bi]) + ' <span class="bname">'+buffText(BUFF_SETS[bi])+'</span>';
+  $("buff-prev").innerHTML = buffImgs(BUFF_SETS[prev]) + ' <span class="bname">'+buffText(BUFF_SETS[prev])+'</span>';
+}
+function evoCell(c, isT4) {
+  const ch = CHARS[c[0]];
+  const icon = ch ? '<img src="'+ch.icon+'" alt="" loading="lazy">' : "";
+  return '<div class="evocell">'+icon+'<div><div class="nm">'+charName(c[0])+'</div><div class="mt">'+c[1]+'</div>'
+    + (isT4 && c[2] ? '<div class="tr">'+c[2]+'</div>' : "") + '</div></div>';
+}
+function renderEvo() {
+  const t = I18N[lang];
+  const ek = mainEvent(selected).key;
+  const head = (EVO_HEADING[ek] && EVO_HEADING[ek][lang]) || evName(ek);
+  $("evo-title").textContent = "🔥 " + head + t.evoSuffix;
+  const data = EVO[ek]; let html = "";
+  if (evoFilter === "all" || evoFilter === "t3") {
+    html += '<div class="tierhead"><span class="sq3">■</span> '+t.t3+'</div><div class="evogrid">' + data.t3.map(c => evoCell(c, false)).join("") + '</div>';
+  }
+  if (evoFilter === "all" || evoFilter === "t4") {
+    html += '<div class="tierhead"><span class="sq4">■</span> '+t.t4+' <span class="scrollhint">'+t.scroll+'</span></div><div class="evoscroll"><div class="evogrid">' + data.t4.map(c => evoCell(c, true)).join("") + '</div></div>';
+  }
+  $("evo-body").innerHTML = html;
+}
+function syncFilterBtns() { document.querySelectorAll("#evofilters button").forEach(b => b.classList.toggle("on", b.dataset.f === evoFilter)); }
+
+/* ============ PACKS ============ */
+const RES_LABELS = ["Pinballs","Wishboxes","Tatari Capsules","Delicate Bento","Deluxe Bento","Glitter Fruit","Pills","Scan Capsules"];
+function packEventKey(name) {
+  if (/^Marathon Pack/.test(name)) return "race";
+  if (/^Fishing Pack/.test(name)) return "fishing";
+  if (/^Treasure Pack/.test(name)) return "treasure";
+  if (/^Cozy Farm Pack/.test(name)) return "farm";
+  if (/^Zobo Shooter Pack/.test(name)) return "siege";
+  if (/Gold ?Rush/i.test(name)) return "island";
+  return null;
+}
+function num(v) { return Number(String(v).replace(/[$,]/g, "")) || 0; }
+function contentsStr(p, labels) {
+  const parts = [];
+  labels.forEach((lb, i) => { const v = p[5+i]; if (v && v !== "—") parts.push(lb+" ×"+v); });
+  return parts.join(", ");
+}
+function renderPacks() {
+  const t = I18N[lang];
+  const tf = $("typefilter").value, sv = $("sortsel").value;
+  let rows = PACKS.filter(p => tf === "ALL" || p[1] === tf);
+  const by = { "value-desc": (a,b)=>num(b[4])-num(a[4]), "value-asc": (a,b)=>num(a[4])-num(b[4]),
+    "price-desc": (a,b)=>num(b[2])-num(a[2]), "price-asc": (a,b)=>num(a[2])-num(b[2]), "name": (a,b)=>a[0].localeCompare(b[0]) };
+  rows = rows.slice().sort(by[sv]);
+  $("packcount").textContent = t.count(rows.length);
+  $("packbody").innerHTML = rows.map(p => {
+    const ek = packEventKey(p[0]);
+    const v = num(p[4]); const vcls = v >= 300 ? "hot" : (v >= 150 ? "good" : (v < 100 ? "low" : ""));
+    const badge = ek ? '<br><a class="evbadge" data-ev="'+ek+'">'+t.evBadge(evName(ek))+'</a>' : "";
+    const other = p[13] && p[13] !== "—" ? '<br><span class="nt">+ '+p[13]+'</span>' : "";
+    const note = p[14] && p[14] !== "—" ? p[14] : "";
+    return "<tr><td class='nm'>"+p[0]+badge+"</td><td>"+p[1]+"</td><td style='white-space:nowrap'>"+p[2]+"<br><span class='nt'>"+p[3]+" Gems</span></td>"
+      + "<td class='val "+vcls+"'>"+p[4]+"</td><td>"+contentsStr(p, RES_LABELS)+other+"</td><td class='nt'>"+note+"</td></tr>";
+  }).join("");
+  document.querySelectorAll(".evbadge").forEach(a => a.addEventListener("click", () => {
+    const ek = a.dataset.ev;
+    if (ek !== "island") { let k = todayJST(); for (let i = 0; i < 20; i++) { if (mainEvent(k).key === ek) break; const nx = new Date(parseKey(k)+DAY); k = dkey(nx.getUTCFullYear(), nx.getUTCMonth()+1, nx.getUTCDate()); } selected = k; viewY = Number(k.slice(0,4)); viewM = Number(k.slice(5,7)); evoFilter = "t3"; syncFilterBtns(); renderCalendar(); renderBuffNote(); renderEvo(); }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }));
+  $("ntbody").innerHTML = NEW_TATARI_PACKS.map(p => {
+    const v = num(p[4]); const vcls = v >= 300 ? "hot" : "good";
+    const other = p[11] && p[11] !== "—" ? '<br><span class="nt">+ '+p[11]+'</span>' : "";
+    const note = p[12] && p[12] !== "—" ? p[12] : "";
+    return "<tr><td class='nm'>"+p[0]+"</td><td style='white-space:nowrap'>"+p[2]+"<br><span class='nt'>"+p[3]+" Gems</span></td>"
+      + "<td class='val "+vcls+"'>"+p[4]+"</td><td>"+contentsStr(p, RES_LABELS.slice(0,6))+other+"</td><td class='nt'>"+note+"</td></tr>";
+  }).join("");
+}
+function renderExplain() {
+  const rows = [["Pinballs","0.556"],["Wishboxes","400"],["Tatari Capsules","40"],["Delicate Bento","143"],["Deluxe Bento","238"],["Glitter Fruit","250"],["Pills","250"],["Scan Capsules","2"],["Energy Drinks","0.72"]]
+    .map(r => "<tr><td>"+r[0]+"</td><td>"+r[1]+"</td></tr>").join("");
+  const tbl = '<table><tr><th>Resource</th><th>Gems</th></tr>'+rows+'</table>';
+  const ex = {
+    ja: '<h3>Value % の計算方法</h3><p>Value % は「そのパックが基準パック（Standard Pack = 100%）と比べてどれだけお得か」を表す指標です。$1 = 100 Ignis Gems として換算します。</p><code>Value % = Σ（資源の数量 × ジェム単価） ÷ パック価格（ジェム） × 100</code><p>資源のジェム単価:</p>'+tbl+'<p>計算に入らないもの: Other Contents（Candy など）と、イベント素材（Fertilizer / Rods / Pickaxes / Skateboards / Shooter Coins）は Value % に含まれません。そのためイベント系パックの % は実際より低めに表示されます。</p><p>計算例 — Deepsea Dive Pass（$19.99 = 2,000 Gems）: Pinballs 3,120×0.556 + Wishboxes 34×400 + Tatari Capsules 30×40 + Delicate Bento 6×143 + Scan Capsules 1,000×2 = 19,392 ÷ 2,000 × 100 ≒ <b>970%</b></p>',
+    en: '<h3>How Value % is calculated</h3><p>Value % shows how good a pack is compared with the baseline pack (Standard Pack = 100%). Conversion: $1 = 100 Ignis Gems.</p><code>Value % = Σ (quantity × gem unit price) ÷ pack price (gems) × 100</code><p>Gem unit prices:</p>'+tbl+'<p>Not counted: Other Contents (e.g. Candy) and event materials (Fertilizer / Rods / Pickaxes / Skateboards / Shooter Coins) are excluded, so event packs read lower than their real value.</p><p>Example — Deepsea Dive Pass ($19.99 = 2,000 Gems): Pinballs 3,120×0.556 + Wishboxes 34×400 + Tatari Capsules 30×40 + Delicate Bento 6×143 + Scan Capsules 1,000×2 = 19,392 ÷ 2,000 × 100 ≈ <b>970%</b></p>',
+    ru: '<h3>Как считается Value %</h3><p>Value % показывает выгодность набора по сравнению с базовым (Standard Pack = 100%). Курс: $1 = 100 Ignis Gems.</p><code>Value % = Σ (количество × цена в гемах) ÷ цена набора (гемы) × 100</code><p>Цены ресурсов в гемах:</p>'+tbl+'<p>Не учитываются: Other Contents (например Candy) и событийные материалы (Fertilizer / Rods / Pickaxes / Skateboards / Shooter Coins), поэтому % событийных наборов занижен.</p><p>Пример — Deepsea Dive Pass ($19.99 = 2,000 гемов): Pinballs 3,120×0.556 + Wishboxes 34×400 + Tatari Capsules 30×40 + Delicate Bento 6×143 + Scan Capsules 1,000×2 = 19,392 ÷ 2,000 × 100 ≈ <b>970%</b></p>',
+    zh: '<h3>Value % 的计算方法</h3><p>Value % 表示该礼包与基准礼包（Standard Pack = 100%）相比有多划算。换算：$1 = 100 Ignis Gems。</p><code>Value % = Σ（资源数量 × 宝石单价） ÷ 礼包价格（宝石） × 100</code><p>资源宝石单价：</p>'+tbl+'<p>不计入：Other Contents（如 Candy）与活动素材（Fertilizer / Rods / Pickaxes / Skateboards / Shooter Coins）不包含在 Value % 中，因此活动礼包的 % 会偏低。</p><p>计算例 — Deepsea Dive Pass（$19.99 = 2,000 Gems）：Pinballs 3,120×0.556 + Wishboxes 34×400 + Tatari Capsules 30×40 + Delicate Bento 6×143 + Scan Capsules 1,000×2 = 19,392 ÷ 2,000 × 100 ≈ <b>970%</b></p>'
+  };
+  $("explain").innerHTML = ex[lang];
+}
+function renderAll() { renderStatic(); renderStatus(); renderCalendar(); renderBuffNote(); renderEvo(); renderPacks(); }
+
+/* ============ EVENTS ============ */
+$("tzseg").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; tz = b.dataset.tz; document.querySelectorAll("#tzseg button").forEach(x => x.classList.toggle("on", x === b)); renderStatus(); });
+$("langseg").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; lang = b.dataset.lang; document.querySelectorAll("#langseg button").forEach(x => x.classList.toggle("on", x === b)); renderAll(); });
+$("prevM").addEventListener("click", () => { viewM--; if (viewM < 1) { viewM = 12; viewY--; } renderCalendar(); });
+$("nextM").addEventListener("click", () => { viewM++; if (viewM > 12) { viewM = 1; viewY++; } renderCalendar(); });
+$("evofilters").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; evoFilter = b.dataset.f; syncFilterBtns(); renderEvo(); });
+$("typefilter").addEventListener("change", renderPacks);
+$("sortsel").addEventListener("change", renderPacks);
+
+/* init pack type filter */
+(function(){ const types = ["ALL", ...new Set(PACKS.map(p => p[1]))]; $("typefilter").innerHTML = types.map(x => '<option value="'+x+'">'+x+'</option>').join(""); $("typefilter").options[0].text = "All types"; })();
+renderAll();
+</script>
+<script>
+(function(){var b=document.getElementById("themeToggle");if(!b)return;function sync(){var d=document.documentElement.getAttribute("data-theme")==="dark";b.textContent=d?"\u2600\uFE0F":"\U0001F319";}b.addEventListener("click",function(){var d=document.documentElement.getAttribute("data-theme")==="dark";var t=d?"light":"dark";document.documentElement.setAttribute("data-theme",t);try{localStorage.setItem("ms-theme",t);}catch(e){}sync();});sync();})();
+</script>
+</body>
+</html>
