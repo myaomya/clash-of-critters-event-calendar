@@ -272,6 +272,29 @@
   .charrow .cevrow { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
   .charrow .cmat { font-size: 12px; color: var(--sub); }
   .charresults .nodata { font-size: 13px; color: var(--sub); padding: 2px; }
+  /* ===== tools (pack value calculator / pinball planner) ===== */
+  .toolbox { background: var(--buffrow); border-radius: 14px; padding: 16px; margin-top: 14px; }
+  .toolbox h3 { font-size: 16px; font-weight: 700; }
+  .toolbox p.intro { color: var(--sub); font-size: 13.5px; margin-top: 6px; line-height: 1.6; }
+  .calcrows { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; margin-top: 12px; }
+  .calcrow { display: flex; align-items: center; gap: 8px; }
+  .calcrow label { flex: 1 1 auto; font-size: 13.5px; min-width: 0; line-height: 1.35; }
+  .calcrow label .nt { display: block; }
+  .calcrow input, .calcprice input { font-family: inherit; font-size: 14px; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--input-border); background: var(--input-bg); color: var(--text); min-height: 40px; width: 96px; flex: none; text-align: right; }
+  .calcprice { display: flex; align-items: center; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+  .calcprice label { font-size: 14px; font-weight: 700; }
+  .toolres { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 10px; }
+  .toolres .tr-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 3px 0; font-size: 14px; }
+  .toolres .tr-row span { color: var(--sub); }
+  .toolres .tr-row b { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .toolres .tr-row.big { font-size: 15px; }
+  .toolres .tr-row.big b { font-size: 22px; }
+  .toolmsg { margin-top: 8px; font-size: 13.5px; color: var(--sub); line-height: 1.6; }
+  .planrows { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+  .planrow { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .planrow label { flex: 1 1 150px; font-size: 14px; }
+  .planrow .pval { font-weight: 700; font-variant-numeric: tabular-nums; }
+  .planrow select { font-family: inherit; font-size: 14px; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--input-border); background: var(--input-bg); color: var(--text); min-height: 40px; }
   /* ===== responsive: tablet ===== */
   @media (max-width: 900px) {
     .evogrid { grid-template-columns: repeat(2, 1fr); }
@@ -320,6 +343,8 @@
     table.packs td[data-label]::before { content: attr(data-label); display: block; font-size: 11px; color: var(--faint); font-weight: 700; letter-spacing: .03em; margin-bottom: 1px; }
     table.packs td.nm { font-size: 14.5px; }
     .explain { padding: 14px; }
+    .calcrows { grid-template-columns: 1fr; }
+    .toolbox { padding: 14px; }
   }
   /* ===== responsive: small smartphone (<=430px) ===== */
   @media (max-width: 430px) {
@@ -337,6 +362,7 @@
     #langseg button { padding: 8px 7px; }
     .buffrow { padding: 7px 9px; gap: 7px; }
     .buffnote { font-size: 12px; }
+    .bottomnav button { font-size: 10.5px; }
     .evoscroll .evogrid { min-width: 520px; }
     .tierhead { font-size: 15px; }
   }
@@ -451,6 +477,27 @@
     </div>
   </details>
 
+  <details class="acc" id="acc-tools">
+    <summary><span id="t-tools">便利ツール</span><span class="chev">▾</span></summary>
+    <div class="accbody">
+      <p class="intro" id="t-toolsintro">パックの Value % を自分で計算できる計算機と、1日のピンボール収入を見積もるプランナーです。</p>
+      <div class="toolbox">
+        <h3 id="t-calctitle">パックValue計算機</h3>
+        <p class="intro" id="t-calcintro">パックの内容（資源の数量）と価格を入力すると、パック一覧と同じ単価で Value % を計算します。イベント素材や Candy などは計算に含まれません。</p>
+        <div class="calcrows" id="calcrows"></div>
+        <div class="calcprice"><label for="calc-price" id="t-calcprice">パック価格（USD）</label><input type="number" id="calc-price" min="0" step="0.01" inputmode="decimal" placeholder="4.99"></div>
+        <div id="calc-result"></div>
+      </div>
+      <div class="toolbox">
+        <h3 id="t-plantitle">ピンボール収支プランナー</h3>
+        <p class="intro" id="t-planintro">1日に得られるピンボールの目安を試算します。イベントに回せる量や、目標まで貯める日数の目安にどうぞ。</p>
+        <div class="planrows" id="planrows"></div>
+        <div id="plan-result"></div>
+        <p class="fxnote" id="t-plannote"></p>
+      </div>
+    </div>
+  </details>
+
   <details class="acc" id="acc-codes">
     <summary><span id="t-codes">ギフトコード一覧</span><span class="chev">▾</span></summary>
     <div class="accbody">
@@ -523,6 +570,7 @@
     <button data-target="acc-times"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="nv-label" id="nv-times">時刻</span></button>
     <button data-target="acc-rec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.6l2.55 5.2 5.75.8-4.15 4.05 1 5.7L12 16.7l-5.15 2.65 1-5.7L3.7 9.6l5.75-.8z"/></svg><span class="nv-label" id="nv-rec">おすすめ</span></button>
     <button data-target="acc-packs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5"/><path d="M12 12v9"/></svg><span class="nv-label" id="nv-packs">パック</span></button>
+    <button data-target="acc-tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7.5h7"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 15.5h.01M12 15.5h.01M15.5 15.5h.01"/></svg><span class="nv-label" id="nv-tools">ツール</span></button>
     <button data-target="acc-codes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a3 3 0 0 0 0 6v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a3 3 0 0 0 0-6z"/><path d="M13 7v2M13 11v2M13 15v2"/></svg><span class="nv-label" id="nv-codes">コード</span></button>
     <button data-target="acc-materials"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5L16.7 16.7"/></svg><span class="nv-label" id="nv-materials">素材・検索</span></button>
   </div>
@@ -847,6 +895,50 @@ const I18N7 = {
     faq:"常见问题", faqIntro:"官方FAQ中的确定信息汇总。有疑问时可先从这里确认。" }
 };
 Object.keys(I18N7).forEach(k => Object.assign(I18N[k], I18N7[k]));
+/* Strings for the tools block: pack Value calculator + pinball income planner (added 2026-12-02) */
+const I18N8 = {
+  ja: { tools:"便利ツール", toolsIntro:"パックの Value % を自分で計算できる計算機と、1日のピンボール収入を見積もるプランナーです。", navTools:"ツール",
+    calcTitle:"パックValue計算機", calcIntro:"パックの内容（資源の数量）と価格を入力すると、パック一覧と同じ単価で Value % を計算します。イベント素材や Candy などは計算に含まれません。",
+    calcPriceLabel:"パック価格（USD）", calcTotal:"合計ジェム価値", calcPriceGems:"価格のジェム換算", calcNeedPrice:"価格を入力すると Value % を計算します。", perItem:"ジェム/個",
+    vGreat:"とてもお得です（基準パックの3倍以上）。", vGood:"お得な水準です。", vStd:"基準パック（100%）並みの標準的な水準です。", vPoor:"基準パックを下回る割高な水準です。",
+    planTitle:"ピンボール収支プランナー", planIntro:"1日に得られるピンボールの目安を試算します。イベントに回せる量や、目標まで貯める日数の目安にどうぞ。",
+    planBase:"基本収入", planTree:"ピンボールツリーの回収", planHorde:"ゾンビラッシュ（ホルデ）",
+    treeOpts:[[400,"満タンまで回収（400）"],[200,"半分ほど（200）"],[100,"少しだけ（100）"],[0,"回収しない（0）"]],
+    hordeOpts:[[660,"最高ランクを取る（660）"],[330,"半分ほど（330）"],[0,"参加しない（0）"]],
+    planDaily:"1日", planCycle:"イベント1周期（3日）", planWeekly:"1週間", planMonthly:"1か月（30日）", planSave6000:"6,000個ためるまで", planDays:(n)=>"約 "+n+" 日",
+    planNote:"※ 基本収入419・ツリー400・ホルデ660は、プレイヤー間で共有されている目安の計算式（419 ＋ ツリー400 ＋ ホルデ660）をもとにした概算です。ツリーの値は上限まで貯めて回収した場合で、回収頻度により変わります。ホルデ660は1日の報酬プールの上限で、最も高いランクの報酬だけがもらえます。実際の収入は進行度や参加状況により異なります。" },
+  en: { tools:"Tools", toolsIntro:"A calculator that works out any pack's Value %, and a planner that estimates your daily Pinball income.", navTools:"Tools",
+    calcTitle:"Pack Value Calculator", calcIntro:"Enter a pack's contents (resource amounts) and its price to calculate its Value % with the same unit prices as the pack list. Event materials and Candy are not counted.",
+    calcPriceLabel:"Pack price (USD)", calcTotal:"Total gem value", calcPriceGems:"Price in gems", calcNeedPrice:"Enter a price to calculate the Value %.", perItem:"gems each",
+    vGreat:"Excellent value (3x the baseline pack or more).", vGood:"Good value.", vStd:"About the same as the baseline pack (100%).", vPoor:"Below the baseline pack — poor value.",
+    planTitle:"Pinball Income Planner", planIntro:"Estimate how many Pinballs you can earn per day — useful for planning how many you can spend on events and how long saving up will take.",
+    planBase:"Base income", planTree:"Pinball Tree harvest", planHorde:"Horde Invasion",
+    treeOpts:[[400,"Harvest in full (400)"],[200,"About half (200)"],[100,"A little (100)"],[0,"None (0)"]],
+    hordeOpts:[[660,"Top rank (660)"],[330,"About half (330)"],[0,"Don't play (0)"]],
+    planDaily:"Per day", planCycle:"Per event cycle (3 days)", planWeekly:"Per week", planMonthly:"Per month (30 days)", planSave6000:"To save 6,000", planDays:(n)=>"about "+n+" days",
+    planNote:"* The base 419, Tree 400 and Horde 660 figures are rough estimates based on a formula shared among players (419 + Tree 400 + Horde 660). The Tree figure assumes harvesting at the storage cap and varies with how often you collect. Horde 660 is the daily reward-pool cap, paid only for your highest rank. Actual income depends on your progress and participation." },
+  ru: { tools:"Инструменты", toolsIntro:"Калькулятор Value % для любого набора и планировщик ежедневного дохода пинболов.", navTools:"Инструменты",
+    calcTitle:"Калькулятор Value набора", calcIntro:"Введите содержимое набора (количество ресурсов) и его цену — Value % будет рассчитан по тем же ценам, что и в списке наборов. Событийные материалы и Candy не учитываются.",
+    calcPriceLabel:"Цена набора (USD)", calcTotal:"Суммарная ценность (гемы)", calcPriceGems:"Цена в гемах", calcNeedPrice:"Введите цену, чтобы рассчитать Value %.", perItem:"гем/шт.",
+    vGreat:"Очень выгодно (в 3 раза выше базового набора и больше).", vGood:"Выгодный уровень.", vStd:"Примерно на уровне базового набора (100%).", vPoor:"Ниже базового набора — невыгодно.",
+    planTitle:"Планировщик дохода пинболов", planIntro:"Оценка того, сколько пинболов можно получать в день: сколько можно потратить на события и как долго копить до цели.",
+    planBase:"Базовый доход", planTree:"Сбор с пинбол-дерева", planHorde:"Нашествие зомби (Орда)",
+    treeOpts:[[400,"Собирать полностью (400)"],[200,"Около половины (200)"],[100,"Немного (100)"],[0,"Не собирать (0)"]],
+    hordeOpts:[[660,"Высший ранг (660)"],[330,"Около половины (330)"],[0,"Не участвовать (0)"]],
+    planDaily:"В день", planCycle:"За цикл события (3 дня)", planWeekly:"В неделю", planMonthly:"В месяц (30 дней)", planSave6000:"До накопления 6 000", planDays:(n)=>"около "+n+" дн.",
+    planNote:"* Цифры «база 419», «дерево 400» и «Орда 660» — приблизительные оценки по формуле, которой делятся игроки (419 + дерево 400 + Орда 660). Значение дерева — при сборе на пределе хранилища и зависит от частоты сбора. 660 Орды — предел дневного пула наград, выплачивается только за высший ранг. Фактический доход зависит от прогресса и участия." },
+  zh: { tools:"实用工具", toolsIntro:"可自行计算礼包 Value % 的计算器，以及估算每日弹珠收入的规划器。", navTools:"工具",
+    calcTitle:"礼包 Value 计算器", calcIntro:"输入礼包内容（各资源数量）与价格，即可按与礼包一览相同的单价计算 Value %。活动素材与 Candy 不计入。",
+    calcPriceLabel:"礼包价格（USD）", calcTotal:"总宝石价值", calcPriceGems:"价格（宝石换算）", calcNeedPrice:"输入价格后即可计算 Value %。", perItem:"宝石/个",
+    vGreat:"非常划算（达到基准礼包的3倍以上）。", vGood:"属于划算的水平。", vStd:"与基准礼包（100%）相当的标准水平。", vPoor:"低于基准礼包，不太划算。",
+    planTitle:"弹珠收支规划器", planIntro:"估算每天可获得的弹珠数量，可用于规划投入活动的量与攒到目标所需的天数。",
+    planBase:"基础收入", planTree:"弹珠树收集", planHorde:"僵尸潮",
+    treeOpts:[[400,"全部收集（400）"],[200,"约一半（200）"],[100,"少量（100）"],[0,"不收集（0）"]],
+    hordeOpts:[[660,"取得最高名次（660）"],[330,"约一半（330）"],[0,"不参加（0）"]],
+    planDaily:"每天", planCycle:"每个活动周期（3天）", planWeekly:"每周", planMonthly:"每月（30天）", planSave6000:"攒到 6,000 个", planDays:(n)=>"约 "+n+" 天",
+    planNote:"※ 基础收入419、弹珠树400、僵尸潮660 是依据玩家间流传的参考公式（419 ＋ 弹珠树400 ＋ 僵尸潮660）得出的估算值。弹珠树数值为攒满上限后收集的情况，会随收集频率变化。僵尸潮660为每日奖励池上限，且仅按最高名次发放。实际收入会因进度与参加情况而不同。" }
+};
+Object.keys(I18N8).forEach(k => Object.assign(I18N[k], I18N8[k]));
 
 /* FAQ: only facts confirmed in the official FAQ channel (2026-12-02). No estimates. */
 const FAQ = [
@@ -936,8 +1028,11 @@ function renderStatic() {
   $("t-history").textContent = t.history; $("t-historyintro").textContent = t.historyIntro;
   $("t-times").textContent = t.times; $("t-timesintro").textContent = t.timesIntro; $("t-timesnote").textContent = t.timesNote;
   $("t-faq").textContent = t.faq; $("t-faqintro").textContent = t.faqIntro;
+  $("t-tools").textContent = t.tools; $("t-toolsintro").textContent = t.toolsIntro;
+  $("t-calctitle").textContent = t.calcTitle; $("t-calcintro").textContent = t.calcIntro; $("t-calcprice").textContent = t.calcPriceLabel;
+  $("t-plantitle").textContent = t.planTitle; $("t-planintro").textContent = t.planIntro; $("t-plannote").textContent = t.planNote;
   $("t-materials").textContent = t.materials; $("t-materialsintro").textContent = t.materialsIntro; $("t-materialsnote").textContent = t.materialsNote;
-  $("nv-cal").textContent = t.navCal; $("nv-times").textContent = t.navTimes; $("nv-rec").textContent = t.navRec; $("nv-packs").textContent = t.navPacks; $("nv-codes").textContent = t.navCodes; $("nv-materials").textContent = t.navMaterials;
+  $("nv-cal").textContent = t.navCal; $("nv-times").textContent = t.navTimes; $("nv-rec").textContent = t.navRec; $("nv-packs").textContent = t.navPacks; $("nv-tools").textContent = t.navTools; $("nv-codes").textContent = t.navCodes; $("nv-materials").textContent = t.navMaterials;
   $("packsearch").placeholder = t.searchPh;
   $("charsearch").placeholder = t.charSearchPh;
   $("fxnote").textContent = t.fxNote + " " + t.rubyNote;
@@ -1340,6 +1435,60 @@ function renderFaq() {
   const t = I18N[lang]; const el = $("faqlist"); if (!el) return;
   el.innerHTML = FAQ.map(f => '<div class="faqitem"><div class="q">' + (f.q[lang] || f.q.ja) + '</div><div class="a">' + (f.a[lang] || f.a.ja) + '</div></div>').join("");
 }
+/* ============ TOOLS (pack Value calculator / pinball income planner) ============ */
+/* Unit prices are the same gem unit prices used by the pack list (see the Value % explanation). */
+const RES_CALC = [
+  { unit: 0.556, names: { ja: "ピンボール", en: "Pinballs", ru: "Пинболы", zh: "弹珠" } },
+  { unit: 400, names: { ja: "ウィッシュボックス", en: "Wishboxes", ru: "Вишбоксы", zh: "许愿盒" } },
+  { unit: 40, names: { ja: "タタリカプセル", en: "Tatari Capsules", ru: "Капсулы Татари", zh: "塔塔胶囊" } },
+  { unit: 143, names: { ja: "デリケート弁当", en: "Delicate Bento", ru: "Деликатный бенто", zh: "精致便当" } },
+  { unit: 238, names: { ja: "デラックス弁当", en: "Deluxe Bento", ru: "Делюкс бенто", zh: "豪华便当" } },
+  { unit: 250, names: { ja: "グリッターフルーツ", en: "Glitter Fruit", ru: "Глиттер-фрукт", zh: "闪亮果实" } },
+  { unit: 250, names: { ja: "ピル", en: "Pills", ru: "Пилюли", zh: "药丸" } },
+  { unit: 2, names: { ja: "スキャンカプセル", en: "Scan Capsules", ru: "Скан-капсулы", zh: "扫描胶囊" } },
+  { unit: 0.72, names: { ja: "エナジードリンク", en: "Energy Drinks", ru: "Энергонапитки", zh: "能量饮料" } }
+];
+let calcQty = RES_CALC.map(() => "");
+let calcPrice = "";
+let planTree = 400, planHorde = 660;
+function calcTotalGems() { let s = 0; RES_CALC.forEach((r, i) => { s += (parseFloat(calcQty[i]) || 0) * r.unit; }); return s; }
+function updateCalc() {
+  const t = I18N[lang]; const el = $("calc-result"); if (!el) return;
+  const usd = parseFloat(calcPrice) || 0;
+  if (!(usd > 0)) { el.innerHTML = '<div class="toolmsg">' + t.calcNeedPrice + '</div>'; return; }
+  const total = calcTotalGems(), pg = usd * 100, val = total / pg * 100;
+  const vcls = val >= 300 ? "hot" : (val >= 150 ? "good" : (val < 100 ? "low" : ""));
+  const verdict = val >= 300 ? t.vGreat : (val >= 150 ? t.vGood : (val >= 100 ? t.vStd : t.vPoor));
+  const f = fmtPrice(String(usd));
+  el.innerHTML = '<div class="toolres">'
+    + '<div class="tr-row"><span>' + t.calcTotal + '</span><b>' + Math.round(total).toLocaleString("en-US") + '</b></div>'
+    + '<div class="tr-row"><span>' + t.calcPriceGems + '</span><b>' + Math.round(pg).toLocaleString("en-US") + ' (' + f.main + ')</b></div>'
+    + '<div class="tr-row big"><span>Value %</span><b class="val ' + vcls + '">' + Math.round(val) + '%</b></div>'
+    + '<div class="toolmsg">' + verdict + '</div></div>';
+}
+function updatePlan() {
+  const t = I18N[lang]; const el = $("plan-result"); if (!el) return;
+  const daily = 419 + planTree + planHorde;
+  const fmt = n => n.toLocaleString("en-US");
+  el.innerHTML = '<div class="toolres">'
+    + '<div class="tr-row"><span>' + t.planDaily + '</span><b>' + fmt(daily) + '</b></div>'
+    + '<div class="tr-row"><span>' + t.planCycle + '</span><b>' + fmt(daily * 3) + '</b></div>'
+    + '<div class="tr-row"><span>' + t.planWeekly + '</span><b>' + fmt(daily * 7) + '</b></div>'
+    + '<div class="tr-row"><span>' + t.planMonthly + '</span><b>' + fmt(daily * 30) + '</b></div>'
+    + '<div class="tr-row"><span>' + t.planSave6000 + '</span><b>' + t.planDays(Math.ceil(6000 / daily)) + '</b></div>'
+    + '</div>';
+}
+function renderTools() {
+  const t = I18N[lang];
+  const cr = $("calcrows"); if (!cr) return;
+  cr.innerHTML = RES_CALC.map((r, i) => '<div class="calcrow"><label for="calc-q' + i + '">' + (r.names[lang] || r.names.en) + '<span class="nt">' + r.unit + ' ' + t.perItem + '</span></label><input type="number" id="calc-q' + i + '" min="0" step="any" inputmode="decimal" value="' + calcQty[i] + '"></div>').join("");
+  const pr = $("planrows"); if (!pr) return;
+  pr.innerHTML = '<div class="planrow"><label>' + t.planBase + '</label><span class="pval">419</span></div>'
+    + '<div class="planrow"><label for="plan-tree">' + t.planTree + '</label><select id="plan-tree">' + t.treeOpts.map(o => '<option value="' + o[0] + '"' + (o[0] === planTree ? " selected" : "") + '>' + o[1] + '</option>').join("") + '</select></div>'
+    + '<div class="planrow"><label for="plan-horde">' + t.planHorde + '</label><select id="plan-horde">' + t.hordeOpts.map(o => '<option value="' + o[0] + '"' + (o[0] === planHorde ? " selected" : "") + '>' + o[1] + '</option>').join("") + '</select></div>';
+  const cp = $("calc-price"); if (cp && cp.value !== String(calcPrice)) cp.value = calcPrice;
+  updateCalc(); updatePlan();
+}
 function nextEventRun(evKey) {
   const today = todayJST();
   let k = today;
@@ -1413,7 +1562,7 @@ function renderMaterials() {
     cr.innerHTML = matFilter ? "" : '<div class="nodata">' + t.charNoData + '</div>';
   }
 }
-function renderAll() { renderStatic(); renderStatus(); renderRecPacks(); renderCalendar(); renderBuffNote(); renderEvo(); renderPacks(); renderCodes(); renderHistory(); renderMaterials(); renderTimes(); renderFaq(); }
+function renderAll() { renderStatic(); renderStatus(); renderRecPacks(); renderCalendar(); renderBuffNote(); renderEvo(); renderPacks(); renderCodes(); renderHistory(); renderMaterials(); renderTimes(); renderFaq(); renderTools(); }
 
 /* ============ EVENTS ============ */
 $("tzseg").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; tz = b.dataset.tz; document.querySelectorAll("#tzseg button").forEach(x => x.classList.toggle("on", x === b)); renderStatus(); renderRecPacks(); renderTimes(); });
@@ -1426,6 +1575,8 @@ $("sortchips").addEventListener("click", e => { const b = e.target.closest("butt
 $("sum-rec-go").addEventListener("click", () => { const d = $("acc-rec"); if (d) { d.open = true; d.scrollIntoView({ behavior: "smooth", block: "start" }); } });
 $("packsearch").addEventListener("input", () => { packExpanded = false; renderPacks(); });
 $("charsearch").addEventListener("input", () => { charQuery = $("charsearch").value; renderMaterials(); });
+$("acc-tools").addEventListener("input", e => { const id = e.target.id; if (id === "calc-price") { calcPrice = e.target.value; updateCalc(); } else if (id && id.indexOf("calc-q") === 0) { calcQty[Number(id.slice(6))] = e.target.value; updateCalc(); } });
+$("acc-tools").addEventListener("change", e => { if (e.target.id === "plan-tree") { planTree = Number(e.target.value); updatePlan(); } else if (e.target.id === "plan-horde") { planHorde = Number(e.target.value); updatePlan(); } });
 $("morebtn").addEventListener("click", () => { packExpanded = !packExpanded; renderPacks(); });
 
 /* init pack type filter */
