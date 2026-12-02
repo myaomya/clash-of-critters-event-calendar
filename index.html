@@ -168,11 +168,15 @@
   .explain table td, .explain table th { border: 1px solid var(--expl-border); padding: 5px 12px; background: var(--expl-cell-bg); }
   .explain a { color: var(--link); }
   .ad-slot { margin: 24px auto 0; min-height: 0; text-align: center; }
+  .ad-slot .ad-pc { display: none; }
+  @media (min-width: 769px) { .ad-slot .ad-sp { display: none; } .ad-slot .ad-pc { display: block; } }
   .links { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-top: 14px; }
   .links a { display: block; background: var(--linkcard-bg); border-radius: 14px; padding: 12px 16px; color: var(--text); text-decoration: none; font-weight: 600; font-size: 14.5px; }
   .links a span { display: block; color: var(--sub); font-weight: 400; font-size: 12.5px; margin-top: 3px; }
   footer { text-align: center; color: var(--faint); font-size: 12px; margin-top: 32px; line-height: 1.7; }
   footer a { color: var(--link); }
+  .footlinks { text-align: center; font-size: 12.5px; margin-top: 10px; }
+  .footlinks a { color: var(--link); }
   /* ===== top summary (compact overview) ===== */
   #summary { background: var(--card); border-radius: 18px; box-shadow: var(--shadow); padding: 4px 16px; margin-bottom: 4px; }
   .sumrow { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; padding: 8px 0; border-bottom: 1px solid var(--row-line); }
@@ -365,7 +369,7 @@
   </details>
 
   <!-- AD SLOT 1: paste your ad network tag here (e.g. AdSense / AdMax) -->
-  <div class="ad-slot" id="ad-slot-1"></div>
+  <div class="ad-slot" id="ad-slot-1"><div class="ad-sp"><!-- admax --><script src="https://adm.shinobi.jp/s/2d115075d167ab8e1ef2480aeeb32bdb"></script><!-- admax --></div><div class="ad-pc"><!-- admax --><script src="https://adm.shinobi.jp/s/e591576942cc6f8f25697b5252aed2cb"></script><!-- admax --></div></div>
 
   <details class="acc" id="acc-packs">
     <summary><span id="t-packs"></span><span class="chev">▾</span></summary>
@@ -424,7 +428,7 @@
   </details>
 
   <!-- AD SLOT 2: paste your ad network tag here (e.g. AdSense / AdMax) -->
-  <div class="ad-slot" id="ad-slot-2"></div>
+  <div class="ad-slot" id="ad-slot-2"><div class="ad-sp"><!-- admax --><script src="https://adm.shinobi.jp/s/602ecef718933cd04f52b41cd5f1632b"></script><!-- admax --></div><div class="ad-pc"><!-- admax --><script src="https://adm.shinobi.jp/s/4909258637a41d79d01787c47ad9bef8"></script><!-- admax --></div></div>
 
   <details class="acc" id="acc-links">
     <summary><span id="t-links"></span><span class="chev">▾</span></summary>
@@ -450,6 +454,7 @@
   </details>
 
   <footer id="t-footer"></footer>
+  <div class="footlinks"><a href="privacy.html">プライバシーポリシー</a></div>
 </div>
 <script>
 "use strict";
