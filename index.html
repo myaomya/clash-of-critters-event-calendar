@@ -55,23 +55,21 @@
     --shadow: 0 2px 12px rgba(0,0,0,.35); --panel-shadow: 0 10px 30px rgba(0,0,0,.35);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Segoe UI", sans-serif; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; transition: background-color .25s ease, color .25s ease; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Segoe UI", sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; -webkit-font-smoothing: antialiased; transition: background-color .25s ease, color .25s ease; }
   .wrap { max-width: 1120px; margin: 0 auto; padding: 28px 16px 56px; }
   header.hero { text-align: center; padding: 18px 0 8px; }
-  header.hero .brand { font-size: 40px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 6px; }
-  header.hero h1 { font-size: 30px; font-weight: 700; letter-spacing: -0.01em; }
+  header.hero .brand { font-size: 30px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 6px; }
+  header.hero h1 { font-size: 22px; font-weight: 700; letter-spacing: -0.01em; }
   header.hero p { color: var(--sub); margin-top: 8px; font-size: 15px; }
-  .controls { display: flex; gap: 12px; justify-content: center; align-items: center; flex-wrap: wrap; margin: 18px 0 20px; }
+  .controls { display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap: wrap; margin: 12px 0 14px; }
   .seg { display: inline-flex; background: var(--seg-track); border-radius: 999px; padding: 3px; }
-  .seg button { border: 0; background: transparent; padding: 7px 16px; border-radius: 999px; font-size: 14px; cursor: pointer; color: var(--seg-text); font-family: inherit; min-height: 38px; }
+  .seg button { border: 0; background: transparent; padding: 5px 12px; border-radius: 999px; font-size: 13px; cursor: pointer; color: var(--seg-text); font-family: inherit; min-height: 34px; }
   .seg button.on { background: var(--seg-on); color: var(--seg-on-text); box-shadow: 0 1px 4px rgba(0,0,0,.18); font-weight: 600; }
-  .themebtn { border: 0; background: var(--seg-track); color: var(--text); width: 40px; height: 40px; border-radius: 50%; font-size: 17px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; flex: none; }
-  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin-bottom: 20px; }
-  .card { background: var(--card); border-radius: 18px; padding: 16px 18px; box-shadow: var(--shadow); }
-  .card .label { font-size: 12px; color: var(--sub); font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
-  .card .big { font-size: 20px; font-weight: 700; margin-top: 6px; }
-  .card .sub { font-size: 13px; color: var(--sub); margin-top: 4px; line-height: 1.5; }
-  .panel { background: var(--panel); border-radius: 22px; padding: 22px 20px 26px; color: var(--panel-text); box-shadow: var(--panel-shadow); }
+  .themebtn { border: 0; background: var(--seg-track); color: var(--text); width: 38px; height: 38px; border-radius: 50%; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; flex: none; padding: 0; }
+  .themebtn svg { width: 20px; height: 20px; display: block; }
+  html[data-theme="light"] .themebtn .ic-sun { display: none; }
+  html[data-theme="dark"] .themebtn .ic-moon { display: none; }
+  .panel { background: var(--panel); border-radius: 22px; padding: 24px 20px; color: var(--panel-text); box-shadow: var(--panel-shadow); }
   .panel h2 { color: var(--panel-head); font-size: 17px; font-weight: 700; }
   .nowline { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 10px; font-size: 15px; }
   .nowline .evname { color: var(--evname); font-weight: 700; font-size: 18px; }
@@ -88,7 +86,7 @@
   td.cell.sel { border-color: var(--sel); border-width: 3px; }
   td.cell.empty { background: transparent; border-color: transparent; cursor: default; }
   .dnum { font-size: 13px; font-weight: 600; color: var(--panel-text); display: flex; align-items: center; gap: 5px; }
-  .newbadge { background: #ff3b30; color: #fff; font-size: 9px; font-weight: 800; border-radius: 5px; padding: 1px 5px; letter-spacing: .05em; }
+  .newbadge { background: #ff3b30; color: #fff; font-size: 9px; font-weight: 700; border-radius: 5px; padding: 1px 5px; letter-spacing: .05em; }
   .todaybadge { color: var(--todaybadge); font-size: 10px; font-weight: 700; }
   .buffs { display: flex; gap: 4px; justify-content: center; margin: 4px 0 5px; min-height: 26px; }
   .buffs img { width: 26px; height: 26px; border-radius: 6px; object-fit: cover; background: var(--buff-img-bg); }
@@ -101,14 +99,14 @@
   .buffrow img { width: 24px; height: 24px; border-radius: 6px; }
   .buffrow .bname { color: var(--panel-text); font-size: 14px; }
   /* evolution */
-  .evo { margin-top: 26px; border-top: 1px solid var(--evo-line); padding-top: 18px; }
+  .evo { margin-top: 24px; border-top: 1px solid var(--evo-line); padding-top: 16px; }
   .evo h3 { color: var(--evo-head); font-size: 17px; }
   .evo .note { color: var(--sub); font-size: 12px; margin-top: 6px; }
   .filters { display: flex; gap: 8px; margin: 14px 0 6px; flex-wrap: wrap; }
   .filters button { background: transparent; border: 1.5px solid var(--filter-border); color: var(--filter-text); border-radius: 999px; padding: 6px 18px; font-size: 14px; cursor: pointer; font-family: inherit; min-height: 40px; }
   .filters button.on { background: var(--filter-on-bg); color: var(--filter-on-text); font-weight: 700; border-color: var(--filter-on-bg); }
   .tierhead { font-size: 16px; font-weight: 700; color: var(--panel-text); margin: 16px 0 10px; }
-  .tierhead .sq3 { color: #3399ff; } .tierhead .sq4 { color: var(--t4); }
+  .tierhead .sq3 { color: var(--accent); } .tierhead .sq4 { color: var(--t4); }
   .tierhead .scrollhint { font-size: 12px; color: var(--sub); font-weight: 400; }
   .evogrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
   .evocell { background: var(--evocell); border: 1px solid var(--evocell-border); border-radius: 10px; padding: 8px; display: flex; gap: 8px; align-items: flex-start; min-height: 56px; }
@@ -127,7 +125,7 @@
   .morebtn { margin-top: 14px; background: transparent; border: 1.5px solid var(--filter-border); color: var(--filter-text); border-radius: 999px; padding: 8px 24px; font-size: 14px; cursor: pointer; font-family: inherit; min-height: 44px; }
   .fxnote { font-size: 12px; color: var(--faint); margin-top: 14px; line-height: 1.6; }
   .recgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 10px; margin-top: 12px; }
-  .recpack { background: var(--packcard-bg); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+  .recpack { background: var(--packcard-bg); border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; }
   .recpack .rp-ev { font-size: 12px; font-weight: 700; color: var(--evbadge-text); display: flex; align-items: center; gap: 6px; }
   .recpack .rp-nm { font-size: 15px; font-weight: 700; margin-top: 4px; line-height: 1.35; }
   .recpack .rp-nm .nt { font-weight: 400; }
@@ -135,34 +133,61 @@
   .recpack .rp-price { font-weight: 700; white-space: nowrap; }
   .recpack .rp-contents { margin-top: 6px; line-height: 1.5; }
   /* content sections */
-  section.light { background: var(--card); border-radius: 22px; padding: 24px 22px; margin-top: 22px; box-shadow: var(--shadow); }
+  section.light { background: var(--card); border-radius: 22px; padding: 24px 20px; margin-top: 24px; box-shadow: var(--shadow); }
   section.light h2 { font-size: 21px; font-weight: 700; }
   section.light p.intro { color: var(--sub); font-size: 14px; margin-top: 8px; line-height: 1.6; }
   .packctrl { display: flex; gap: 10px; flex-wrap: wrap; margin: 16px 0 6px; align-items: center; }
   .packctrl select { font-family: inherit; font-size: 14px; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--input-border); background: var(--input-bg); color: var(--text); min-height: 40px; }
   .packctrl .cnt { color: var(--sub); font-size: 13px; }
-  .packctrl { position: sticky; top: 0; z-index: 5; background: var(--card); padding-top: 8px; padding-bottom: 8px; }
+  .packctrl { position: sticky; top: 0; z-index: 30; background: var(--card); margin: 12px -20px 10px; padding: 10px 20px; border-bottom: 1px solid var(--line); box-shadow: 0 10px 16px -12px rgba(0,0,0,.18); }
   .tablewrap { overflow-x: auto; }
   table.packs { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 760px; }
   table.packs th { text-align: left; color: var(--sub); font-size: 12px; padding: 10px 8px; border-bottom: 1px solid var(--th-line); white-space: nowrap; }
   table.packs td { padding: 10px 8px; border-bottom: 1px solid var(--row-line); vertical-align: top; line-height: 1.5; color: var(--text); }
   table.packs td.nm { font-weight: 600; }
-  .val { font-weight: 800; white-space: nowrap; }
+  .val { font-weight: 700; white-space: nowrap; }
   .val.hot { color: var(--val-hot); } .val.good { color: var(--val-good); } .val.low { color: var(--val-low); }
   .evbadge { display: inline-block; margin-top: 4px; background: var(--evbadge-bg); color: var(--evbadge-text); border-radius: 999px; padding: 2px 10px; font-size: 11.5px; font-weight: 700; text-decoration: none; cursor: pointer; }
   .nt { font-size: 12px; color: var(--sub); }
-  .explain { background: var(--explain-bg); border-radius: 16px; padding: 18px; margin-top: 20px; font-size: 14px; line-height: 1.7; }
+  .explain { background: var(--explain-bg); border-radius: 16px; padding: 16px; margin-top: 20px; font-size: 14px; line-height: 1.7; }
   .explain h3 { font-size: 16px; margin-bottom: 8px; }
   .explain code { background: var(--code-bg); border: 1px solid var(--code-border); color: var(--text); border-radius: 8px; padding: 8px 12px; display: block; margin: 10px 0; font-size: 13.5px; overflow-x: auto; white-space: nowrap; }
   .explain table { border-collapse: collapse; margin: 10px 0; font-size: 13.5px; }
   .explain table td, .explain table th { border: 1px solid var(--expl-border); padding: 5px 12px; background: var(--expl-cell-bg); }
   .explain a { color: var(--link); }
-  .ad-slot { margin: 22px auto 0; min-height: 0; text-align: center; }
+  .ad-slot { margin: 24px auto 0; min-height: 0; text-align: center; }
   .links { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-top: 14px; }
-  .links a { display: block; background: var(--linkcard-bg); border-radius: 14px; padding: 14px 16px; color: var(--text); text-decoration: none; font-weight: 600; font-size: 14.5px; }
+  .links a { display: block; background: var(--linkcard-bg); border-radius: 14px; padding: 12px 16px; color: var(--text); text-decoration: none; font-weight: 600; font-size: 14.5px; }
   .links a span { display: block; color: var(--sub); font-weight: 400; font-size: 12.5px; margin-top: 3px; }
-  footer { text-align: center; color: var(--faint); font-size: 12px; margin-top: 30px; line-height: 1.7; }
+  footer { text-align: center; color: var(--faint); font-size: 12px; margin-top: 32px; line-height: 1.7; }
   footer a { color: var(--link); }
+  /* ===== top summary (compact overview) ===== */
+  #summary { background: var(--card); border-radius: 18px; box-shadow: var(--shadow); padding: 4px 16px; margin-bottom: 4px; }
+  .sumrow { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; padding: 8px 0; border-bottom: 1px solid var(--row-line); }
+  .sumrow:last-child { border-bottom: 0; }
+  .sumlabel { font-size: 11.5px; color: var(--sub); font-weight: 700; letter-spacing: .04em; flex: none; min-width: 96px; }
+  .sumval { font-size: 15.5px; font-weight: 700; }
+  .sumsub { font-size: 12.5px; color: var(--sub); }
+  .sumgo { margin-left: auto; flex: none; border: 0; background: var(--seg-track); color: var(--text); border-radius: 999px; padding: 6px 14px; font-size: 12.5px; font-weight: 600; cursor: pointer; font-family: inherit; min-height: 34px; }
+  /* ===== accordion sections ===== */
+  .acc { background: var(--card); border-radius: 22px; box-shadow: var(--shadow); margin-top: 16px; overflow: hidden; }
+  .acc > summary { list-style: none; cursor: pointer; padding: 16px 20px; font-size: 17px; font-weight: 700; display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 54px; -webkit-tap-highlight-color: transparent; }
+  .acc > summary::-webkit-details-marker { display: none; }
+  .acc > summary .chev { color: var(--faint); font-size: 14px; transition: transform .2s ease; flex: none; }
+  .acc[open] > summary .chev { transform: rotate(180deg); }
+  .accbody { padding: 2px 20px 20px; }
+  .accbody p.intro { color: var(--sub); font-size: 14px; margin-top: 8px; line-height: 1.6; }
+  .acc .panel { box-shadow: none; border-radius: 0; padding: 2px 0 6px; }
+  /* ===== pack controls: labels + sort chips ===== */
+  .ctrllabel { font-size: 12px; font-weight: 700; color: var(--sub); letter-spacing: .03em; flex: none; }
+  .sortchips { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+  .sortchips button { border: 1.5px solid var(--input-border); background: var(--input-bg); color: var(--text); border-radius: 999px; padding: 6px 13px; font-size: 13px; cursor: pointer; font-family: inherit; min-height: 38px; }
+  .sortchips button.on { background: var(--filter-on-bg); border-color: var(--filter-on-bg); color: var(--filter-on-text); font-weight: 700; }
+  /* ===== ruby (Ignis Gem) price ===== */
+  .ruby { white-space: nowrap; font-weight: 600; }
+  .rubyic { width: 15px; height: 15px; vertical-align: -2px; margin-right: 3px; }
+  .recpack .rp-stat { display: flex; align-items: baseline; gap: 8px; margin-top: 5px; }
+  .rp-lab { font-size: 11px; color: var(--faint); font-weight: 700; letter-spacing: .03em; flex: none; min-width: 54px; }
   /* ===== responsive: tablet ===== */
   @media (max-width: 900px) {
     .evogrid { grid-template-columns: repeat(2, 1fr); }
@@ -172,16 +197,20 @@
   @media (max-width: 640px) {
     .wrap { padding: 20px 10px 44px; }
     header.hero { padding: 10px 0 4px; }
-    header.hero .brand { font-size: 27px; }
-    header.hero h1 { font-size: 24px; }
+    header.hero .brand { font-size: 24px; }
+    header.hero h1 { font-size: 19px; }
     header.hero p { font-size: 13.5px; }
     .controls { gap: 8px; margin: 14px 0 16px; }
-    .seg button { padding: 8px 11px; font-size: 13px; min-height: 44px; }
+    .seg button { padding: 6px 9px; font-size: 12.5px; min-height: 40px; }
     #langseg button { padding: 8px 9px; }
-    .themebtn { width: 44px; height: 44px; }
-    .cards { gap: 10px; margin-bottom: 16px; }
-    .card { padding: 14px 16px; }
-    .card .big { font-size: 18px; }
+    .themebtn { width: 40px; height: 40px; }
+    .acc > summary { padding: 12px 16px; font-size: 16px; min-height: 50px; }
+    .accbody { padding: 4px 16px 16px; }
+    .acc { border-radius: 18px; }
+    #summary { padding: 4px 16px; }
+    .sumlabel { min-width: 78px; }
+    .sumval { font-size: 14.5px; }
+    .packctrl { position: static; margin: 10px 0 8px; padding: 0; border-bottom: 0; box-shadow: none; }
     .panel { padding: 16px 12px 20px; border-radius: 18px; }
     .nowline { font-size: 14px; gap: 8px; }
     .nowline .evname { font-size: 16px; }
@@ -192,7 +221,7 @@
     td.cell { height: 96px; }
     .filters button { min-height: 44px; padding: 8px 18px; }
     .evocell img { width: 36px; height: 36px; }
-    section.light { padding: 18px 14px; border-radius: 18px; }
+    section.light { padding: 16px; border-radius: 18px; }
     section.light h2 { font-size: 19px; }
     .packctrl select { min-height: 44px; font-size: 13.5px; }
     .packctrl input[type="text"] { min-height: 44px; font-size: 13.5px; }
@@ -204,6 +233,7 @@
     table.packs, table.packs tbody, table.packs tr, table.packs td { display: block; width: 100%; }
     table.packs tr { background: var(--packcard-bg); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; margin-bottom: 10px; }
     table.packs td { border-bottom: 0; padding: 3px 0; }
+    table.packs td[data-label]::before { content: attr(data-label); display: block; font-size: 11px; color: var(--faint); font-weight: 700; letter-spacing: .03em; margin-bottom: 1px; }
     table.packs td.nm { font-size: 14.5px; }
     .explain { padding: 14px; }
   }
@@ -249,24 +279,20 @@
       <div class="seg" id="langseg">
         <button data-lang="ja" class="on">日本語</button><button data-lang="en">English</button><button data-lang="ru">Русский</button><button data-lang="zh">中文</button>
       </div>
-      <button id="themeToggle" class="themebtn" aria-label="Dark mode toggle">🌙</button>
+      <button id="themeToggle" class="themebtn" aria-label="Dark mode toggle"><svg class="ic-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg><svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></button>
     </div>
   </header>
 
-  <div class="cards">
-    <div class="card"><div class="label" id="t-ongoing"></div><div class="big" id="now-main"></div><div class="sub" id="now-main-sub"></div></div>
-    <div class="card"><div class="label" id="t-ongoingpaid"></div><div class="big" id="now-sub"></div><div class="sub" id="now-sub-sub"></div></div>
-    <div class="card"><div class="label" id="t-nextnew"></div><div class="big" id="next-new"></div><div class="sub" id="next-new-sub"></div></div>
-  </div>
-
-  <section class="light" id="recsec" style="margin-top:0;margin-bottom:20px;">
-    <h2 id="t-recpacks"></h2>
-    <p class="intro" id="recnote" style="display:none"></p>
-    <div class="recgrid" id="recgrid"></div>
+  <section id="summary">
+    <div class="sumrow"><span class="sumlabel" id="t-ongoing"></span><span class="sumval" id="now-main"></span><span class="sumsub" id="now-main-sub"></span></div>
+    <div class="sumrow"><span class="sumlabel" id="t-ongoingpaid"></span><span class="sumval" id="now-sub"></span><span class="sumsub" id="now-sub-sub"></span></div>
+    <div class="sumrow"><span class="sumlabel" id="t-nextnew"></span><span class="sumval" id="next-new"></span><span class="sumsub" id="next-new-sub"></span></div>
+    <div class="sumrow"><span class="sumlabel" id="t-recshort"></span><span class="sumval" id="sum-rec"></span><button class="sumgo" id="sum-rec-go"></button></div>
   </section>
 
-  <div class="panel">
-    <h2 id="t-rotation"></h2>
+  <details class="acc" id="acc-cal" open>
+    <summary><span id="t-rotation"></span><span class="chev">▾</span></summary>
+    <div class="panel">
     <div class="nowline"><span id="t-nowlabel"></span><span class="evname" id="now-ev"></span><span class="pill" id="now-count"></span></div>
     <div class="sched" id="t-sched"></div>
     <div class="monthnav">
@@ -289,21 +315,30 @@
       </div>
       <div id="evo-body"></div>
     </div>
-  </div>
+    </div>
+  </details>
+
+  <details class="acc" id="acc-rec">
+    <summary><span id="t-recpacks"></span><span class="chev">▾</span></summary>
+    <div class="accbody">
+      <p class="intro" id="recnote" style="display:none"></p>
+      <div class="recgrid" id="recgrid"></div>
+    </div>
+  </details>
 
   <!-- AD SLOT 1: paste your ad network tag here (e.g. AdSense / AdMax) -->
   <div class="ad-slot" id="ad-slot-1"></div>
 
-  <section class="light">
-    <h2 id="t-packs"></h2>
+  <details class="acc" id="acc-packs">
+    <summary><span id="t-packs"></span><span class="chev">▾</span></summary>
+    <div class="accbody">
     <p class="intro" id="t-packsintro"></p>
     <div class="packctrl">
       <input type="text" id="packsearch" autocomplete="off">
+      <span class="ctrllabel" id="t-typelabel"></span>
       <select id="typefilter"></select>
-      <select id="sortsel">
-        <option value="value-desc"></option><option value="value-asc"></option>
-        <option value="price-desc"></option><option value="price-asc"></option><option value="name"></option>
-      </select>
+      <span class="ctrllabel" id="t-sortlabel"></span>
+      <span class="sortchips" id="sortchips"><button data-sort="value-desc" class="on"></button><button data-sort="price-asc"></button><button data-sort="price-desc"></button><button data-sort="gems-desc"></button></span>
       <span class="cnt" id="packcount"></span>
     </div>
     <div class="packstats" id="packstats"></div>
@@ -312,7 +347,7 @@
       <tbody id="packbody"></tbody>
     </table></div>
     <div style="text-align:center"><button class="morebtn" id="morebtn" style="display:none"></button></div>
-    <h3 style="margin-top:26px;font-size:17px;" id="t-newtatari"></h3>
+    <h3 style="margin-top:24px;font-size:17px;" id="t-newtatari"></h3>
     <p class="intro" id="t-newtatariintro"></p>
     <div class="tablewrap"><table class="packs">
       <thead><tr><th id="c2-name"></th><th id="c2-price"></th><th id="c2-value"></th><th id="c2-contents"></th><th id="c2-notes"></th></tr></thead>
@@ -320,15 +355,18 @@
     </table></div>
     <div class="explain" id="explain"></div>
     <p class="fxnote" id="fxnote"></p>
-  </section>
+    </div>
+  </details>
 
   <!-- AD SLOT 2: paste your ad network tag here (e.g. AdSense / AdMax) -->
   <div class="ad-slot" id="ad-slot-2"></div>
 
-  <section class="light">
-    <h2 id="t-links"></h2>
-    <div class="links" id="linklist"></div>
-  </section>
+  <details class="acc" id="acc-links">
+    <summary><span id="t-links"></span><span class="chev">▾</span></summary>
+    <div class="accbody">
+      <div class="links" id="linklist"></div>
+    </div>
+  </details>
 
   <footer id="t-footer"></footer>
 </div>
@@ -378,9 +416,9 @@ const MAIN_CYCLE = ["race","ruins","siege","farm","fishing","treasure"]; // bloc
 const SUB_CYCLE = ["feeding","piggy","festival","roulette"];              // block starting 2026-11-30 = feeding
 
 const I18N = {
-  ja: { title:"🗓️ イベント・新キャラ カレンダー", subtitle:"開催中のイベントと新キャラ実装日をひと目で確認",
+  ja: { title:"イベント・新キャラ カレンダー", subtitle:"メイン・課金イベントは3日ごとに切替、新キャラは隔週水曜18:00ごろ実装（JST）。本日の開催分とおすすめパックを表示",
     ongoing:"開催中イベント", ongoingPaid:"開催中の課金イベント", nextNew:"次の新キャラ実装", today:"今日",
-    rotation:"📅 イベントローテーション情報", nowLabel:"現在開催中:", sched:"📆 スケジュール (日付タップで下の進化表切替)",
+    rotation:"イベントローテーション情報", nowLabel:"現在開催中:", sched:"スケジュール (日付タップで下の進化表切替)",
     buffNote:"※開放から1週間効果が継続するため、以下のどちらかになります", thisWeek:"今週開放", prevWeek:"前週継続",
     evoSuffix:"のおすすめ進化", evoNote:"※アイランドトレジャーと、ビー玉に関しては載りません。",
     fT3:"T3のみ", fT4:"T4のみ", fAll:"すべて", t3:"T3 進化", t4:"T4 進化", scroll:"(↔ 横スクロール可能)",
@@ -395,9 +433,9 @@ const I18N = {
     footer:"非公式ファンサイトです。「モンスターサバイバル / Clash of Critters」は FARLIGHT のゲームです。本サイトは個人が作成した非公式の情報まとめです。",
     months:["1月","2月","3月","4月","5月","6月","7月","8月","9月","10月","11月","12月"], monthFmt:(y,m)=>y+"年 "+m,
     wd:["日","月","火","水","木","金","土"] },
-  en: { title:"🗓️ Event & New Character Calendar", subtitle:"See ongoing events and new character release dates at a glance",
+  en: { title:"Event & New Character Calendar", subtitle:"Main and paid events rotate every 3 days; new characters launch every other Wednesday around 18:00 JST. Shows today's events and recommended packs.",
     ongoing:"Ongoing Event", ongoingPaid:"Ongoing Paid Event", nextNew:"Next New Character", today:"Today",
-    rotation:"📅 Event Rotation", nowLabel:"Now:", sched:"📆 Schedule (tap a date to switch the evolution table below)",
+    rotation:"Event Rotation", nowLabel:"Now:", sched:"Schedule (tap a date to switch the evolution table below)",
     buffNote:"* Effects last 1 week from release, so one of the following applies", thisWeek:"This week", prevWeek:"Continuing",
     evoSuffix:" — Recommended Evolution", evoNote:"* Island Treasure and pinballs are not listed.",
     fT3:"T3 only", fT4:"T4 only", fAll:"All", t3:"T3 Evolution", t4:"T4 Evolution", scroll:"(↔ scrollable)",
@@ -412,9 +450,9 @@ const I18N = {
     footer:"Unofficial fan site. Monster Survival / Clash of Critters is a game by FARLIGHT. This is a personal, unofficial information summary.",
     months:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"], monthFmt:(y,m)=>m+" "+y,
     wd:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"] },
-  ru: { title:"🗓️ Календарь событий и персонажей", subtitle:"Текущие события и даты выхода новых персонажей — в одном месте",
+  ru: { title:"Календарь событий и персонажей", subtitle:"Основные и платные события сменяются каждые 3 дня; новые персонажи выходят раз в две недели по средам около 18:00 JST. Показаны события на сегодня и рекомендуемые наборы.",
     ongoing:"Текущее событие", ongoingPaid:"Текущее платное событие", nextNew:"Следующий новый персонаж", today:"Сегодня",
-    rotation:"📅 Ротация событий", nowLabel:"Сейчас:", sched:"📆 Расписание (нажмите дату, чтобы сменить таблицу эволюции)",
+    rotation:"Ротация событий", nowLabel:"Сейчас:", sched:"Расписание (нажмите дату, чтобы сменить таблицу эволюции)",
     buffNote:"* Эффект длится 1 неделю с момента открытия — применяется один из вариантов ниже", thisWeek:"Эта неделя", prevWeek:"Продолжается",
     evoSuffix:" — Рекомендуемая эволюция", evoNote:"* Остров сокровищ и пинболы не указаны.",
     fT3:"Только T3", fT4:"Только T4", fAll:"Все", t3:"Эволюция T3", t4:"Эволюция T4", scroll:"(↔ прокрутка)",
@@ -429,9 +467,9 @@ const I18N = {
     footer:"Неофициальный фан-сайт. Monster Survival / Clash of Critters — игра FARLIGHT. Это личный неофициальный обзор информации.",
     months:["Январь","Февраль","Март","Апрель","Май","Июнь","Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"], monthFmt:(y,m)=>m+" "+y,
     wd:["Вс","Пн","Вт","Ср","Чт","Пт","Сб"] },
-  zh: { title:"🗓️ 活动与新角色日历", subtitle:"一眼查看正在进行的活动与新角色上线日期",
+  zh: { title:"活动与新角色日历", subtitle:"主活动与付费活动每3天轮换，新角色隔周周三约18:00（JST）上线。显示今日活动与推荐礼包。",
     ongoing:"进行中的活动", ongoingPaid:"进行中的付费活动", nextNew:"下一个新角色", today:"今天",
-    rotation:"📅 活动轮换信息", nowLabel:"当前进行中:", sched:"📆 日程（点击日期可切换下方进化表）",
+    rotation:"活动轮换信息", nowLabel:"当前进行中:", sched:"日程（点击日期可切换下方进化表）",
     buffNote:"※效果自开放起持续1周，因此为以下两种之一", thisWeek:"本周开放", prevWeek:"上周延续",
     evoSuffix:" 的推荐进化", evoNote:"※不包含岛屿宝藏与弹珠。",
     fT3:"仅T3", fT4:"仅T4", fAll:"全部", t3:"T3 进化", t4:"T4 进化", scroll:"(↔ 可横向滚动)",
@@ -471,6 +509,26 @@ const I18N2 = {
     fxNote:"价格按2026年12月2日的概算汇率换算（1 USD = \u00A5161 / \u20BD82.9 / 6.66元）。实际游戏内价格可能因商店/地区而异。" }
 };
 Object.keys(I18N2).forEach(k => Object.assign(I18N[k], I18N2[k]));
+/* Labels for sort chips, card fields, ruby price and summary (added in UI redesign) */
+const I18N3 = {
+  ja: { lbPrice:"価格", lbValue:"お得度 Value", lbContents:"内容", rubyName:"ルビー",
+    sortLabel:"並び替え", sortValue:"お得度順", sortPLow:"価格が安い順", sortPHigh:"価格が高い順", sortGems:"ルビー量が多い順",
+    typeLabel:"タイプ", recShort:"おすすめパック", detailsBtn:"詳細を見る",
+    rubyNote:"ルビー換算は公式ストアの通常レート（$1 = ルビー100個、+5%などのボーナス分を除く）に基づき、データ出典のジェム換算（USD×100）と一致します。" },
+  en: { lbPrice:"Price", lbValue:"Value", lbContents:"Contents", rubyName:"Ruby",
+    sortLabel:"Sort", sortValue:"Best value", sortPLow:"Price: low to high", sortPHigh:"Price: high to low", sortGems:"Most rubies",
+    typeLabel:"Type", recShort:"Top pick", detailsBtn:"Details",
+    rubyNote:"Ruby amounts use the official store's standard rate ($1 = 100 Rubies, excluding +5% and other bonuses) and match the source data's gem conversion (USD x 100)." },
+  ru: { lbPrice:"Цена", lbValue:"Value", lbContents:"Содержимое", rubyName:"Рубины",
+    sortLabel:"Сортировка", sortValue:"По выгодности", sortPLow:"Цена: по возрастанию", sortPHigh:"Цена: по убыванию", sortGems:"По количеству рубинов",
+    typeLabel:"Тип", recShort:"Рекомендация", detailsBtn:"Подробнее",
+    rubyNote:"Количество рубинов рассчитано по стандартному курсу официального магазина ($1 = 100 рубинов, без бонуса +5% и других бонусов) и совпадает с конверсией исходных данных (USD x 100)." },
+  zh: { lbPrice:"价格", lbValue:"Value 性价比", lbContents:"内容", rubyName:"红宝石",
+    sortLabel:"排序", sortValue:"性价比从高到低", sortPLow:"价格从低到高", sortPHigh:"价格从高到低", sortGems:"红宝石数量从多到少",
+    typeLabel:"类型", recShort:"推荐礼包", detailsBtn:"查看详情",
+    rubyNote:"红宝石数量按官方商店的标准汇率换算（$1 = 100 红宝石，不含 +5% 等赠送），与数据源的宝石换算（USD x 100）一致。" }
+};
+Object.keys(I18N3).forEach(k => Object.assign(I18N[k], I18N3[k]));
 
 const LINKS = [
   ["TataDex", "tatadex.org", "https://tatadex.org"],
@@ -524,13 +582,15 @@ function renderStatic() {
   $("c2-name").textContent = t.cName; $("c2-price").textContent = t.cPrice; $("c2-value").textContent = t.cValue; $("c2-contents").textContent = t.cContents; $("c2-notes").textContent = t.cNotes;
   $("t-newtatari").textContent = t.newTatari; $("t-newtatariintro").textContent = t.newTatariIntro;
   $("t-links").textContent = t.links; $("t-footer").textContent = t.footer;
-  const so = $("sortsel").options; so[0].text = t.sortVDesc; so[1].text = t.sortVAsc; so[2].text = t.sortPDesc; so[3].text = t.sortPAsc; so[4].text = t.sortName;
+  const sc = $("sortchips").querySelectorAll("button"); sc[0].textContent = t.sortValue; sc[1].textContent = t.sortPLow; sc[2].textContent = t.sortPHigh; sc[3].textContent = t.sortGems;
+  $("t-typelabel").textContent = t.typeLabel; $("t-sortlabel").textContent = t.sortLabel;
+  $("t-recshort").textContent = t.recShort; $("sum-rec-go").textContent = t.detailsBtn;
   $("wdrow").innerHTML = t.wd.map(w => "<th>"+w+"</th>").join("");
   $("linklist").innerHTML = LINKS.map(l => '<a href="'+l[2]+'" target="_blank" rel="noopener">'+l[0]+'<span>'+l[1]+'</span></a>').join("");
   if ($("typefilter").options.length) $("typefilter").options[0].text = t.typeAll;
   $("t-recpacks").textContent = t.recTitle;
   $("packsearch").placeholder = t.searchPh;
-  $("fxnote").textContent = t.fxNote;
+  $("fxnote").textContent = t.fxNote + " " + t.rubyNote;
   renderExplain();
 }
 function renderStatus() {
@@ -588,7 +648,7 @@ function renderEvo() {
   const t = I18N[lang];
   const ek = mainEvent(selected).key;
   const head = (EVO_HEADING[ek] && EVO_HEADING[ek][lang]) || evName(ek);
-  $("evo-title").textContent = "🔥 " + head + t.evoSuffix;
+  $("evo-title").textContent = head + t.evoSuffix;
   const data = EVO[ek]; let html = "";
   if (evoFilter === "all" || evoFilter === "t3") {
     html += '<div class="tierhead"><span class="sq3">■</span> '+t.t3+'</div><div class="evogrid">' + data.t3.map(c => evoCell(c, false)).join("") + '</div>';
@@ -630,13 +690,17 @@ function fmtPrice(usdStr) {
   else main = "$" + v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   return { main: main, sub: cur === "USD" ? "" : "$" + usd.toFixed(2) };
 }
+const RUBY_ICON = "https://clashofcritters.wiki.gg/images/Red_Gemstone.png";
+function rubyHTML(p) {
+  return '<span class="ruby"><img class="rubyic" src="' + RUBY_ICON + '" alt="" loading="lazy" onerror="this.style.display=\'none\'">' + I18N[lang].rubyName + " \u00D7" + p[3] + "</span>";
+}
 function priceCellHTML(p) {
   const f = fmtPrice(p[2]);
-  return f.main + (f.sub ? '<br><span class="nt">' + f.sub + '</span>' : "") + '<br><span class="nt">' + p[3] + " Gems</span>";
+  return f.main + (f.sub ? '<br><span class="nt">' + f.sub + '</span>' : "") + "<br>" + rubyHTML(p);
 }
 function priceInlineHTML(p) {
   const f = fmtPrice(p[2]);
-  return f.main + (f.sub ? ' <span class="nt">' + f.sub + '</span>' : "");
+  return f.main + (f.sub ? ' <span class="nt">' + f.sub + '</span>' : "") + ' <span class="nt">/</span> ' + rubyHTML(p);
 }
 
 /* ===== Pack name localization (component-based; NOT official names — see BUILD_NOTES) ===== */
@@ -776,15 +840,23 @@ function renderRecPacks() {
     const contents = c.nt ? contentsTop(p, RES_LABELS.slice(0, 6), 11) : contentsTop(p, RES_LABELS, 13);
     return '<div class="recpack"><div class="rp-ev">' + recEvLabel(c.ev) + (c.nt ? ' <span class="newbadge">NEW</span>' : "")
       + '</div><div class="rp-nm">' + packNameHTML(p[0]) + '</div>'
-      + '<div class="rp-row"><span class="val ' + vcls + '">' + p[4] + '</span><span class="rp-price">' + priceInlineHTML(p) + '</span></div>'
-      + '<div class="rp-contents nt">' + contents + '</div></div>';
+      + '<div class="rp-stat"><span class="rp-lab">' + t.lbValue + '</span><span class="val ' + vcls + '">' + p[4] + '</span></div>'
+      + '<div class="rp-stat"><span class="rp-lab">' + t.lbPrice + '</span><span class="rp-price">' + priceInlineHTML(p) + '</span></div>'
+      + '<div class="rp-stat"><span class="rp-lab">' + t.lbContents + '</span><span class="rp-contents nt">' + contents + '</span></div></div>';
   }).join("");
+  const first = r.cards[0];
+  if (first) {
+    const fp = first.p;
+    const loc = lang === "en" ? fp[0] : (localizePackName(fp[0], lang) || fp[0]);
+    $("sum-rec").textContent = loc + " \u30FB " + fp[4] + " \u30FB " + fmtPrice(fp[2]).main;
+  }
 }
 
 let packExpanded = false;
+let packSort = "value-desc";
 function renderPacks() {
   const t = I18N[lang];
-  const tf = $("typefilter").value, sv = $("sortsel").value;
+  const tf = $("typefilter").value, sv = packSort;
   const q = $("packsearch").value.trim();
   /* summary strip (all packs) */
   const allVals = PACKS.map(p => valNum(p[4]));
@@ -794,7 +866,7 @@ function renderPacks() {
     + '<span class="stat">' + t.st300 + '<b>' + allVals.filter(v => v >= 300).length + '</b></span>';
   let rows = PACKS.filter(p => (tf === "ALL" || p[1] === tf) && packSearchHit(p, q));
   const by = { "value-desc": (a,b)=>valNum(b[4])-valNum(a[4]), "value-asc": (a,b)=>valNum(a[4])-valNum(b[4]),
-    "price-desc": (a,b)=>num(b[2])-num(a[2]), "price-asc": (a,b)=>num(a[2])-num(b[2]), "name": (a,b)=>a[0].localeCompare(b[0]) };
+    "price-desc": (a,b)=>num(b[2])-num(a[2]), "price-asc": (a,b)=>num(a[2])-num(b[2]), "gems-desc": (a,b)=>num(b[3])-num(a[3]), "name": (a,b)=>a[0].localeCompare(b[0]) };
   rows = rows.slice().sort(by[sv]);
   $("packcount").textContent = t.count(rows.length);
   const shown = packExpanded ? rows : rows.slice(0, 20);
@@ -804,8 +876,8 @@ function renderPacks() {
     const badge = ek ? '<br><a class="evbadge" data-ev="'+ek+'">'+t.evBadge(evName(ek))+'</a>' : "";
     const other = p[13] && p[13] !== "\u2014" ? '<br><span class="nt">+ '+p[13]+'</span>' : "";
     const note = p[14] && p[14] !== "\u2014" ? p[14] : "";
-    return "<tr><td class='nm'>"+packNameHTML(p[0])+badge+"</td><td>"+p[1]+"</td><td style='white-space:nowrap'>"+priceCellHTML(p)+"</td>"
-      + "<td class='val "+vcls+"'>"+p[4]+"</td><td>"+contentsStr(p, RES_LABELS)+other+"</td><td class='nt'>"+note+"</td></tr>";
+    return "<tr><td class='nm'>"+packNameHTML(p[0])+badge+"</td><td data-label='"+t.cType+"'>"+p[1]+"</td><td data-label='"+t.cPrice+"' style='white-space:nowrap'>"+priceCellHTML(p)+"</td>"
+      + "<td data-label='"+t.lbValue+"' class='val "+vcls+"'>"+p[4]+"</td><td data-label='"+t.lbContents+"'>"+contentsStr(p, RES_LABELS)+other+"</td><td data-label='"+t.cNotes+"' class='nt'>"+note+"</td></tr>";
   }).join("");
   const mb = $("morebtn");
   if (rows.length > 20) { mb.style.display = ""; mb.textContent = packExpanded ? t.showLess : t.showAll + " (" + rows.length + ")"; }
@@ -813,14 +885,14 @@ function renderPacks() {
   document.querySelectorAll(".evbadge").forEach(a => a.addEventListener("click", () => {
     const ek = a.dataset.ev;
     if (ek !== "island") { let k = todayJST(); for (let i = 0; i < 20; i++) { if (mainEvent(k).key === ek) break; const nx = new Date(parseKey(k)+DAY); k = dkey(nx.getUTCFullYear(), nx.getUTCMonth()+1, nx.getUTCDate()); } selected = k; viewY = Number(k.slice(0,4)); viewM = Number(k.slice(5,7)); evoFilter = "t3"; syncFilterBtns(); renderCalendar(); renderBuffNote(); renderEvo(); }
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    const acc = document.getElementById("acc-cal"); if (acc) { acc.open = true; acc.scrollIntoView({ behavior: "smooth", block: "start" }); } else window.scrollTo({ top: 0, behavior: "smooth" });
   }));
   $("ntbody").innerHTML = NEW_TATARI_PACKS.map(p => {
     const v = valNum(p[4]); const vcls = v >= 300 ? "hot" : "good";
     const other = p[11] && p[11] !== "\u2014" ? '<br><span class="nt">+ '+p[11]+'</span>' : "";
     const note = p[12] && p[12] !== "\u2014" ? p[12] : "";
-    return "<tr><td class='nm'>"+packNameHTML(p[0])+"</td><td style='white-space:nowrap'>"+priceCellHTML(p)+"</td>"
-      + "<td class='val "+vcls+"'>"+p[4]+"</td><td>"+contentsStr(p, RES_LABELS.slice(0,6))+other+"</td><td class='nt'>"+note+"</td></tr>";
+    return "<tr><td class='nm'>"+packNameHTML(p[0])+"</td><td data-label='"+t.cPrice+"' style='white-space:nowrap'>"+priceCellHTML(p)+"</td>"
+      + "<td data-label='"+t.lbValue+"' class='val "+vcls+"'>"+p[4]+"</td><td data-label='"+t.lbContents+"'>"+contentsStr(p, RES_LABELS.slice(0,6))+other+"</td><td data-label='"+t.cNotes+"' class='nt'>"+note+"</td></tr>";
   }).join("");
 }
 function renderExplain() {
@@ -844,7 +916,8 @@ $("prevM").addEventListener("click", () => { viewM--; if (viewM < 1) { viewM = 1
 $("nextM").addEventListener("click", () => { viewM++; if (viewM > 12) { viewM = 1; viewY++; } renderCalendar(); });
 $("evofilters").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; evoFilter = b.dataset.f; syncFilterBtns(); renderEvo(); });
 $("typefilter").addEventListener("change", () => { packExpanded = false; renderPacks(); });
-$("sortsel").addEventListener("change", () => { packExpanded = false; renderPacks(); });
+$("sortchips").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; packSort = b.dataset.sort; document.querySelectorAll("#sortchips button").forEach(x => x.classList.toggle("on", x === b)); packExpanded = false; renderPacks(); });
+$("sum-rec-go").addEventListener("click", () => { const d = $("acc-rec"); if (d) { d.open = true; d.scrollIntoView({ behavior: "smooth", block: "start" }); } });
 $("packsearch").addEventListener("input", () => { packExpanded = false; renderPacks(); });
 $("morebtn").addEventListener("click", () => { packExpanded = !packExpanded; renderPacks(); });
 
@@ -853,7 +926,7 @@ $("morebtn").addEventListener("click", () => { packExpanded = !packExpanded; ren
 renderAll();
 </script>
 <script>
-(function(){var b=document.getElementById("themeToggle");if(!b)return;function sync(){var d=document.documentElement.getAttribute("data-theme")==="dark";b.textContent=d?"\u2600\uFE0F":"\U0001F319";}b.addEventListener("click",function(){var d=document.documentElement.getAttribute("data-theme")==="dark";var t=d?"light":"dark";document.documentElement.setAttribute("data-theme",t);try{localStorage.setItem("ms-theme",t);}catch(e){}sync();});sync();})();
+(function(){var b=document.getElementById("themeToggle");if(!b)return;b.addEventListener("click",function(){var d=document.documentElement.getAttribute("data-theme")==="dark";var t=d?"light":"dark";document.documentElement.setAttribute("data-theme",t);try{localStorage.setItem("ms-theme",t);}catch(e){}});})();
 </script>
 </body>
 </html>
