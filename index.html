@@ -181,9 +181,11 @@
   .footlinks a { color: var(--link); }
   /* ===== bottom navigation (fixed section switcher) ===== */
   body { padding-bottom: calc(62px + env(safe-area-inset-bottom, 0px)); }
-  .bottomnav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; background: var(--nav-bg); border-top: 1px solid var(--nav-line); box-shadow: var(--nav-shadow); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  /* z-index は広告ネットワークの追随型アンカー広告（body直下に position:fixed で挿入され、一般に z-index 9999〜99999 級）より上になる値にする。
+     祖先（body / html）には transform・filter 等が無くスタッキングコンテキストは閉じていないため、この値がそのまま最前面になる。 */
+  .bottomnav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 999999; pointer-events: auto; background: var(--nav-bg); border-top: 1px solid var(--nav-line); box-shadow: var(--nav-shadow); padding-bottom: env(safe-area-inset-bottom, 0px); }
   .bottomnav-in { display: flex; max-width: 1120px; margin: 0 auto; }
-  .bottomnav button { flex: 1 1 0; min-width: 0; border: 0; background: transparent; color: var(--sub); font-family: inherit; font-size: 11.5px; line-height: 1.25; cursor: pointer; min-height: 54px; padding: 7px 2px 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; position: relative; -webkit-tap-highlight-color: transparent; }
+  .bottomnav button { flex: 1 1 0; min-width: 0; border: 0; background: transparent; color: var(--sub); font-family: inherit; font-size: 11.5px; line-height: 1.25; cursor: pointer; pointer-events: auto; min-height: 54px; padding: 7px 2px 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; position: relative; -webkit-tap-highlight-color: transparent; }
   .bottomnav button svg { width: 22px; height: 22px; flex: none; }
   .bottomnav button .nv-label { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .bottomnav button.on { color: var(--accent); }
@@ -232,6 +234,18 @@
   .coderow .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 16px; font-weight: 700; letter-spacing: .02em; }
   .codetag { font-size: 11px; font-weight: 700; border-radius: 999px; padding: 2px 9px; color: #fff; background: #248a3d; white-space: nowrap; }
   .codetag.ended { background: #8e8e93; }
+  .codetag.soon { background: #d97706; }
+  /* ===== time board / FAQ ===== */
+  .timeslist { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+  .timerow { background: var(--buffrow); border-radius: 12px; padding: 12px 14px; }
+  .timerow .tlabel { font-size: 15px; font-weight: 700; }
+  .timerow .tval { font-size: 13.5px; color: var(--sub); margin-top: 4px; line-height: 1.5; }
+  .timerow .tcd { font-size: 13.5px; color: var(--accent); font-weight: 700; font-variant-numeric: tabular-nums; margin-top: 4px; }
+  .timerow .tnote { font-size: 12.5px; color: var(--sub); margin-top: 4px; line-height: 1.6; }
+  .faqlist { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+  .faqitem { background: var(--buffrow); border-radius: 12px; padding: 12px 14px; }
+  .faqitem .q { font-size: 15px; font-weight: 700; line-height: 1.5; }
+  .faqitem .a { font-size: 13.5px; color: var(--sub); line-height: 1.6; margin-top: 4px; }
   .copybtn { margin-left: auto; border: 0; background: var(--filter-on-bg); color: var(--filter-on-text); border-radius: 999px; padding: 7px 16px; font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit; min-height: 38px; }
   .coderow .cmeta { width: 100%; font-size: 12.5px; color: var(--sub); line-height: 1.5; }
   .histlist { display: flex; flex-direction: column; margin-top: 6px; }
@@ -360,6 +374,15 @@
     <div class="sumrow"><span class="sumlabel" id="t-recshort"></span><span class="sumval" id="sum-rec"></span><button class="sumgo" id="sum-rec-go"></button></div>
   </section>
 
+  <details class="acc" id="acc-times">
+    <summary><span id="t-times">時刻ボード</span><span class="chev">▾</span></summary>
+    <div class="accbody">
+      <p class="intro" id="t-timesintro">ゾンビラッシュの開催枠・日次リセットなど、時刻に関する情報をまとめました。時刻表示は JST／UTC の切り替えに対応しています。</p>
+      <div class="timeslist" id="timeslist"></div>
+      <p class="fxnote" id="t-timesnote"></p>
+    </div>
+  </details>
+
   <details class="acc" id="acc-cal" open>
     <summary><span id="t-rotation"></span><span class="chev">▾</span></summary>
     <div class="panel">
@@ -457,6 +480,14 @@
     </div>
   </details>
 
+  <details class="acc" id="acc-faq">
+    <summary><span id="t-faq">よくある質問</span><span class="chev">▾</span></summary>
+    <div class="accbody">
+      <p class="intro" id="t-faqintro">公式FAQに載っている確定情報をまとめました。分からないことはここから確認できます。</p>
+      <div class="faqlist" id="faqlist"></div>
+    </div>
+  </details>
+
   <!-- AD SLOT 2: paste your ad network tag here (e.g. AdSense / AdMax) -->
   <div class="ad-slot" id="ad-slot-2"><div class="ad-sp"><!-- admax --><script src="https://adm.shinobi.jp/s/602ecef718933cd04f52b41cd5f1632b"></script><!-- admax --></div><div class="ad-pc"><!-- admax --><script src="https://adm.shinobi.jp/s/4909258637a41d79d01787c47ad9bef8"></script><!-- admax --></div></div>
 
@@ -489,6 +520,7 @@
 <nav class="bottomnav" id="bottomnav" aria-label="Sections">
   <div class="bottomnav-in">
     <button data-target="acc-cal" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M8 3v4"/><path d="M16 3v4"/></svg><span class="nv-label" id="nv-cal">カレンダー</span></button>
+    <button data-target="acc-times"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="nv-label" id="nv-times">時刻</span></button>
     <button data-target="acc-rec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.6l2.55 5.2 5.75.8-4.15 4.05 1 5.7L12 16.7l-5.15 2.65 1-5.7L3.7 9.6l5.75-.8z"/></svg><span class="nv-label" id="nv-rec">おすすめ</span></button>
     <button data-target="acc-packs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5"/><path d="M12 12v9"/></svg><span class="nv-label" id="nv-packs">パック</span></button>
     <button data-target="acc-codes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a3 3 0 0 0 0 6v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a3 3 0 0 0 0-6z"/><path d="M13 7v2M13 11v2M13 15v2"/></svg><span class="nv-label" id="nv-codes">コード</span></button>
@@ -515,7 +547,8 @@ const NEW_CHARACTERS = [
    date: distribution date (null = unknown). rewards: {ja,en,ru,zh} or null = check in game.
    ended: true = confirmed expired. Expiry is otherwise unknown (not officially announced). */
 const GIFT_CODES = [
-  { code: "tatamoon", date: null, ended: false, rewards: { ja: "ビー玉×20 / アメ×1,800 / 銀レンガ×15 / 金レンガ×3 / 青カプセル×1 / 青弁当箱×1 / クッキー×1", en: "Pinballs ×20 / Candy ×1,800 / Silver Bricks ×15 / Gold Bricks ×3 / Blue Capsule ×1 / Blue Bento Box ×1 / Cookie ×1", ru: "Пинболы ×20 / Конфеты ×1 800 / Серебряные кирпичи ×15 / Золотые кирпичи ×3 / Синяя капсула ×1 / Синяя коробка бенто ×1 / Печенье ×1", zh: "弹珠×20 / 糖果×1,800 / 银砖×15 / 金砖×3 / 蓝色胶囊×1 / 蓝色便当盒×1 / 饼干×1" } },
+  { code: "thankstata", date: "2026-11-26", ended: false, expiry: "2026-12-05 00:30", rewards: { ja: "ビー玉×200 / 青弁当箱×10 / クッキー×20 / ピカピカの実×1", en: "Pinballs ×200 / Blue Bento Boxes ×10 / Cookies ×20 / Glitter Fruit ×1", ru: "Пинболы ×200 / Синие коробки бенто ×10 / Печенье ×20 / Глиттер-фрукт ×1", zh: "弹珠×200 / 蓝色便当盒×10 / 饼干×20 / 闪亮水果×1" } },
+  { code: "tatamoon", date: null, ended: true, rewards: { ja: "ビー玉×20 / アメ×1,800 / 銀レンガ×15 / 金レンガ×3 / 青カプセル×1 / 青弁当箱×1 / クッキー×1", en: "Pinballs ×20 / Candy ×1,800 / Silver Bricks ×15 / Gold Bricks ×3 / Blue Capsule ×1 / Blue Bento Box ×1 / Cookie ×1", ru: "Пинболы ×20 / Конфеты ×1 800 / Серебряные кирпичи ×15 / Золотые кирпичи ×3 / Синяя капсула ×1 / Синяя коробка бенто ×1 / Печенье ×1", zh: "弹珠×20 / 糖果×1,800 / 银砖×15 / 金砖×3 / 蓝色胶囊×1 / 蓝色便当盒×1 / 饼干×1" } },
   { code: "tatatata", date: "2026-10-01", ended: false, rewards: null },
   { code: "openfesta26", date: "2026-09-04", ended: false, rewards: { ja: "アメ×3,000 / カプセル×1 / 青ショップチケット×5", en: "Candy ×3,000 / Tatari Capsule ×1 / Blue Shop Tickets ×5", ru: "Конфеты ×3 000 / Капсула Татари ×1 / Синие билеты магазина ×5", zh: "糖果×3,000 / 塔塔胶囊×1 / 蓝色商店票×5" } },
   { code: "openfestb26", date: "2026-09-04", ended: false, rewards: { ja: "アメ×1,000 / 青ショップチケット / クッキー×1", en: "Candy ×1,000 / Blue Shop Tickets / Cookie ×1", ru: "Конфеты ×1 000 / Синие билеты магазина / Печенье ×1", zh: "糖果×1,000 / 蓝色商店票 / 饼干×1" } },
@@ -524,8 +557,8 @@ const GIFT_CODES = [
   { code: "welcome2026", date: null, ended: false, rewards: { ja: "アメ×2,000 / 青弁当箱×1 / ビー玉×60 / 銀レンガ×100 / カプセル×1", en: "Candy ×2,000 / Blue Bento Box ×1 / Pinballs ×60 / Silver Bricks ×100 / Capsule ×1", ru: "Конфеты ×2 000 / Синяя коробка бенто ×1 / Пинболы ×60 / Серебряные кирпичи ×100 / Капсула ×1", zh: "糖果×2,000 / 蓝色便当盒×1 / 弹珠×60 / 银砖×100 / 胶囊×1" } },
   { code: "Welcomegift", date: null, ended: false, rewards: { ja: "ビー玉×100 / カプセル×6", en: "Pinballs ×100 / Capsules ×6", ru: "Пинболы ×100 / Капсулы ×6", zh: "弹珠×100 / 胶囊×6" } },
   { code: "Weeklygift", date: null, ended: false, rewards: { ja: "ビー玉×50 / カプセル×3", en: "Pinballs ×50 / Capsules ×3", ru: "Пинболы ×50 / Капсулы ×3", zh: "弹珠×50 / 胶囊×3" } },
-  { code: "hellotatari", date: null, ended: false, rewards: { ja: "ビー玉×100 / アメ×4,000 / カプセル×3", en: "Pinballs ×100 / Candy ×4,000 / Capsules ×3", ru: "Пинболы ×100 / Конфеты ×4 000 / Капсулы ×3", zh: "弹珠×100 / 糖果×4,000 / 胶囊×3" } },
-  { code: "goonbug", date: null, ended: false, rewards: { ja: "グリンビィ×1 / アメ×4,000 / 青弁当箱×1", en: "Goonbug ×1 / Candy ×4,000 / Blue Bento Box ×1", ru: "Татари Goonbug ×1 / Конфеты ×4 000 / Синяя коробка бенто ×1", zh: "限定塔塔×1 / 糖果×4,000 / 蓝色便当盒×1" } },
+  { code: "hellotatari", date: null, ended: true, rewards: { ja: "ビー玉×100 / アメ×4,000 / カプセル×3", en: "Pinballs ×100 / Candy ×4,000 / Capsules ×3", ru: "Пинболы ×100 / Конфеты ×4 000 / Капсулы ×3", zh: "弹珠×100 / 糖果×4,000 / 胶囊×3" } },
+  { code: "goonbug", date: null, ended: true, rewards: { ja: "グリンビィ×1 / アメ×4,000 / 青弁当箱×1", en: "Goonbug ×1 / Candy ×4,000 / Blue Bento Box ×1", ru: "Татари Goonbug ×1 / Конфеты ×4 000 / Синяя коробка бенто ×1", zh: "限定塔塔×1 / 糖果×4,000 / 蓝色便当盒×1" } },
   { code: "tata1031", date: "2026-10-31", ended: true, rewards: null }
 ];
 
@@ -533,10 +566,31 @@ const GIFT_CODES = [
    name: {ja, en?} — languages without a confirmed name fall back to ja. version: null = unconfirmed. */
 const RELEASE_HISTORY = [
   { date: "2026-12-02", version: null, name: { ja: "パピツ", en: "Sharpup" }, icon: null, line: "パピツ → ワンピツ → ペンシロング" },
-  { date: "2026-11-19", version: "0.52.1", name: { ja: "ヒココ" }, icon: "https://monster-survival.com/assets/tata-wiki/hikoko/t1-512.webp", line: "ヒココ → ヒコケコ → ヒコケコッコ → フェニコケコッコ" },
-  { date: "2026-11-05", version: "0.51.1", name: { ja: "ビバボ" }, icon: "https://monster-survival.com/assets/tata-wiki/bibabo/t1-512.webp", line: "ビバボ → デンキゲシ → ボルティース → ビバントクロー" },
-  { date: "2026-10-22", version: "0.50.1", name: { ja: "シャイプ" }, icon: "https://monster-survival.com/assets/tata-wiki/shaipu/t1-512.webp", line: "シャイプ → プランキー → バナコング → バナナリアン" },
-  { date: "2026-10-07", version: "0.49.1", name: { ja: "サトリッサム", en: "Popa" }, icon: "https://monster-survival.com/assets/tata-provided/satorissamu/t1-512.webp", line: null }
+  { date: "2026-11-19", version: "0.52.1", name: { ja: "ヒココ", en: "Roost" }, icon: "https://monster-survival.com/assets/tata-wiki/hikoko/t1-512.webp", line: "ヒココ → ヒコケコ → ヒコケコッコ → フェニコケコッコ" },
+  { date: "2026-11-18", version: null, name: { ja: "ホルデ シーズン4", en: "Horde Season 4" }, icon: null, line: null },
+  { date: "2026-11-05", version: "0.51.1", name: { ja: "ビバボ", en: "Wattail" }, icon: "https://monster-survival.com/assets/tata-wiki/bibabo/t1-512.webp", line: "ビバボ → デンキゲシ → ボルティース → ビバントクロー" },
+  { date: "2026-10-22", version: "0.50.1", name: { ja: "シャイプ", en: "Bonobean" }, icon: "https://monster-survival.com/assets/tata-wiki/shaipu/t1-512.webp", line: "シャイプ → プランキー → バナコング → バナナリアン" },
+  { date: "2026-10-21", version: null, name: { ja: "ホルデ シーズン3", en: "Horde Season 3" }, icon: null, line: null },
+  { date: "2026-10-07", version: "0.49.1", name: { ja: "サトリッサム", en: "Popa" }, icon: "https://monster-survival.com/assets/tata-provided/satorissamu/t1-512.webp", line: null },
+  { date: "2026-10-07", version: null, name: { ja: "T4追加（2種）", en: "T4 additions (2)" }, icon: null, line: "Drilleroo → Armavolve / Cactobud → Cactobodhi" },
+  { date: "2026-09-23", version: null, name: { ja: "Dolphie", en: "Dolphie" }, icon: null, line: null },
+  { date: "2026-09-23", version: null, name: { ja: "T4追加（2種）", en: "T4 additions (2)" }, icon: null, line: "Kittazap → Thunderpaw / Flameow → Cinderclaw" },
+  { date: "2026-09-23", version: null, name: { ja: "ホルデ シーズン2", en: "Horde Season 2" }, icon: null, line: null },
+  { date: "2026-09-09", version: null, name: { ja: "Ringtail", en: "Ringtail" }, icon: null, line: null },
+  { date: "2026-09-09", version: null, name: { ja: "T4追加（2種）", en: "T4 additions (2)" }, icon: null, line: "Dewgrub → Morphanessa / Lollama → Blechlama" },
+  { date: "2026-08-26", version: null, name: { ja: "Snowcub", en: "Snowcub" }, icon: null, line: null },
+  { date: "2026-08-26", version: null, name: { ja: "T4追加（2種）", en: "T4 additions (2)" }, icon: null, line: "Dumbopus → Lordopus / Taptail → Dharmadder" },
+  { date: "2026-08-12", version: null, name: { ja: "Cavyzap", en: "Cavyzap" }, icon: null, line: null },
+  { date: "2026-08-12", version: null, name: { ja: "T4追加（2種）", en: "T4 additions (2)" }, icon: null, line: "Sparkeet → Technocan / Fumekit → Blastniff" },
+  { date: "2026-07-29", version: null, name: { ja: "Budboo", en: "Budboo" }, icon: null, line: null },
+  { date: "2026-07-29", version: null, name: { ja: "T4追加（2種）", en: "T4 additions (2)" }, icon: null, line: "Tindercub → Saberheart / Joeyo → Kaiseroo" },
+  { date: "2026-07-15", version: null, name: { ja: "Poakie", en: "Poakie" }, icon: null, line: null },
+  { date: "2026-07-15", version: null, name: { ja: "T4追加（2種）", en: "T4 additions (2)" }, icon: null, line: "Skinklet → Hychroma / Funglet → Ecstamira" },
+  { date: "2026-06-30", version: null, name: { ja: "Glowfly", en: "Glowfly" }, icon: null, line: null },
+  { date: "2026-06-16", version: null, name: { ja: "Blowfin", en: "Blowfin" }, icon: null, line: null },
+  { date: "2026-02-10", version: null, name: { ja: "T4追加（2種）", en: "T4 additions (2)" }, icon: null, line: "Goonbug → Beetleknight / Rubblet → Meteorax" },
+  { date: "2026-01-13", version: null, name: { ja: "T4追加（5種）", en: "T4 additions (5)" }, icon: null, line: "Glideflip / Newflamander / Orchitoria / Rockwu / Magnedart" },
+  { date: "2025-12-17", version: null, name: { ja: "T4追加（5種）", en: "T4 additions (5)" }, icon: null, line: "Frostluna / Pyrodaemon / Frugantuan / Stormlion / Terraton" }
 ];
 
 /* Evolution materials (T3). The reverse index is built at runtime from EVO t3 data. */
@@ -699,7 +753,7 @@ const I18N4 = {
     codesHowto:"入力方法：ホーム画面右下の「フレンド／ソーシャル」→ 右上の歯車（設定）→「ギフトコード」を選び、コードを入力して「OK」をタップします。",
     codesNote:"掲載は公式から配布されたコードのみです。有効期限が公表されていないものは「期限不明」としています。",
     distributed:(d)=>"配布： "+d, distUnknown:"配布日不明", expiryUnknown:"期限不明", rewards:"報酬", checkInGame:"報酬はゲーム内で確認", copy:"コピー", copied:"コピーしました", ended:"終了",
-    history:"新キャラ・アップデート履歴", historyIntro:"モンスターサバイバル（モンサバ）の新タタ（新キャラ）実装履歴です。新キャラは隔週水曜日に実装されます。過去の実装日とバージョンをまとめています。",
+    history:"新キャラ・アップデート履歴", historyIntro:"モンスターサバイバル（モンサバ）の新タタ（新キャラ）実装履歴です。新キャラは隔週水曜日に実装されます。T4進化の追加とホルデのシーズン情報もあわせてまとめています。",
     version:"バージョン", checking:"名前確認中",
     materials:"素材の逆引き（入手イベント）", materialsIntro:"進化素材ごとに、必要なタタと、そのタタが進化できるイベント・次回開催日をまとめました。モンサバの素材集めの計画にご利用ください。",
     materialsNote:"※おすすめ進化（T3）にもとづく一覧です。T4進化の素材は確認が取れたものだけを今後追加します。",
@@ -708,7 +762,7 @@ const I18N4 = {
     codesHowto:"How to redeem: Friends / Social (bottom right of the home screen) → gear icon (Settings) → “Gift Code”, enter the code and tap OK.",
     codesNote:"Only codes distributed through official channels are listed. Codes whose expiry has not been announced are marked “Expiry unknown”.",
     distributed:(d)=>"Released: "+d, distUnknown:"Release date unknown", expiryUnknown:"Expiry unknown", rewards:"Rewards", checkInGame:"Check rewards in game", copy:"Copy", copied:"Copied", ended:"Ended",
-    history:"New Character & Update History", historyIntro:"Release history of new Tatari (new characters) in Monster Survival (Clash of Critters). New characters launch every other Wednesday; past release dates and versions are listed here.",
+    history:"New Character & Update History", historyIntro:"Release history of new Tatari (new characters) in Monster Survival (Clash of Critters). New characters launch every other Wednesday. T4 evolution additions and Horde seasons are listed here too.",
     version:"Version", checking:"Name being confirmed",
     materials:"Materials Lookup (Where to Get Them)", materialsIntro:"For each evolution material: the Tatari that need it, the events where they can evolve, and the next dates of those events. Plan your Monster Survival material farming.",
     materialsNote:"* Based on the recommended T3 evolutions. T4 materials will be added only once verified.",
@@ -717,7 +771,7 @@ const I18N4 = {
     codesHowto:"Как активировать: «Друзья / Соцсети» (внизу справа на главном экране) → шестерёнка (Настройки) → «Промокод», введите код и нажмите OK.",
     codesNote:"Здесь только коды из официальных каналов. Коды, срок действия которых не объявлен, помечены как «Срок неизвестен».",
     distributed:(d)=>"Выпущен: "+d, distUnknown:"Дата выпуска неизвестна", expiryUnknown:"Срок неизвестен", rewards:"Награды", checkInGame:"Награды — в игре", copy:"Копировать", copied:"Скопировано", ended:"Завершён",
-    history:"История новых персонажей и обновлений", historyIntro:"История выхода новых Татари (новых персонажей) в Monster Survival (Clash of Critters). Новые персонажи выходят раз в две недели по средам; ниже — даты и версии прошлых выходов.",
+    history:"История новых персонажей и обновлений", historyIntro:"История выхода новых Татари (новых персонажей) в Monster Survival (Clash of Critters). Новые персонажи выходят раз в две недели по средам. Здесь же — добавления эволюций T4 и сезоны Орды.",
     version:"Версия", checking:"Имя уточняется",
     materials:"Материалы: где получить", materialsIntro:"По каждому материалу эволюции: какие Татари его требуют, в каких событиях они эволюционируют и когда эти события будут в следующий раз.",
     materialsNote:"* Список основан на рекомендуемых эволюциях T3. Материалы T4 будут добавлены только после проверки.",
@@ -726,7 +780,7 @@ const I18N4 = {
     codesHowto:"兑换方法：主画面右下「好友/社交」→ 右上齿轮（设置）→「礼包码」，输入代码后点击「OK」。",
     codesNote:"本站仅刊登官方渠道发放的代码。未公布有效期限的代码标注为「期限不明」。",
     distributed:(d)=>"发放： "+d, distUnknown:"发放日期不明", expiryUnknown:"期限不明", rewards:"奖励", checkInGame:"奖励请在游戏内确认", copy:"复制", copied:"已复制", ended:"已结束",
-    history:"新角色・更新历史", historyIntro:"怪物生存（Clash of Critters）新塔塔（新角色）的上线历史。新角色隔周周三上线，这里汇总了过去的上线日期与版本。",
+    history:"新角色・更新历史", historyIntro:"怪物生存（Clash of Critters）新塔塔（新角色）的上线历史。新角色隔周周三上线，同时汇总了T4进化追加与僵尸潮赛季信息。",
     version:"版本", checking:"名称确认中",
     materials:"素材反查（获取活动）", materialsIntro:"按进化素材整理：需要该素材的塔塔、可以进化的活动，以及这些活动的下次举办日期。方便规划素材收集。",
     materialsNote:"※基于推荐进化（T3）整理。T4进化素材将在确认后追加。",
@@ -757,6 +811,56 @@ const I18N6 = {
   zh: { navCal:"日历", navRec:"推荐", navPacks:"礼包", navCodes:"兑换码", navMaterials:"素材" }
 };
 Object.keys(I18N6).forEach(k => Object.assign(I18N[k], I18N6[k]));
+/* Strings for the time board, FAQ and code expiry (added 2026-12-02) */
+const I18N7 = {
+  ja: { times:"時刻ボード", timesIntro:"ゾンビラッシュの開催枠・日次リセットなど、時刻に関する情報をまとめました。時刻表示は JST／UTC の切り替えに対応しています。",
+    timesNote:"※ ゾンビラッシュの開催枠と日次リセットの時刻は公式FAQに記載のものです。ゴールドラッシュの登録開始日は2026年12月1日の告知によるものです。メンテナンスの時刻は過去の傾向で、確定ではありません。",
+    horde:"ゾンビラッシュ", hordeSlots:"開催枠", hordeNow:"開催中", hordeEndsIn:(d)=>"終了まで あと "+d, hordeStartsIn:(d)=>"開始まで あと "+d,
+    reset:"日次リセット", resetAt:"毎日 9:00 JST（0:00 UTC）にリセット", resetIn:(d)=>"次回まで あと "+d,
+    goldrush:"ゴールドラッシュ登録開始", goldrushIn:(d)=>"開始まで あと "+d, goldrushStarted:"登録フェーズ開始済み",
+    maint:"メンテナンス（傾向）", maintText:"隔週水曜 16:00 JST ごろ（07:00 UTC）・約2時間。あくまで過去の傾向で、確定の時刻ではありません。",
+    expiryAt:(d)=>"期限： "+d, expiringSoon:"まもなく期限切れ", navTimes:"時刻",
+    faq:"よくある質問", faqIntro:"公式FAQに載っている確定情報をまとめました。分からないことはここから確認できます。" },
+  en: { times:"Time Board", timesIntro:"Horde slots, the daily reset and other time-based info. Times follow the JST / UTC toggle.",
+    timesNote:"* Horde slot times and the daily reset are as listed in the official FAQ. The Gold Rush registration date is from the Dec 1, 2026 announcement. Maintenance times are based on past patterns, not confirmed times.",
+    horde:"Horde Invasion", hordeSlots:"Slots", hordeNow:"Ongoing now", hordeEndsIn:(d)=>"Ends in "+d, hordeStartsIn:(d)=>"Starts in "+d,
+    reset:"Daily reset", resetAt:"Resets daily at 9:00 JST (0:00 UTC)", resetIn:(d)=>"Next reset in "+d,
+    goldrush:"Gold Rush registration opens", goldrushIn:(d)=>"Opens in "+d, goldrushStarted:"Registration phase has started",
+    maint:"Maintenance (typical)", maintText:"Every other Wednesday around 16:00 JST (07:00 UTC), about 2 hours. Based on past patterns — not a confirmed time.",
+    expiryAt:(d)=>"Expires: "+d, expiringSoon:"Expiring soon", navTimes:"Times",
+    faq:"FAQ", faqIntro:"Confirmed answers from the official FAQ. Check here first when something is unclear." },
+  ru: { times:"Расписание по времени", timesIntro:"Слоты Орды, ежедневный сброс и другая информация по времени. Время следует переключателю JST / UTC.",
+    timesNote:"* Время слотов Орды и ежедневного сброса — из официального FAQ. Дата начала регистрации Gold Rush — из объявления от 1 декабря 2026 г. Время техобслуживания — по прошлым данным, не подтверждено.",
+    horde:"Нашествие зомби", hordeSlots:"Слоты", hordeNow:"Идёт сейчас", hordeEndsIn:(d)=>"До конца: "+d, hordeStartsIn:(d)=>"До начала: "+d,
+    reset:"Ежедневный сброс", resetAt:"Сброс каждый день в 9:00 JST (0:00 UTC)", resetIn:(d)=>"До сброса: "+d,
+    goldrush:"Начало регистрации Gold Rush", goldrushIn:(d)=>"До начала: "+d, goldrushStarted:"Фаза регистрации началась",
+    maint:"Техобслуживание (обычно)", maintText:"Раз в две недели по средам около 16:00 JST (07:00 UTC), около 2 часов. По прошлым данным — не подтверждённое время.",
+    expiryAt:(d)=>"Действует до: "+d, expiringSoon:"Скоро истекает", navTimes:"Время",
+    faq:"Частые вопросы", faqIntro:"Подтверждённые ответы из официального FAQ. Если что-то непонятно, начните отсюда." },
+  zh: { times:"时间表", timesIntro:"僵尸潮时间段、每日重置等时间信息。时间显示随 JST／UTC 切换。",
+    timesNote:"※ 僵尸潮时间段与每日重置时间以官方FAQ为准。淘金热报名开始日来自2026年12月1日的公告。维护时间为以往惯例，非确定时间。",
+    horde:"僵尸潮", hordeSlots:"时间段", hordeNow:"正在进行", hordeEndsIn:(d)=>"距离结束还有 "+d, hordeStartsIn:(d)=>"距离开始还有 "+d,
+    reset:"每日重置", resetAt:"每天 9:00 JST（0:00 UTC）重置", resetIn:(d)=>"距离下次重置还有 "+d,
+    goldrush:"淘金热报名开始", goldrushIn:(d)=>"距离开始还有 "+d, goldrushStarted:"报名阶段已开始",
+    maint:"维护（惯例）", maintText:"隔周周三约 16:00 JST（07:00 UTC），约2小时。仅为以往惯例，非确定时间。",
+    expiryAt:(d)=>"有效期至： "+d, expiringSoon:"即将到期", navTimes:"时间",
+    faq:"常见问题", faqIntro:"官方FAQ中的确定信息汇总。有疑问时可先从这里确认。" }
+};
+Object.keys(I18N7).forEach(k => Object.assign(I18N[k], I18N7[k]));
+
+/* FAQ: only facts confirmed in the official FAQ channel (2026-12-02). No estimates. */
+const FAQ = [
+  { q: { ja: "Rainbow Pack とは何ですか？", en: "What is a Rainbow Pack?", ru: "Что такое Rainbow Pack?", zh: "Rainbow Pack 是什么？" },
+    a: { ja: "未所持のカードが100%出るパックです。フォイル（キラ）カードは対象外です。", en: "It guarantees a card you don't own yet (100%). Foil cards are excluded.", ru: "Гарантирует карту, которой у вас ещё нет (100%). Фойл-карты исключены.", zh: "必出未拥有的卡牌（100%）。闪卡（Foil）除外。" } },
+  { q: { ja: "ゾンビラッシュの報酬はどう決まりますか？", en: "How do Horde Invasion rewards work?", ru: "Как начисляются награды Нашествия зомби?", zh: "僵尸潮的奖励如何计算？" },
+    a: { ja: "1日1回、最も高いランクの報酬だけがもらえます。報酬プールは1日最大660ピンボールです。", en: "You can claim rewards once per day — only the reward for your highest rank. The daily reward pool is up to 660 Pinballs.", ru: "Награды можно получить раз в день — только за наивысший ранг. Дневной пул наград — до 660 пинболов.", zh: "每天只能领取一次奖励，且仅按最高名次发放。每日奖励池上限为660弹珠。" } },
+  { q: { ja: "Spa のグリッター確率は？", en: "What is the Spa glitter rate?", ru: "Каков шанс глиттера в Spa?", zh: "Spa 的闪亮概率是多少？" },
+    a: { ja: "基本0.4%に、グリッター確率アップで100%追加され、合計0.8%になります。", en: "The base rate is 0.4%; the glitter boost adds 100%, for a total of 0.8%.", ru: "Базовый шанс — 0,4%; усиление глиттера добавляет 100%, итого 0,8%.", zh: "基础概率为0.4%，闪亮提升再加100%，合计0.8%。" } },
+  { q: { ja: "T4オーラの効果は？", en: "What do T4 auras do?", ru: "Что делают ауры T4?", zh: "T4光环有什么效果？" },
+    a: { ja: "T4オーラは水・草・火・岩・雷の各属性に効果を持ちます。自分の属性と異なる属性のタタに対しては、効果が半減します。", en: "T4 auras have an effect for each element (Water, Grass, Fire, Rock, Thunder). Against Tatari of a different element, the effect is halved.", ru: "Ауры T4 дают эффект для каждой стихии (Вода, Трава, Огонь, Камень, Гроза). Против Татари другой стихии эффект снижен вдвое.", zh: "T4光环对水、草、火、岩、雷各属性都有加成。对不同属性的塔塔，加成减半。" } },
+  { q: { ja: "ゾボがキャンプを覆って中に入れません", en: "A Zobo is covering my camp and I can't enter", ru: "Зобо накрыл мой лагерь, не могу зайти", zh: "僵尸盖住了营地，进不去" },
+    a: { ja: "ゾンビラッシュが終わるまで待つか、他の人のキャンプを経由して入ることができます。", en: "Wait until the Horde Invasion ends, or enter via another player's camp.", ru: "Дождитесь конца Нашествия зомби или зайдите через лагерь другого игрока.", zh: "等僵尸潮结束，或通过其他玩家的营地进入。" } }
+];
 
 const LINKS = [
   ["Official Site", "cc.farlightgames.com", "https://cc.farlightgames.com"],
@@ -802,6 +906,7 @@ function tickCountdown() {
   const cdN = $("cd-new"), cdM = $("cd-main"); if (!cdN || !cdM) return;
   cdN.textContent = (jstKeyOf(rel) === todayJST() ? t.cdNewToday : t.cdNew)(fmtDur(rel - now));
   cdM.textContent = t.cdMain(fmtDur(nextSwitchMs() - now));
+  renderTimes();
 }
 
 /* ============ RENDER ============ */
@@ -829,8 +934,10 @@ function renderStatic() {
   $("t-recpacks").textContent = t.recTitle;
   $("t-codes").textContent = t.codes; $("t-codesintro").textContent = t.codesIntro; $("t-codeshowto").textContent = t.codesHowto; $("t-codesnote").textContent = t.codesNote;
   $("t-history").textContent = t.history; $("t-historyintro").textContent = t.historyIntro;
+  $("t-times").textContent = t.times; $("t-timesintro").textContent = t.timesIntro; $("t-timesnote").textContent = t.timesNote;
+  $("t-faq").textContent = t.faq; $("t-faqintro").textContent = t.faqIntro;
   $("t-materials").textContent = t.materials; $("t-materialsintro").textContent = t.materialsIntro; $("t-materialsnote").textContent = t.materialsNote;
-  $("nv-cal").textContent = t.navCal; $("nv-rec").textContent = t.navRec; $("nv-packs").textContent = t.navPacks; $("nv-codes").textContent = t.navCodes; $("nv-materials").textContent = t.navMaterials;
+  $("nv-cal").textContent = t.navCal; $("nv-times").textContent = t.navTimes; $("nv-rec").textContent = t.navRec; $("nv-packs").textContent = t.navPacks; $("nv-codes").textContent = t.navCodes; $("nv-materials").textContent = t.navMaterials;
   $("packsearch").placeholder = t.searchPh;
   $("charsearch").placeholder = t.charSearchPh;
   $("fxnote").textContent = t.fxNote + " " + t.rubyNote;
@@ -1153,13 +1260,22 @@ function renderExplain() {
 }
 /* ============ GIFT CODES / RELEASE HISTORY / MATERIALS ============ */
 function fmtShort(key) { const p = key.split("-").map(Number); const t = I18N[lang]; if (lang === "ja" || lang === "zh") return p[1] + "月" + p[2] + "日"; if (lang === "en") return t.months[p[1]-1] + " " + p[2]; return p[2] + " " + t.months[p[1]-1]; }
+function expiryMs(exp) { const p = exp.split(/[- :]/).map(Number); return Date.UTC(p[0], p[1]-1, p[2], p[3], p[4]) - 9*3600000; } // "YYYY-MM-DD HH:MM" JST
 function renderCodes() {
   const t = I18N[lang];
   $("codelist").innerHTML = GIFT_CODES.map(c => {
     const meta = [c.date ? t.distributed(fmtDate(c.date)) : t.distUnknown];
     meta.push(c.rewards ? (t.rewards + ": " + (c.rewards[lang] || c.rewards.ja)) : t.checkInGame);
+    let tagCls = "", tagTxt = t.expiryUnknown;
+    if (c.ended) { tagCls = " ended"; tagTxt = t.ended; }
+    else if (c.expiry) {
+      const ms = expiryMs(c.expiry) - Date.now();
+      if (ms <= 0) { tagCls = " ended"; tagTxt = t.ended; }
+      else if (ms <= 24*3600000) { tagCls = " soon"; tagTxt = t.expiringSoon; meta.push(t.expiryAt(fmtShort(c.expiry.slice(0,10)) + " " + c.expiry.slice(11))); }
+      else tagTxt = t.expiryAt(fmtShort(c.expiry.slice(0,10)) + " " + c.expiry.slice(11));
+    }
     return '<div class="coderow"><span class="code">' + c.code + '</span>'
-      + '<span class="codetag' + (c.ended ? " ended" : "") + '">' + (c.ended ? t.ended : t.expiryUnknown) + '</span>'
+      + '<span class="codetag' + tagCls + '">' + tagTxt + '</span>'
       + '<button class="copybtn" data-code="' + c.code + '">' + t.copy + '</button>'
       + '<div class="cmeta">' + meta.join(" ・ ") + '</div></div>';
   }).join("");
@@ -1179,6 +1295,50 @@ function renderHistory() {
     const line = h.line ? '<div class="hnote">' + h.line + '</div>' : "";
     return '<div class="histrow">' + icon + '<div><div><span class="hdate">' + fmtDate(h.date) + '</span><span class="hname">' + nm + '</span>' + ver + '</div>' + line + '</div></div>';
   }).join("");
+}
+/* ============ TIME BOARD ============ */
+const HORDE_SLOTS = [0,3,6,9,12,15,18,21]; // JST hours, every 3 hours
+const GR_MS = Date.UTC(2026, 11, 9, 0, 0, 0); // Gold Rush registration opens 2026-12-09 00:00 UTC
+function jstParts(ms) { const d = new Date(ms + 9*3600000); return { y: d.getUTCFullYear(), mo: d.getUTCMonth()+1, dd: d.getUTCDate(), h: d.getUTCHours(), m: d.getUTCMinutes() }; }
+function nextHorde() {
+  const now = Date.now();
+  const p = jstParts(now);
+  const dayStartJSTms = Date.UTC(p.y, p.mo-1, p.dd, 0, 0, 0) - 9*3600000; // JST midnight, in UTC ms
+  for (let i = 0; i < 8; i++) {
+    const start = dayStartJSTms + HORDE_SLOTS[i]*3600000;
+    const end = start + 3*3600000;
+    if (now >= start && now < end) return { start, end, ongoing: true };
+    if (now < start) return { start, end, ongoing: false };
+  }
+  return { start: dayStartJSTms + 24*3600000, end: dayStartJSTms + 27*3600000, ongoing: false }; // next day 0:00 JST
+}
+function nextResetMs() { const n = new Date(); return Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate()+1, 0, 0, 0); } // next 0:00 UTC
+function renderTimes() {
+  const t = I18N[lang]; const el = $("timeslist"); if (!el) return;
+  const now = Date.now();
+  const hd = nextHorde();
+  const hs = jstParts(hd.start);
+  const slotLabel = tz === "JST" ? hs.h + ":00 JST" : ((hs.h + 15) % 24) + ":00 UTC";
+  const disp = HORDE_SLOTS.map(h => ({ j: h, u: (h + 15) % 24 })).sort((a, b) => (tz === "JST" ? a.j - b.j : a.u - b.u))
+    .map(x => (tz === "JST" ? x.j : x.u) + ":00 " + tz).join(" / ");
+  const hordeRow = '<div class="timerow"><div class="tlabel">' + t.horde + '</div>'
+    + '<div class="tval">' + slotLabel + (hd.ongoing ? " — " + t.hordeNow : "") + '</div>'
+    + '<div class="tcd">' + (hd.ongoing ? t.hordeEndsIn(fmtDur(hd.end - now)) : t.hordeStartsIn(fmtDur(hd.start - now))) + '</div>'
+    + '<div class="tnote">' + t.hordeSlots + ': ' + disp + '</div></div>';
+  const resetRow = '<div class="timerow"><div class="tlabel">' + t.reset + '</div>'
+    + '<div class="tval">' + t.resetAt + '</div>'
+    + '<div class="tcd">' + t.resetIn(fmtDur(nextResetMs() - now)) + '</div></div>';
+  const gr = GR_MS - now;
+  const grRow = '<div class="timerow"><div class="tlabel">' + t.goldrush + '</div>'
+    + '<div class="tval">' + fmtDate("2026-12-09") + ' ' + (tz === "JST" ? "9:00 JST" : "0:00 UTC") + '</div>'
+    + '<div class="tcd">' + (gr > 0 ? t.goldrushIn(fmtDur(gr)) : t.goldrushStarted) + '</div></div>';
+  const mtRow = '<div class="timerow"><div class="tlabel">' + t.maint + '</div><div class="tnote">' + t.maintText + '</div></div>';
+  el.innerHTML = hordeRow + resetRow + grRow + mtRow;
+}
+/* ============ FAQ ============ */
+function renderFaq() {
+  const t = I18N[lang]; const el = $("faqlist"); if (!el) return;
+  el.innerHTML = FAQ.map(f => '<div class="faqitem"><div class="q">' + (f.q[lang] || f.q.ja) + '</div><div class="a">' + (f.a[lang] || f.a.ja) + '</div></div>').join("");
 }
 function nextEventRun(evKey) {
   const today = todayJST();
@@ -1253,10 +1413,10 @@ function renderMaterials() {
     cr.innerHTML = matFilter ? "" : '<div class="nodata">' + t.charNoData + '</div>';
   }
 }
-function renderAll() { renderStatic(); renderStatus(); renderRecPacks(); renderCalendar(); renderBuffNote(); renderEvo(); renderPacks(); renderCodes(); renderHistory(); renderMaterials(); }
+function renderAll() { renderStatic(); renderStatus(); renderRecPacks(); renderCalendar(); renderBuffNote(); renderEvo(); renderPacks(); renderCodes(); renderHistory(); renderMaterials(); renderTimes(); renderFaq(); }
 
 /* ============ EVENTS ============ */
-$("tzseg").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; tz = b.dataset.tz; document.querySelectorAll("#tzseg button").forEach(x => x.classList.toggle("on", x === b)); renderStatus(); renderRecPacks(); });
+$("tzseg").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; tz = b.dataset.tz; document.querySelectorAll("#tzseg button").forEach(x => x.classList.toggle("on", x === b)); renderStatus(); renderRecPacks(); renderTimes(); });
 $("langseg").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; lang = b.dataset.lang; document.querySelectorAll("#langseg button").forEach(x => x.classList.toggle("on", x === b)); renderAll(); });
 $("prevM").addEventListener("click", () => { viewM--; if (viewM < 1) { viewM = 12; viewY--; } renderCalendar(); });
 $("nextM").addEventListener("click", () => { viewM++; if (viewM > 12) { viewM = 1; viewY++; } renderCalendar(); });
