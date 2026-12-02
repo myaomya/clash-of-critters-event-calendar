@@ -41,6 +41,7 @@
     --explain-bg: #f5f5f7; --code-bg: #ffffff; --code-border: #e8e8ed; --expl-cell-bg: #ffffff; --expl-border: #d2d2d7;
     --linkcard-bg: #f5f5f7; --packcard-bg: #f5f5f7;
     --shadow: 0 2px 12px rgba(0,0,0,.05); --panel-shadow: 0 4px 18px rgba(0,0,0,.06);
+    --nav-bg: #ffffff; --nav-line: #e5e5ea; --nav-shadow: 0 -4px 18px rgba(0,0,0,.07);
   }
   html[data-theme="dark"] {
     --bg: #0d1830; --card: #1b365d; --text: #e8eef7; --sub: #a9b3c2; --faint: #8fa0b8;
@@ -65,6 +66,7 @@
     --explain-bg: #16283f; --code-bg: #0f2038; --code-border: #4b607f; --expl-cell-bg: #1b365d; --expl-border: #4b607f;
     --linkcard-bg: #233755; --packcard-bg: #233755;
     --shadow: 0 2px 12px rgba(0,0,0,.35); --panel-shadow: 0 10px 30px rgba(0,0,0,.35);
+    --nav-bg: #142845; --nav-line: #4b607f; --nav-shadow: 0 -4px 18px rgba(0,0,0,.4);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Segoe UI", sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; -webkit-font-smoothing: antialiased; transition: background-color .25s ease, color .25s ease; }
@@ -177,6 +179,23 @@
   footer a { color: var(--link); }
   .footlinks { text-align: center; font-size: 12.5px; margin-top: 10px; }
   .footlinks a { color: var(--link); }
+  /* ===== bottom navigation (fixed section switcher) ===== */
+  body { padding-bottom: calc(62px + env(safe-area-inset-bottom, 0px)); }
+  .bottomnav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; background: var(--nav-bg); border-top: 1px solid var(--nav-line); box-shadow: var(--nav-shadow); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  .bottomnav-in { display: flex; max-width: 1120px; margin: 0 auto; }
+  .bottomnav button { flex: 1 1 0; min-width: 0; border: 0; background: transparent; color: var(--sub); font-family: inherit; font-size: 11.5px; line-height: 1.25; cursor: pointer; min-height: 54px; padding: 7px 2px 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; position: relative; -webkit-tap-highlight-color: transparent; }
+  .bottomnav button svg { width: 22px; height: 22px; flex: none; }
+  .bottomnav button .nv-label { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bottomnav button.on { color: var(--accent); }
+  .bottomnav button.on::before { content: ""; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 26px; height: 3px; border-radius: 0 0 3px 3px; background: var(--accent); }
+  @media (min-width: 769px) {
+    body { padding-bottom: 104px; }
+    .bottomnav { background: transparent; border-top: 0; box-shadow: none; padding-bottom: 0; pointer-events: none; }
+    .bottomnav-in { pointer-events: auto; max-width: 600px; margin: 0 auto 18px; background: var(--nav-bg); border: 1px solid var(--nav-line); border-radius: 999px; box-shadow: var(--panel-shadow); padding: 6px; gap: 4px; }
+    .bottomnav button { border-radius: 999px; min-height: 48px; padding: 6px 10px; font-size: 12.5px; }
+    .bottomnav button.on { background: var(--seg-track); }
+    .bottomnav button.on::before { display: none; }
+  }
   /* ===== top summary (compact overview) ===== */
   #summary { background: var(--card); border-radius: 18px; box-shadow: var(--shadow); padding: 4px 16px; margin-bottom: 4px; }
   .sumrow { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; padding: 8px 0; border-bottom: 1px solid var(--row-line); }
@@ -230,6 +249,15 @@
   .matrow .mchars { margin-top: 8px; font-size: 12.5px; color: var(--sub); line-height: 1.6; }
   .evchip { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 3px 11px; font-size: 12px; font-weight: 700; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.25); }
   .evchip .evwhen { font-size: 11.5px; font-weight: 400; opacity: .95; }
+  .sumcd { font-size: 12.5px; color: var(--accent); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .charresults { display: flex; flex-direction: column; gap: 10px; }
+  .charresults:not(:empty) { margin-top: 10px; }
+  .charrow { background: var(--buffrow); border-radius: 12px; padding: 12px 14px; display: flex; gap: 12px; align-items: flex-start; }
+  .charrow img { width: 44px; height: 44px; border-radius: 10px; object-fit: cover; background: var(--buff-img-bg); flex: none; }
+  .charrow .cname { font-weight: 700; font-size: 15px; }
+  .charrow .cevrow { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .charrow .cmat { font-size: 12px; color: var(--sub); }
+  .charresults .nodata { font-size: 13px; color: var(--sub); padding: 2px; }
   /* ===== responsive: tablet ===== */
   @media (max-width: 900px) {
     .evogrid { grid-template-columns: repeat(2, 1fr); }
@@ -326,9 +354,9 @@
   </header>
 
   <section id="summary">
-    <div class="sumrow"><span class="sumlabel" id="t-ongoing"></span><span class="sumval" id="now-main"></span><span class="sumsub" id="now-main-sub"></span></div>
+    <div class="sumrow"><span class="sumlabel" id="t-ongoing"></span><span class="sumval" id="now-main"></span><span class="sumsub" id="now-main-sub"></span><span class="sumcd" id="cd-main"></span></div>
     <div class="sumrow"><span class="sumlabel" id="t-ongoingpaid"></span><span class="sumval" id="now-sub"></span><span class="sumsub" id="now-sub-sub"></span></div>
-    <div class="sumrow"><span class="sumlabel" id="t-nextnew"></span><span class="sumval" id="next-new"></span><span class="sumsub" id="next-new-sub"></span></div>
+    <div class="sumrow"><span class="sumlabel" id="t-nextnew"></span><span class="sumval" id="next-new"></span><span class="sumsub" id="next-new-sub"></span><span class="sumcd" id="cd-new"></span></div>
     <div class="sumrow"><span class="sumlabel" id="t-recshort"></span><span class="sumval" id="sum-rec"></span><button class="sumgo" id="sum-rec-go"></button></div>
   </section>
 
@@ -422,6 +450,8 @@
     <summary><span id="t-materials">素材の逆引き（入手イベント）</span><span class="chev">▾</span></summary>
     <div class="accbody">
       <p class="intro" id="t-materialsintro">進化素材ごとに、必要なタタと、そのタタが進化できるイベント・次回開催日をまとめました。モンサバの素材集めの計画にご利用ください。</p>
+      <div class="packctrl" style="margin-top:12px"><input type="text" id="charsearch" autocomplete="off"></div>
+      <div class="charresults" id="charresults"></div>
       <div class="matlist" id="matlist"></div>
       <p class="fxnote" id="t-materialsnote">※おすすめ進化（T3）にもとづく一覧です。T4進化の素材は確認が取れたものだけを今後追加します。</p>
     </div>
@@ -456,6 +486,15 @@
   <footer id="t-footer"></footer>
   <div class="footlinks"><a href="privacy.html">プライバシーポリシー</a></div>
 </div>
+<nav class="bottomnav" id="bottomnav" aria-label="Sections">
+  <div class="bottomnav-in">
+    <button data-target="acc-cal" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M8 3v4"/><path d="M16 3v4"/></svg><span class="nv-label" id="nv-cal">カレンダー</span></button>
+    <button data-target="acc-rec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.6l2.55 5.2 5.75.8-4.15 4.05 1 5.7L12 16.7l-5.15 2.65 1-5.7L3.7 9.6l5.75-.8z"/></svg><span class="nv-label" id="nv-rec">おすすめ</span></button>
+    <button data-target="acc-packs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5"/><path d="M12 12v9"/></svg><span class="nv-label" id="nv-packs">パック</span></button>
+    <button data-target="acc-codes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a3 3 0 0 0 0 6v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a3 3 0 0 0 0-6z"/><path d="M13 7v2M13 11v2M13 15v2"/></svg><span class="nv-label" id="nv-codes">コード</span></button>
+    <button data-target="acc-materials"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5L16.7 16.7"/></svg><span class="nv-label" id="nv-materials">素材・検索</span></button>
+  </div>
+</nav>
 <script>
 "use strict";
 /* ============ DATA ============ */
@@ -694,6 +733,30 @@ const I18N4 = {
     neededBy:"需要的塔塔", nextRun:(s,e)=>"下次： "+s+" 〜 "+e, ongoingNow:"正在举办" }
 };
 Object.keys(I18N4).forEach(k => Object.assign(I18N[k], I18N4[k]));
+/* Strings for countdowns and the material/Tatari search box (added 2026-12-02) */
+const I18N5 = {
+  ja: { cdNew:(d)=>"実装まで あと "+d, cdNewToday:(d)=>"本日 18:00 実装まで あと "+d, cdMain:(d)=>"切替まで あと "+d,
+    dur:(d,h,m,s)=>((d>0)? d+"日 ":"")+h+"時間 "+m+"分 "+String(s).padStart(2,"0")+"秒",
+    charSearchPh:"素材名・タタ名で検索（例：肥料、ワンピツ、Scrawurst）", charNoData:"対象データなし（掲載データにこのタタ・素材はありません）" },
+  en: { cdNew:(d)=>"Release in "+d, cdNewToday:(d)=>"Releases today at 18:00 JST — in "+d, cdMain:(d)=>"Switches in "+d,
+    dur:(d,h,m,s)=>((d>0)? d+"d ":"")+h+"h "+m+"m "+String(s).padStart(2,"0")+"s",
+    charSearchPh:"Search by material or Tatari name (e.g. Fertilizer, Scrawurst)", charNoData:"No data (not in the listed data)" },
+  ru: { cdNew:(d)=>"До выхода: "+d, cdNewToday:(d)=>"Выход сегодня в 18:00 JST — через "+d, cdMain:(d)=>"До смены: "+d,
+    dur:(d,h,m,s)=>((d>0)? d+" дн. ":"")+h+" ч "+m+" мин "+String(s).padStart(2,"0")+" с",
+    charSearchPh:"Поиск по материалу или имени Татари", charNoData:"Нет данных (нет в списке)" },
+  zh: { cdNew:(d)=>"距离上线还有 "+d, cdNewToday:(d)=>"今天 18:00 上线，还有 "+d, cdMain:(d)=>"距离切换还有 "+d,
+    dur:(d,h,m,s)=>((d>0)? d+"天 ":"")+h+"小时 "+m+"分 "+String(s).padStart(2,"0")+"秒",
+    charSearchPh:"按素材名或塔塔名搜索", charNoData:"暂无数据（不在刊登数据中）" }
+};
+Object.keys(I18N5).forEach(k => Object.assign(I18N[k], I18N5[k]));
+/* Short labels for the bottom navigation (added 2026-12-02) */
+const I18N6 = {
+  ja: { navCal:"カレンダー", navRec:"おすすめ", navPacks:"パック", navCodes:"コード", navMaterials:"素材・検索" },
+  en: { navCal:"Calendar", navRec:"Picks", navPacks:"Packs", navCodes:"Codes", navMaterials:"Materials" },
+  ru: { navCal:"Календарь", navRec:"Подборка", navPacks:"Паки", navCodes:"Коды", navMaterials:"Материалы" },
+  zh: { navCal:"日历", navRec:"推荐", navPacks:"礼包", navCodes:"兑换码", navMaterials:"素材" }
+};
+Object.keys(I18N6).forEach(k => Object.assign(I18N[k], I18N6[k]));
 
 const LINKS = [
   ["Official Site", "cc.farlightgames.com", "https://cc.farlightgames.com"],
@@ -726,6 +789,21 @@ function startTime() { return tz === "JST" ? "9:00 JST" : "0:00 UTC"; }
 function newTime() { return tz === "JST" ? "18:00 JST" : "9:00 UTC"; }
 function fmtDate(key) { const p = key.split("-").map(Number); const t = I18N[lang]; if (lang==="ja"||lang==="zh") return p[0]+"年"+p[1]+"月"+p[2]+"日"; if (lang==="en") return t.months[p[1]-1]+" "+p[2]+", "+p[0]; return p[2]+" "+t.months[p[1]-1]+" "+p[0]; }
 
+/* ============ COUNTDOWN ============ */
+function keyAdd(key, n) { const d = new Date(parseKey(key) + n*DAY); return dkey(d.getUTCFullYear(), d.getUTCMonth()+1, d.getUTCDate()); }
+const RELEASE_ANCHOR = Date.UTC(2026, 11, 2, 9, 0, 0); // 2026-12-02 18:00 JST, then every 14 days
+function nextReleaseMs() { const now = Date.now(); const P = 14*DAY; return RELEASE_ANCHOR + (Math.floor((now - RELEASE_ANCHOR)/P) + 1) * P; }
+function nextSwitchMs() { const today = todayJST(); const me = mainEvent(today); return parseKey(keyAdd(today, -(me.day - 1))) - 9*3600000 + 3*DAY; } // next 3-day block boundary, 00:00 JST
+function jstKeyOf(ms) { const n = new Date(ms + 9*3600000); return dkey(n.getUTCFullYear(), n.getUTCMonth()+1, n.getUTCDate()); }
+function fmtDur(ms) { const s = Math.max(0, Math.floor(ms/1000)); return I18N[lang].dur(Math.floor(s/86400), Math.floor(s%86400/3600), Math.floor(s%3600/60), s%60); }
+function tickCountdown() {
+  const t = I18N[lang]; if (!t.cdNew) return;
+  const now = Date.now(), rel = nextReleaseMs();
+  const cdN = $("cd-new"), cdM = $("cd-main"); if (!cdN || !cdM) return;
+  cdN.textContent = (jstKeyOf(rel) === todayJST() ? t.cdNewToday : t.cdNew)(fmtDur(rel - now));
+  cdM.textContent = t.cdMain(fmtDur(nextSwitchMs() - now));
+}
+
 /* ============ RENDER ============ */
 const $ = id => document.getElementById(id);
 function renderStatic() {
@@ -752,7 +830,9 @@ function renderStatic() {
   $("t-codes").textContent = t.codes; $("t-codesintro").textContent = t.codesIntro; $("t-codeshowto").textContent = t.codesHowto; $("t-codesnote").textContent = t.codesNote;
   $("t-history").textContent = t.history; $("t-historyintro").textContent = t.historyIntro;
   $("t-materials").textContent = t.materials; $("t-materialsintro").textContent = t.materialsIntro; $("t-materialsnote").textContent = t.materialsNote;
+  $("nv-cal").textContent = t.navCal; $("nv-rec").textContent = t.navRec; $("nv-packs").textContent = t.navPacks; $("nv-codes").textContent = t.navCodes; $("nv-materials").textContent = t.navMaterials;
   $("packsearch").placeholder = t.searchPh;
+  $("charsearch").placeholder = t.charSearchPh;
   $("fxnote").textContent = t.fxNote + " " + t.rubyNote;
   renderExplain();
 }
@@ -770,6 +850,7 @@ function renderStatus() {
   if (entry && entry.name) nm = entry.name[lang] || entry.name.ja;
   $("next-new").textContent = nm;
   $("next-new-sub").textContent = (nd === today ? t.releasingToday + " " : "") + fmtDate(nd) + " " + t.newAt(newTime());
+  tickCountdown();
 }
 function buffImgs(set) { return set.map(b => '<img src="'+BUFF_ICONS[b]+'" alt="'+b+'" title="'+b+'">').join(""); }
 function buffText(set) { return set.join(" ＆ "); }
@@ -1115,11 +1196,21 @@ function nextEventRun(evKey) {
   }
   return null;
 }
+function evChipHTML(ek) {
+  const t = I18N[lang];
+  const run = nextEventRun(ek);
+  const when = run ? (run.ongoing ? (t.ongoingNow + " 〜" + fmtShort(run.end)) : t.nextRun(fmtShort(run.start), fmtShort(run.end))) : "";
+  return '<span class="evchip" style="background:' + EV[ek].color + '">' + evName(ek) + (when ? '<span class="evwhen">' + when + '</span>' : "") + '</span>';
+}
+let charQuery = "";
 function renderMaterials() {
   const t = I18N[lang];
   const idx = {};
+  const tataIdx = {}; // ja name -> { evKey: material string } (T3 only, same verified scope as the materials list)
   Object.keys(EVO).forEach(evKey => {
     (EVO[evKey].t3 || []).forEach(c => {
+      if (!tataIdx[c[0]]) tataIdx[c[0]] = {};
+      if (!tataIdx[c[0]][evKey]) tataIdx[c[0]][evKey] = c[1];
       c[1].split("/").forEach(mn => {
         const mk = MAT_KEY[mn]; if (!mk) return;
         if (!idx[mk]) idx[mk] = { chars: {}, evs: {} };
@@ -1128,17 +1219,39 @@ function renderMaterials() {
       });
     });
   });
-  $("matlist").innerHTML = MATERIALS.filter(m => idx[m.key]).map(m => {
+  const q = charQuery.trim().toLowerCase();
+  let matFilter = null;
+  if (q) {
+    const hits = MATERIALS.filter(m => Object.keys(m.names).some(l => m.names[l].toLowerCase().includes(q)));
+    if (hits.length) matFilter = new Set(hits.map(m => m.key));
+  }
+  $("matlist").innerHTML = MATERIALS.filter(m => idx[m.key] && (!matFilter || matFilter.has(m.key))).map(m => {
     const d = idx[m.key];
-    const chips = Object.keys(d.evs).map(ek => {
-      const run = nextEventRun(ek);
-      const when = run ? (run.ongoing ? (t.ongoingNow + " 〜" + fmtShort(run.end)) : t.nextRun(fmtShort(run.start), fmtShort(run.end))) : "";
-      return '<span class="evchip" style="background:' + EV[ek].color + '">' + evName(ek) + (when ? '<span class="evwhen">' + when + '</span>' : "") + '</span>';
-    }).join("");
+    const chips = Object.keys(d.evs).map(ek => evChipHTML(ek)).join("");
     const chars = Object.keys(d.chars).map(ja => charName(ja)).join(", ");
     return '<div class="matrow"><div class="mname">' + (m.names[lang] || m.names.ja) + '</div><div class="mev">' + chips + '</div>'
       + '<div class="mchars">' + t.neededBy + ": " + chars + '</div></div>';
   }).join("");
+  const cr = $("charresults");
+  if (!q) { cr.innerHTML = ""; return; }
+  const tataHits = Object.keys(tataIdx).filter(ja => {
+    const c = CHARS[ja];
+    return ja.toLowerCase().includes(q) || charName(ja).toLowerCase().includes(q)
+      || (c && c.en && c.en.toLowerCase().includes(q)) || (c && c.zh && c.zh.toLowerCase().includes(q));
+  });
+  if (tataHits.length) {
+    cr.innerHTML = tataHits.map(ja => {
+      const c = CHARS[ja];
+      const icon = c ? '<img src="' + c.icon + '" alt="" loading="lazy" onerror="this.style.display=\'none\'">' : "";
+      const evs = Object.keys(tataIdx[ja]).map(ek => {
+        const mats = tataIdx[ja][ek].split("/").map(mn => { const mk = MAT_KEY[mn]; const mo = mk ? MATERIALS.find(x => x.key === mk) : null; return mo ? (mo.names[lang] || mo.names.ja) : mn; }).join(" / ");
+        return '<div class="cevrow">' + evChipHTML(ek) + '<span class="cmat">' + mats + '</span></div>';
+      }).join("");
+      return '<div class="charrow">' + icon + '<div><div class="cname">' + charName(ja) + '</div>' + evs + '</div></div>';
+    }).join("");
+  } else {
+    cr.innerHTML = matFilter ? "" : '<div class="nodata">' + t.charNoData + '</div>';
+  }
 }
 function renderAll() { renderStatic(); renderStatus(); renderRecPacks(); renderCalendar(); renderBuffNote(); renderEvo(); renderPacks(); renderCodes(); renderHistory(); renderMaterials(); }
 
@@ -1152,14 +1265,49 @@ $("typefilter").addEventListener("change", () => { packExpanded = false; renderP
 $("sortchips").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; packSort = b.dataset.sort; document.querySelectorAll("#sortchips button").forEach(x => x.classList.toggle("on", x === b)); packExpanded = false; renderPacks(); });
 $("sum-rec-go").addEventListener("click", () => { const d = $("acc-rec"); if (d) { d.open = true; d.scrollIntoView({ behavior: "smooth", block: "start" }); } });
 $("packsearch").addEventListener("input", () => { packExpanded = false; renderPacks(); });
+$("charsearch").addEventListener("input", () => { charQuery = $("charsearch").value; renderMaterials(); });
 $("morebtn").addEventListener("click", () => { packExpanded = !packExpanded; renderPacks(); });
 
 /* init pack type filter */
 (function(){ const types = ["ALL", ...new Set(PACKS.map(p => p[1]))]; $("typefilter").innerHTML = types.map(x => '<option value="'+x+'">'+x+'</option>').join(""); $("typefilter").options[0].text = "All types"; })();
 renderAll();
+setInterval(tickCountdown, 1000);
 </script>
 <script>
 (function(){var b=document.getElementById("themeToggle");if(!b)return;b.addEventListener("click",function(){var d=document.documentElement.getAttribute("data-theme")==="dark";var t=d?"light":"dark";document.documentElement.setAttribute("data-theme",t);try{localStorage.setItem("ms-theme",t);}catch(e){}});})();
+</script>
+<script>
+/* ===== bottom navigation: open target accordion + smooth scroll, active state follows scroll ===== */
+(function(){
+  var nav = document.getElementById("bottomnav"); if (!nav) return;
+  var btns = Array.prototype.slice.call(nav.querySelectorAll("button[data-target]"));
+  var secs = btns.map(function(b){ return document.getElementById(b.getAttribute("data-target")); });
+  function setActive(id){
+    btns.forEach(function(b){
+      var on = b.getAttribute("data-target") === id;
+      b.classList.toggle("on", on);
+      if (on) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current");
+    });
+  }
+  btns.forEach(function(b){
+    b.addEventListener("click", function(){
+      var d = document.getElementById(b.getAttribute("data-target")); if (!d) return;
+      d.open = true;
+      setActive(d.id);
+      d.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
+  if ("IntersectionObserver" in window) {
+    var visible = {};
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ visible[en.target.id] = en.isIntersecting; });
+      for (var i = 0; i < secs.length; i++) {
+        if (secs[i] && visible[secs[i].id]) { setActive(secs[i].id); break; }
+      }
+    }, { rootMargin: "-25% 0px -60% 0px", threshold: 0 });
+    secs.forEach(function(s){ if (s) io.observe(s); });
+  }
+})();
 </script>
 </body>
 </html>
