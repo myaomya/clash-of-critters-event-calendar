@@ -514,28 +514,23 @@ const I18N3 = {
   ja: { lbPrice:"価格", lbValue:"お得度 Value", lbContents:"内容", rubyName:"ルビー",
     sortLabel:"並び替え", sortValue:"お得度順", sortPLow:"価格が安い順", sortPHigh:"価格が高い順", sortGems:"ルビー量が多い順",
     typeLabel:"タイプ", recShort:"おすすめパック", detailsBtn:"詳細を見る",
-    rubyNote:"ルビー換算は公式ストアの通常レート（$1 = ルビー100個、+5%などのボーナス分を除く）に基づき、データ出典のジェム換算（USD×100）と一致します。" },
+    rubyNote:"ルビー換算は公式ストアの通常レート（$1 = ルビー100個、+5%などのボーナス分を除く）に基づきます。" },
   en: { lbPrice:"Price", lbValue:"Value", lbContents:"Contents", rubyName:"Ruby",
     sortLabel:"Sort", sortValue:"Best value", sortPLow:"Price: low to high", sortPHigh:"Price: high to low", sortGems:"Most rubies",
     typeLabel:"Type", recShort:"Top pick", detailsBtn:"Details",
-    rubyNote:"Ruby amounts use the official store's standard rate ($1 = 100 Rubies, excluding +5% and other bonuses) and match the source data's gem conversion (USD x 100)." },
+    rubyNote:"Ruby amounts are based on the official store's standard rate ($1 = 100 Rubies, excluding +5% and other bonuses)." },
   ru: { lbPrice:"Цена", lbValue:"Value", lbContents:"Содержимое", rubyName:"Рубины",
     sortLabel:"Сортировка", sortValue:"По выгодности", sortPLow:"Цена: по возрастанию", sortPHigh:"Цена: по убыванию", sortGems:"По количеству рубинов",
     typeLabel:"Тип", recShort:"Рекомендация", detailsBtn:"Подробнее",
-    rubyNote:"Количество рубинов рассчитано по стандартному курсу официального магазина ($1 = 100 рубинов, без бонуса +5% и других бонусов) и совпадает с конверсией исходных данных (USD x 100)." },
+    rubyNote:"Количество рубинов рассчитано по стандартному курсу официального магазина ($1 = 100 рубинов, без бонуса +5% и других бонусов)." },
   zh: { lbPrice:"价格", lbValue:"Value 性价比", lbContents:"内容", rubyName:"红宝石",
     sortLabel:"排序", sortValue:"性价比从高到低", sortPLow:"价格从低到高", sortPHigh:"价格从高到低", sortGems:"红宝石数量从多到少",
     typeLabel:"类型", recShort:"推荐礼包", detailsBtn:"查看详情",
-    rubyNote:"红宝石数量按官方商店的标准汇率换算（$1 = 100 红宝石，不含 +5% 等赠送），与数据源的宝石换算（USD x 100）一致。" }
+    rubyNote:"红宝石数量按官方商店的标准汇率换算（$1 = 100 红宝石，不含 +5% 等赠送）。" }
 };
 Object.keys(I18N3).forEach(k => Object.assign(I18N[k], I18N3[k]));
 
 const LINKS = [
-  ["TataDex", "tatadex.org", "https://tatadex.org"],
-  ["TataCalc", "tatacalc.shop", "https://tatacalc.shop"],
-  ["TatariHub", "tatarihub.com", "https://tatarihub.com"],
-  ["モンサバ攻略DB", "monster-survival.com", "https://monster-survival.com"],
-  ["モンサバ攻略Wiki", "monsabawiki.com", "https://www.monsabawiki.com"],
   ["Official Site", "cc.farlightgames.com", "https://cc.farlightgames.com"],
   ["Official Store", "store.farlightgames.com/coc", "https://store.farlightgames.com/coc"]
 ];
