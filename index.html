@@ -295,6 +295,41 @@
   .planrow label { flex: 1 1 150px; font-size: 14px; }
   .planrow .pval { font-weight: 700; font-variant-numeric: tabular-nums; }
   .planrow select { font-family: inherit; font-size: 14px; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--input-border); background: var(--input-bg); color: var(--text); min-height: 40px; }
+  /* ===== tools 2: farm fertilizer / gold rush tiles / treasure solver / evolution roadmap ===== */
+  .farmtargets { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .farmtargets button { background: transparent; border: 1.5px solid var(--filter-border); color: var(--filter-text); border-radius: 999px; padding: 6px 16px; font-size: 13.5px; cursor: pointer; font-family: inherit; min-height: 40px; }
+  .farmtargets button.on { background: var(--filter-on-bg); color: var(--filter-on-text); font-weight: 700; border-color: var(--filter-on-bg); }
+  .tilerow .tspec { display: block; font-size: 12px; color: var(--sub); }
+  .sv-ctrl { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
+  .sv-ctrl label { font-size: 13.5px; }
+  .sv-ctrl select, .sv-ctrl input { font-family: inherit; font-size: 14px; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--input-border); background: var(--input-bg); color: var(--text); min-height: 40px; }
+  .sv-ctrl input[type="number"] { width: 76px; text-align: right; }
+  .sv-treasure { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
+  .sv-treasure .sv-trow { display: flex; gap: 6px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 5px 8px; font-size: 13px; }
+  .sv-treasure .sv-trow input { font-family: inherit; font-size: 13.5px; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--input-border); background: var(--input-bg); color: var(--text); min-height: 36px; width: 58px; text-align: right; }
+  .sv-treasure .sv-trow button { background: transparent; border: 1px solid var(--filter-border); color: var(--filter-text); border-radius: 8px; width: 32px; height: 32px; font-size: 15px; cursor: pointer; font-family: inherit; line-height: 1; }
+  .sv-add { background: transparent; border: 1.5px solid var(--filter-border); color: var(--filter-text); border-radius: 999px; padding: 6px 16px; font-size: 13.5px; cursor: pointer; font-family: inherit; min-height: 38px; }
+  .sv-grid { display: grid; gap: 4px; margin-top: 14px; max-width: 460px; }
+  .sv-cell { position: relative; aspect-ratio: 1 / 1; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--text); font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; padding: 0; display: flex; align-items: center; justify-content: center; min-height: 40px; }
+  .sv-cell .sv-pct { font-variant-numeric: tabular-nums; }
+  .sv-cell.st-empty { background: var(--buffrow); color: var(--faint); }
+  .sv-cell.st-hit { background: var(--val-good); color: #fff; border-color: transparent; }
+  .sv-cell.st-dug { background: var(--accent); color: #fff; border-color: transparent; }
+  .sv-cell.best { outline: 3px solid var(--val-hot); outline-offset: -1px; }
+  .sv-legend { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 10px; font-size: 12.5px; color: var(--sub); }
+  .sv-legend .sw { display: inline-block; width: 13px; height: 13px; border-radius: 4px; border: 1px solid var(--line); vertical-align: -2px; margin-right: 4px; }
+  .sv-legend .sw-e { background: var(--buffrow); } .sv-legend .sw-h { background: var(--val-good); border-color: transparent; } .sv-legend .sw-d { background: var(--accent); border-color: transparent; } .sv-legend .sw-b { background: var(--card); outline: 3px solid var(--val-hot); outline-offset: -1px; }
+  .sv-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .sv-actions button { background: transparent; border: 1.5px solid var(--filter-border); color: var(--filter-text); border-radius: 999px; padding: 6px 18px; font-size: 13.5px; cursor: pointer; font-family: inherit; min-height: 40px; }
+  .rm-steps { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+  .rm-step { display: flex; gap: 10px; align-items: flex-start; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; cursor: pointer; }
+  .rm-step input { width: 22px; height: 22px; margin-top: 1px; flex: none; accent-color: var(--accent); }
+  .rm-step .rm-tx { font-size: 14px; line-height: 1.5; }
+  .rm-step .rm-tx .rm-sub { display: block; font-size: 12.5px; color: var(--sub); margin-top: 2px; line-height: 1.5; }
+  .rm-step.done { opacity: .62; }
+  .rm-step.done .rm-tx { text-decoration: line-through; }
+  .rm-bar { height: 8px; border-radius: 999px; background: var(--line); margin-top: 12px; overflow: hidden; }
+  .rm-bar > div { height: 100%; background: var(--accent); border-radius: 999px; transition: width .3s ease; }
   /* ===== responsive: tablet ===== */
   @media (max-width: 900px) {
     .evogrid { grid-template-columns: repeat(2, 1fr); }
@@ -494,6 +529,40 @@
         <div class="planrows" id="planrows"></div>
         <div id="plan-result"></div>
         <p class="fxnote" id="t-plannote"></p>
+      </div>
+      <div class="toolbox">
+        <h3 id="t-farmtitle"></h3>
+        <p class="intro" id="t-farmintro"></p>
+        <div class="calcrows" id="farmrows"></div>
+        <div class="farmtargets" id="farmtargets"></div>
+        <div id="farm-result"></div>
+        <p class="fxnote" id="t-farmnote"></p>
+      </div>
+      <div class="toolbox">
+        <h3 id="t-grtitle"></h3>
+        <p class="intro" id="t-grintro"></p>
+        <div class="calcrows" id="grrows"></div>
+        <div id="gr-result"></div>
+        <p class="fxnote" id="t-grnote"></p>
+      </div>
+      <div class="toolbox">
+        <h3 id="t-svtitle"></h3>
+        <p class="intro" id="t-svintro"></p>
+        <div class="sv-ctrl" id="sv-ctrl"></div>
+        <div class="sv-treasure" id="sv-treasure"></div>
+        <div class="sv-grid" id="sv-grid"></div>
+        <div class="sv-legend" id="sv-legend"></div>
+        <div class="sv-actions" id="sv-actions"></div>
+        <div id="sv-result"></div>
+        <p class="fxnote" id="t-svnote"></p>
+      </div>
+      <div class="toolbox">
+        <h3 id="t-rmtitle"></h3>
+        <p class="intro" id="t-rmintro"></p>
+        <div class="rm-bar"><div id="rm-barfill" style="width:0%"></div></div>
+        <div class="rm-steps" id="rm-steps"></div>
+        <div id="rm-result"></div>
+        <p class="fxnote" id="t-rmnote"></p>
       </div>
     </div>
   </details>
@@ -939,6 +1008,102 @@ const I18N8 = {
     planNote:"※ 基础收入419、弹珠树400、僵尸潮660 是依据玩家间流传的参考公式（419 ＋ 弹珠树400 ＋ 僵尸潮660）得出的估算值。弹珠树数值为攒满上限后收集的情况，会随收集频率变化。僵尸潮660为每日奖励池上限，且仅按最高名次发放。实际收入会因进度与参加情况而不同。" }
 };
 Object.keys(I18N8).forEach(k => Object.assign(I18N[k], I18N8[k]));
+/* Strings for tools block 2: farm fertilizer / gold rush tiles / treasure solver / evolution roadmap (added 2026-12-02) */
+const I18N9 = {
+  ja: { toolsIntro:"パックの Value % 計算機とピンボール収支プランナーに加えて、魔法の農場の肥料計算機、ゴールドラッシュのタイル価値プランナー、お宝探しの確率ソルバー、進化ロードマップを使えます。",
+    farmTitle:"魔法の農場 肥料計算機", farmIntro:"肥料の数から作物の予想重量を計算し、目標の重量（色段階）までに必要な肥料の数を逆算します。",
+    farmCount:"肥料の数", farmWeight:"予想重量", farmTarget:"目標の色段階", farmNeed:"必要な肥料（目安）",
+    farmTargets:[[100,"紫（100kg）"],[250,"黄（250kg）"],[400,"赤（400kg）"]],
+    farmNote:"※ 重量の計算式（重量 = 5 + 16 × 肥料の数^0.4246）はプレイヤー間で共有されている計算式です。実際の重量は端数処理やゲーム内の仕様により多少異なる場合があります。色段階の重量は目安です。",
+    grTitle:"ゴールドラッシュ タイル価値プランナー", grIntro:"各タイルの設置数を入力すると、合計HP・合計GPH・価値の目安を比較できます。1×1タイルは価値がないとされています。",
+    grTiles:["2×1タイル","ラージ遺跡","マインピット","大型マインピット"], grHP:"合計HP", grGPH:"合計GPH", grValue:"価値の目安", grValueUnit:"価値",
+    grNote:"※ タイルの数値と価値はプレイヤー間で共有されているガイドの目安です。予算の目安：Day 1 の前に約15,000ピンボールを貯めておくことが推奨され、イベント全体では30,000〜40,000を使う見込みとされています。",
+    svTitle:"お宝探し確率ソルバー", svIntro:"盤面をタップして掘った結果（未開封→空→当たった→掘り出し済み）を入力すると、観測と矛盾しない宝の配置をすべて数え上げ、各マスが宝に覆われている確率を表示します。宝はサイズ（長さ）だけを見て、縦・横の直線として配置されます。",
+    svSize:"盤面サイズ", svLen:(s)=>"サイズ "+s, svCount:"個数", svAdd:"宝を追加", svReset:"盤面リセット",
+    svLegendUnknown:"未開封", svLegendEmpty:"空", svLegendHit:"当たった", svLegendDug:"掘り出し済み", svLegendBest:"最も確率が高いマス",
+    svBest:(p)=>"次に掘る候補は確率 "+p+"% のマスです。", svCombos:(n)=>"整合する配置："+n.toLocaleString("en-US")+" 通り",
+    svRemain:(n)=>"残りツルハシの見積もり：約 "+n+" 本",
+    svCap:"盤面と宝の組み合わせが大きいため、数え上げを上限で打ち切りました。宝の数を減らすか、掘った結果を入力して候補を絞ってください。",
+    svConflict:"入力と矛盾しない配置がありません。マスの状態を見直してください。",
+    svDone:"すべての宝を掘り出し済みです。お疲れさまでした。",
+    svNoTreasure:"宝のサイズと個数を設定してください。",
+    svNote:"※ 確率は、入力された結果と矛盾しない配置をすべて数え上げて計算しています。残りツルハシは「未開封マスのうち宝でないマスの期待値 ＋ まだ掘り出していない宝のマス数」で見積もった概算です。当たったマスは、その宝の伸びる向きと矛盾する配置が自動で除外されます。",
+    rmTitle:"進化ロードマップ", rmIntro:"コミュニティの進化優先度ガイドをもとにした進行ガイドです（強さの順位表ではありません）。終わった段階にチェックを入れると、進捗と「次の一手」が表示されます。チェック状態はこの端末に保存されます。",
+    rmSteps:[["T2を5体そろえる（属性ごと）","まずは各属性で T2 を5体。土台づくりの段階です。"],["T3を1体つくる（属性ごと）","最初の T3 を各属性で1体ずつ。"],["T3を3体に増やす（属性ごと）","主力が育ち始める段階です。"],["T3のメタタタをそろえる","属性を問わず、汎用性の高い T3 を確保します。"],["T3を6体に増やす（属性ごと）","T4 に進む前の仕上げです。"],["T4を1体つくる","優先度：Monkey = Lion ＞ Crab ＞ Puppy = Mantis。"],["T4を3体に増やす","属性の優先度：岩 = 雷 ＞ 草 ＞ 火 ＞＞ 水。"]],
+    rmProgress:(d,tt,p)=>"進捗 "+d+" / "+tt+"（"+p+"%）", rmNext:"次の一手：",
+    rmDoneAll:"全段階を達成しました。ここから先は、好みや開催中のイベントに合わせて育成できます。",
+    rmNote:"※ ガイド由来の助言：ホルデ（ゾンビラッシュ）のメタだけで進化先を決めないこと（次のシーズンで弱体化される可能性があります）。Common系のタタは餌（進化素材）にしないこと。このロードマップは進め方の目安であり、タタの強さランキングではありません。" },
+  en: { toolsIntro:"Includes a pack Value % calculator and a Pinball income planner, plus a Magic Farm fertilizer calculator, a Gold Rush tile value planner, a Treasure Hunt probability solver, and an evolution roadmap.",
+    farmTitle:"Magic Farm Fertilizer Calculator", farmIntro:"Estimate a crop's weight from the number of Fertilizers, or work backwards from a target weight (color tier) to the Fertilizers needed.",
+    farmCount:"Fertilizers", farmWeight:"Estimated weight", farmTarget:"Target color tier", farmNeed:"Fertilizers needed (approx.)",
+    farmTargets:[[100,"Purple (100 kg)"],[250,"Yellow (250 kg)"],[400,"Red (400 kg)"]],
+    farmNote:"* The weight formula (Weight = 5 + 16 × Fertilizers^0.4246) is a formula shared among players. Actual weights may differ slightly due to rounding or in-game mechanics. Tier weights are approximate guides.",
+    grTitle:"Gold Rush Tile Value Planner", grIntro:"Enter how many of each tile you plan to place to compare total HP, total GPH and value. 1x1 tiles are considered to have no value.",
+    grTiles:["2x1 Tile","Large Ruins","Mine Pit","Large Mine Pit"], grHP:"Total HP", grGPH:"Total GPH", grValue:"Total value", grValueUnit:"Value",
+    grNote:"* Tile stats and values are estimates from guides shared among players. Budget guide: saving about 15,000 Pinballs before Day 1 is recommended, and total spending over the event is expected to reach roughly 30,000-40,000.",
+    svTitle:"Treasure Hunt Probability Solver", svIntro:"Tap cells to enter dig results (unopened, empty, hit, dug up). The solver enumerates every treasure layout consistent with your marks and shows the probability that each cell is covered by a treasure. Treasures are defined by size (length) only and placed as straight lines, horizontally or vertically.",
+    svSize:"Grid size", svLen:(s)=>"Size "+s, svCount:"Count", svAdd:"Add treasure", svReset:"Reset board",
+    svLegendUnknown:"Unopened", svLegendEmpty:"Empty", svLegendHit:"Hit", svLegendDug:"Dug up", svLegendBest:"Highest-probability cell",
+    svBest:(p)=>"Best next dig: a cell at "+p+"%.", svCombos:(n)=>"Consistent layouts: "+n.toLocaleString("en-US"),
+    svRemain:(n)=>"Estimated pickaxes remaining: about "+n,
+    svCap:"The board and treasures are large, so enumeration stopped at a safety cap. Reduce the number of treasures or enter more dig results to narrow it down.",
+    svConflict:"No layout is consistent with the current marks. Please re-check the cell states.",
+    svDone:"All treasures have been dug up. Nice work!",
+    svNoTreasure:"Set the treasure sizes and counts first.",
+    svNote:"* Probabilities are computed by enumerating all layouts consistent with the marks entered. Remaining pickaxes are a rough estimate: the expected number of non-treasure cells among unopened cells, plus treasure cells not yet dug up. Layouts whose direction contradicts a hit cell are excluded automatically.",
+    rmTitle:"Evolution Roadmap", rmIntro:"A progression guide based on a community evolution-priority guide — not a strength ranking. Check off completed stages to see your progress and the next step. Your checks are saved on this device.",
+    rmSteps:[["Raise 5 T2 per element","Build the base: five T2 Tatari for each element."],["Make 1 T3 per element","Your first T3 in each element."],["Grow to 3 T3 per element","Your main team starts taking shape."],["Secure meta T3 Tatari","Pick up versatile T3s regardless of element."],["Grow to 6 T3 per element","Final preparation before T4."],["Make your first T4","Priority: Monkey = Lion > Crab > Puppy = Mantis."],["Grow to 3 T4","Element priority: Rock = Thunder > Grass > Fire >> Water."]],
+    rmProgress:(d,tt,p)=>"Progress "+d+" / "+tt+" ("+p+"%)", rmNext:"Next step: ",
+    rmDoneAll:"All stages complete. From here, raise whoever fits your play style and the current events.",
+    rmNote:"* Advice from the guide: do not choose evolutions based on the Horde meta alone (it may be weakened next season), and never use Common Tatari as evolution fodder. This roadmap is a progression guide, not a ranking of Tatari strength." },
+  ru: { toolsIntro:"Калькулятор Value % наборов и планировщик дохода пинболов, а также калькулятор удобрений Волшебной фермы, планировщик ценности плиток Золотой лихорадки, солвер вероятностей Охоты за сокровищами и дорожная карта эволюции.",
+    farmTitle:"Калькулятор удобрений Волшебной фермы", farmIntro:"Оценка веса урожая по количеству удобрений и обратный расчёт — сколько удобрений нужно до целевого веса (цветового уровня).",
+    farmCount:"Удобрения", farmWeight:"Оценочный вес", farmTarget:"Целевой цветовой уровень", farmNeed:"Нужно удобрений (примерно)",
+    farmTargets:[[100,"Фиолетовый (100 кг)"],[250,"Жёлтый (250 кг)"],[400,"Красный (400 кг)"]],
+    farmNote:"* Формула веса (Вес = 5 + 16 × Удобрения^0,4246) — формула, которой делятся игроки. Фактический вес может немного отличаться из-за округления и игровых механик. Вес уровней — ориентировочный.",
+    grTitle:"Планировщик ценности плиток Золотой лихорадки", grIntro:"Введите количество плиток каждого вида, чтобы сравнить суммарные HP, GPH и ценность. Плитки 1x1 считаются не имеющими ценности.",
+    grTiles:["Плитка 2x1","Большие руины","Шахтный карьер","Большой шахтный карьер"], grHP:"Суммарно HP", grGPH:"Суммарно GPH", grValue:"Суммарная ценность", grValueUnit:"Ценность",
+    grNote:"* Характеристики и ценность плиток — оценки из руководств, которыми делятся игроки. Бюджет: рекомендуется накопить около 15 000 пинболов до 1-го дня, а общие траты за событие ожидаются в районе 30 000–40 000.",
+    svTitle:"Солвер вероятностей Охоты за сокровищами", svIntro:"Нажимайте на клетки и отмечайте результаты копания (не открыто, пусто, попадание, выкопано). Солвер перебирает все раскладки сокровищ, согласованные с отметками, и показывает вероятность того, что клетка накрыта сокровищем. Сокровища задаются только размером (длиной) и ставятся прямыми линиями по горизонтали или вертикали.",
+    svSize:"Размер поля", svLen:(s)=>"Размер "+s, svCount:"Кол-во", svAdd:"Добавить сокровище", svReset:"Сбросить поле",
+    svLegendUnknown:"Не открыто", svLegendEmpty:"Пусто", svLegendHit:"Попадание", svLegendDug:"Выкопано", svLegendBest:"Клетка с наибольшей вероятностью",
+    svBest:(p)=>"Лучший следующий ход: клетка с вероятностью "+p+"%.", svCombos:(n)=>"Согласованных раскладок: "+n.toLocaleString("en-US"),
+    svRemain:(n)=>"Оценка оставшихся кирок: около "+n,
+    svCap:"Поле и сокровища велики, поэтому перебор остановлен на безопасном пределе. Уменьшите число сокровищ или введите больше результатов копания.",
+    svConflict:"Нет раскладки, согласованной с текущими отметками. Проверьте состояния клеток.",
+    svDone:"Все сокровища выкопаны. Отличная работа!",
+    svNoTreasure:"Сначала укажите размеры и количество сокровищ.",
+    svNote:"* Вероятности вычисляются полным перебором всех раскладок, согласованных с отметками. Оставшиеся кирки — грубая оценка: ожидаемое число пустых клеток среди неоткрытых плюс ещё не выкопанные клетки сокровищ. Раскладки, чьё направление противоречит клетке с попаданием, исключаются автоматически.",
+    rmTitle:"Дорожная карта эволюции", rmIntro:"Гайд по прогрессу на основе общественного руководства по приоритету эволюции — это не рейтинг силы. Отмечайте пройденные этапы, чтобы видеть прогресс и следующий шаг. Отметки сохраняются на этом устройстве.",
+    rmSteps:[["Собрать по 5 T2 каждой стихии","База: по пять T2 Татари каждой стихии."],["Сделать по 1 T3 каждой стихии","Первый T3 в каждой стихии."],["Довести до 3 T3 каждой стихии","Основная команда начинает формироваться."],["Собрать метовых T3 Татари","Универсальные T3 вне зависимости от стихии."],["Довести до 6 T3 каждой стихии","Финальная подготовка перед T4."],["Сделать первого T4","Приоритет: Monkey = Lion > Crab > Puppy = Mantis."],["Довести до 3 T4","Приоритет стихий: Камень = Гроза > Трава > Огонь >> Вода."]],
+    rmProgress:(d,tt,p)=>"Прогресс "+d+" / "+tt+" ("+p+"%)", rmNext:"Следующий шаг: ",
+    rmDoneAll:"Все этапы пройдены. Дальше развивайте тех, кто подходит вашему стилю и текущим событиям.",
+    rmNote:"* Советы из руководства: не выбирайте эволюции только по мете Орды (в следующем сезоне их могут ослабить) и никогда не используйте обычных (Common) Татари как материал для эволюции. Эта карта — гайд по прогрессу, а не рейтинг силы Татари." },
+  zh: { toolsIntro:"包含礼包 Value % 计算器与弹珠收支规划器，以及魔法农场肥料计算器、淘金热地块价值规划器、寻宝概率求解器与进化路线图。",
+    farmTitle:"魔法农场肥料计算器", farmIntro:"根据肥料数量估算作物重量，或按目标重量（颜色阶段）反推所需的肥料数量。",
+    farmCount:"肥料数量", farmWeight:"预计重量", farmTarget:"目标颜色阶段", farmNeed:"所需肥料（约）",
+    farmTargets:[[100,"紫（100kg）"],[250,"黄（250kg）"],[400,"红（400kg）"]],
+    farmNote:"※ 重量公式（重量 = 5 + 16 × 肥料数量^0.4246）为玩家间流传的公式。实际重量可能因取整或游戏机制略有差异。颜色阶段的重量为参考值。",
+    grTitle:"淘金热地块价值规划器", grIntro:"输入各地块的设置数量，可比较总HP、总GPH与价值参考。1×1地块被认为没有价值。",
+    grTiles:["2×1地块","大型遗迹","矿坑","大型矿坑"], grHP:"总HP", grGPH:"总GPH", grValue:"总价值", grValueUnit:"价值",
+    grNote:"※ 地块数值与价值为玩家间流传的攻略参考。预算参考：建议在第1天前攒约15,000弹珠，整个活动预计总消耗约30,000〜40,000。",
+    svTitle:"寻宝概率求解器", svIntro:"点击格子输入挖掘结果（未打开、空、命中、已挖出）。求解器会枚举所有与标记一致的宝藏布局，并显示每个格子被宝藏覆盖的概率。宝藏仅按长度定义，以横向或纵向直线放置。",
+    svSize:"棋盘大小", svLen:(s)=>"长度 "+s, svCount:"数量", svAdd:"添加宝藏", svReset:"重置棋盘",
+    svLegendUnknown:"未打开", svLegendEmpty:"空", svLegendHit:"命中", svLegendDug:"已挖出", svLegendBest:"概率最高的格子",
+    svBest:(p)=>"下一次挖掘首选：概率 "+p+"% 的格子。", svCombos:(n)=>"符合条件的布局："+n.toLocaleString("en-US")+" 种",
+    svRemain:(n)=>"剩余镐头估算：约 "+n+" 把",
+    svCap:"棋盘与宝藏较大，枚举已在安全上限处停止。请减少宝藏数量或输入更多挖掘结果以缩小范围。",
+    svConflict:"没有与当前标记一致的布局，请检查格子状态。",
+    svDone:"所有宝藏都已挖出，辛苦了！",
+    svNoTreasure:"请先设置宝藏的长度与数量。",
+    svNote:"※ 概率通过枚举所有与已输入标记一致的布局计算。剩余镐头为粗略估算：未打开格子中预计为空的数量，加上尚未挖出的宝藏格子。与命中格所接触宝藏方向矛盾的布局会被自动排除。",
+    rmTitle:"进化路线图", rmIntro:"依据社区进化优先级攻略整理的进度指南（并非强度排行榜）。勾选已完成的阶段即可查看进度与下一步。勾选状态会保存在本设备上。",
+    rmSteps:[["每个属性集齐5只T2","打基础：每个属性先备齐5只T2塔塔。"],["每个属性做出1只T3","每个属性的第一只T3。"],["每个属性增至3只T3","主力阵容开始成形。"],["集齐T3强势（Meta）塔塔","不限属性，优先确保通用性高的T3。"],["每个属性增至6只T3","迈向T4前的最后准备。"],["做出第一只T4","优先级：Monkey = Lion ＞ Crab ＞ Puppy = Mantis。"],["增至3只T4","属性优先级：岩 = 雷 ＞ 草 ＞ 火 ＞＞ 水。"]],
+    rmProgress:(d,tt,p)=>"进度 "+d+" / "+tt+"（"+p+"%）", rmNext:"下一步：",
+    rmDoneAll:"全部阶段已完成。接下来可按喜好与当前活动自由培养。",
+    rmNote:"※ 攻略建议：不要只按僵尸潮的强势阵容决定进化方向（下个赛季可能被削弱）；不要把 Common 系塔塔当作进化材料。本路线图是进度参考，并非塔塔强度排名。" }
+};
+Object.keys(I18N9).forEach(k => Object.assign(I18N[k], I18N9[k]));
 
 /* FAQ: only facts confirmed in the official FAQ channel (2026-12-02). No estimates. */
 const FAQ = [
@@ -1489,6 +1654,170 @@ function renderTools() {
   const cp = $("calc-price"); if (cp && cp.value !== String(calcPrice)) cp.value = calcPrice;
   updateCalc(); updatePlan();
 }
+/* ============ TOOLS 2 (farm fertilizer / gold rush tiles / treasure solver / evolution roadmap) ============ */
+/* Farm: community-shared formula Weight = 5 + 16 * Fertilizers^0.4246 (kg). Inverse: F = ((W - 5) / 16)^(1 / 0.4246). */
+let farmCount = "";
+let farmTarget = 250;
+function farmWeight(f) { return 5 + 16 * Math.pow(f, 0.4246); }
+function farmNeedFor(w) { return Math.pow((w - 5) / 16, 1 / 0.4246); }
+function updateFarm() {
+  const t = I18N[lang]; const el = $("farm-result"); if (!el) return;
+  const f = parseFloat(farmCount) || 0;
+  const tgt = t.farmTargets.find(x => x[0] === farmTarget) || t.farmTargets[0];
+  const need = Math.ceil(farmNeedFor(farmTarget));
+  el.innerHTML = '<div class="toolres">'
+    + '<div class="tr-row"><span>' + t.farmWeight + '</span><b>' + (f > 0 ? (Math.round(farmWeight(f) * 10) / 10).toLocaleString("en-US") + ' kg' : '—') + '</b></div>'
+    + '<div class="tr-row"><span>' + t.farmNeed + ' (' + tgt[1] + ')</span><b>' + need.toLocaleString("en-US") + '</b></div>'
+    + '</div>';
+}
+/* Gold Rush tiles: community guide figures (HP / GPH / value). 1x1 tiles have no value. */
+const GR_TILES = [
+  { hp: 480, gph: 180, value: 5 },
+  { hp: 960, gph: 360, value: 2.6 },
+  { hp: 1620, gph: 600, value: 2.7 },
+  { hp: 2280, gph: 960, value: 2.375 }
+];
+let grQty = GR_TILES.map(() => "");
+function updateGR() {
+  const t = I18N[lang]; const el = $("gr-result"); if (!el) return;
+  let hp = 0, gph = 0, val = 0;
+  GR_TILES.forEach((x, i) => { const q = parseFloat(grQty[i]) || 0; hp += q * x.hp; gph += q * x.gph; val += q * x.value; });
+  const fmt = n => n.toLocaleString("en-US");
+  el.innerHTML = '<div class="toolres">'
+    + '<div class="tr-row"><span>' + t.grHP + '</span><b>' + fmt(hp) + '</b></div>'
+    + '<div class="tr-row"><span>' + t.grGPH + '</span><b>' + fmt(gph) + '</b></div>'
+    + '<div class="tr-row big"><span>' + t.grValue + '</span><b>' + (Math.round(val * 1000) / 1000).toLocaleString("en-US") + '</b></div>'
+    + '</div>';
+}
+/* Treasure Hunt solver: enumerate every straight-line placement set consistent with the marks.
+   Cell states: 0 unopened, 1 empty, 2 hit (treasure found, not dug), 3 dug up.
+   Hit/dug cells are fixed treasure cells: each must be claimed by exactly one segment,
+   which automatically enforces orientation consistency for hits. */
+let svSize = 5;
+let svCells = new Array(25).fill(0);
+let svTreasures = [{ size: 3, count: 1 }, { size: 2, count: 1 }];
+let svResult = { counts: new Float64Array(25), total: 0, capped: false };
+function svTreasureCells() { return svTreasures.reduce((s, x) => s + (x.size > 0 && x.count > 0 ? x.size * x.count : 0), 0); }
+function svSolve() {
+  const N = svSize, total = N * N;
+  const counts = new Float64Array(total);
+  const fixedCount = svCells.reduce((s, v) => s + (v === 2 || v === 3 ? 1 : 0), 0);
+  const remCells = svTreasureCells() - fixedCount;
+  const sizes = [];
+  svTreasures.forEach(x => { if (x.size > 0) for (let i = 0; i < (x.count || 0); i++) sizes.push(x.size); });
+  if (remCells < 0 || sizes.length === 0) { svResult = { counts, total: 0, capped: false }; return; }
+  const placementsBySize = {};
+  [...new Set(sizes)].forEach(L => {
+    const list = [];
+    for (let r = 0; r < N; r++) for (let c = 0; c + L <= N; c++) { const cells = []; let ok = true; for (let k = 0; k < L; k++) { const i = r * N + c + k; if (svCells[i] === 1) { ok = false; break; } cells.push(i); } if (ok) list.push(cells); }
+    if (L > 1) for (let c = 0; c < N; c++) for (let r = 0; r + L <= N; r++) { const cells = []; let ok = true; for (let k = 0; k < L; k++) { const i = (r + k) * N + c; if (svCells[i] === 1) { ok = false; break; } cells.push(i); } if (ok) list.push(cells); }
+    placementsBySize[L] = list;
+  });
+  const items = sizes.slice().sort((a, b) => b - a);
+  const occ = new Uint8Array(total), claimed = new Uint8Array(total);
+  let placedCells = 0, solutions = 0, nodes = 0, capped = false;
+  function rec(idx, startPos) {
+    if (capped || placedCells > remCells) return;
+    if (++nodes > 6000000) { capped = true; return; }
+    if (idx === items.length) {
+      if (placedCells !== remCells) return;
+      for (let i = 0; i < total; i++) if ((svCells[i] === 2 || svCells[i] === 3) && !claimed[i]) return;
+      solutions++;
+      for (let i = 0; i < total; i++) if (occ[i]) counts[i]++;
+      if (solutions >= 1000000) capped = true;
+      return;
+    }
+    const L = items[idx], list = placementsBySize[L];
+    const from = (idx > 0 && items[idx - 1] === L) ? startPos : 0;
+    for (let pi = from; pi < list.length; pi++) {
+      const p = list[pi];
+      let ok = true;
+      for (const i of p) { if (svCells[i] === 2 || svCells[i] === 3) { if (claimed[i]) { ok = false; break; } } else if (occ[i]) { ok = false; break; } }
+      if (!ok) continue;
+      let add = 0;
+      for (const i of p) { if (svCells[i] === 2 || svCells[i] === 3) claimed[i] = 1; else { occ[i] = 1; add++; } }
+      placedCells += add;
+      rec(idx + 1, pi + 1);
+      placedCells -= add;
+      for (const i of p) { if (svCells[i] === 2 || svCells[i] === 3) claimed[i] = 0; else occ[i] = 0; }
+      if (capped) return;
+    }
+  }
+  rec(0, 0);
+  svResult = { counts, total: solutions, capped };
+}
+function renderSolverControls() {
+  const t = I18N[lang];
+  const ctrl = $("sv-ctrl"); if (!ctrl) return;
+  ctrl.innerHTML = '<label for="sv-size">' + t.svSize + '</label><select id="sv-size">' + [4, 5, 6, 7, 8].map(n => '<option value="' + n + '"' + (n === svSize ? " selected" : "") + '>' + n + ' × ' + n + '</option>').join("") + '</select>';
+  $("sv-treasure").innerHTML = svTreasures.map((x, i) => '<span class="sv-trow"><span>' + t.svLen("") + '</span><input type="number" id="sv-ts' + i + '" min="1" max="8" step="1" inputmode="numeric" value="' + x.size + '"><span>' + t.svCount + '</span><input type="number" id="sv-tc' + i + '" min="0" max="20" step="1" inputmode="numeric" value="' + x.count + '"><button type="button" data-svdel="' + i + '" aria-label="remove">✕</button></span>').join("")
+    + '<button type="button" class="sv-add" id="sv-add">' + t.svAdd + '</button>';
+  $("sv-legend").innerHTML = '<span><span class="sw"></span>' + t.svLegendUnknown + '</span><span><span class="sw sw-e"></span>' + t.svLegendEmpty + '</span><span><span class="sw sw-h"></span>' + t.svLegendHit + '</span><span><span class="sw sw-d"></span>' + t.svLegendDug + '</span><span><span class="sw sw-b"></span>' + t.svLegendBest + '</span>';
+  $("sv-actions").innerHTML = '<button type="button" id="sv-reset">' + t.svReset + '</button>';
+}
+function renderSolverBoard() {
+  const t = I18N[lang];
+  const g = $("sv-grid"); if (!g) return;
+  svSolve();
+  const res = svResult;
+  g.style.gridTemplateColumns = "repeat(" + svSize + ", 1fr)";
+  let bestP = 0, bestIdx = -1;
+  if (res.total > 0) for (let i = 0; i < svCells.length; i++) if (svCells[i] === 0) { const p = res.counts[i] / res.total; if (p > bestP) { bestP = p; bestIdx = i; } }
+  g.innerHTML = svCells.map((s, i) => {
+    let cls = "sv-cell", txt = "";
+    if (s === 1) { cls += " st-empty"; txt = "✕"; }
+    else if (s === 2) { cls += " st-hit"; txt = "◆"; }
+    else if (s === 3) { cls += " st-dug"; txt = "✓"; }
+    else if (res.total > 0) { txt = '<span class="sv-pct">' + Math.round(res.counts[i] / res.total * 100) + '%</span>'; if (i === bestIdx && bestP > 0) cls += " best"; }
+    return '<button type="button" class="' + cls + '" data-svcell="' + i + '" aria-label="cell ' + (i + 1) + '">' + txt + '</button>';
+  }).join("");
+  const el = $("sv-result");
+  let rows = "";
+  if (svTreasureCells() <= 0) rows = '<div class="toolmsg">' + t.svNoTreasure + '</div>';
+  else if (res.total === 0) rows = '<div class="toolmsg">' + t.svConflict + '</div>';
+  else {
+    const dugCount = svCells.reduce((s, v) => s + (v === 3 ? 1 : 0), 0);
+    rows = '<div class="tr-row"><span>' + t.svCombos(res.total) + '</span></div>';
+    if (dugCount >= svTreasureCells()) rows += '<div class="toolmsg">' + t.svDone + '</div>';
+    else {
+      if (bestIdx >= 0 && bestP > 0) rows += '<div class="tr-row"><span>' + t.svBest(Math.round(bestP * 100)) + '</span></div>';
+      let expEmpty = 0;
+      for (let i = 0; i < svCells.length; i++) if (svCells[i] === 0) expEmpty += 1 - res.counts[i] / res.total;
+      rows += '<div class="tr-row"><span>' + t.svRemain(Math.round(expEmpty + (svTreasureCells() - dugCount))) + '</span></div>';
+    }
+    if (res.capped) rows += '<div class="toolmsg">' + t.svCap + '</div>';
+  }
+  el.innerHTML = '<div class="toolres">' + rows + '</div>';
+}
+function renderSolver() { renderSolverControls(); renderSolverBoard(); }
+/* Evolution roadmap: staged progression from a community priority guide (not a tier list). Checks persist on-device. */
+let rmChecks = [];
+try { rmChecks = JSON.parse(localStorage.getItem("ms-roadmap") || "[]"); if (!Array.isArray(rmChecks)) rmChecks = []; } catch (e) { rmChecks = []; }
+function saveRoadmap() { try { localStorage.setItem("ms-roadmap", JSON.stringify(rmChecks)); } catch (e) {} }
+function renderRoadmap() {
+  const t = I18N[lang]; const el = $("rm-steps"); if (!el) return;
+  el.innerHTML = t.rmSteps.map((s, i) => '<label class="rm-step' + (rmChecks[i] ? " done" : "") + '"><input type="checkbox" id="rm-c' + i + '"' + (rmChecks[i] ? " checked" : "") + '><span class="rm-tx">' + s[0] + '<span class="rm-sub">' + s[1] + '</span></span></label>').join("");
+  const done = t.rmSteps.filter((_, i) => rmChecks[i]).length;
+  const pct = Math.round(done / t.rmSteps.length * 100);
+  $("rm-barfill").style.width = pct + "%";
+  let next;
+  if (done >= t.rmSteps.length) next = t.rmDoneAll;
+  else { const ni = t.rmSteps.findIndex((_, i) => !rmChecks[i]); next = t.rmNext + t.rmSteps[ni][0]; }
+  $("rm-result").innerHTML = '<div class="toolres"><div class="tr-row"><span>' + t.rmProgress(done, t.rmSteps.length, pct) + '</span></div><div class="toolmsg">' + next + '</div></div>';
+}
+function renderTools2() {
+  const t = I18N[lang];
+  if (!$("farmrows")) return;
+  $("t-farmtitle").textContent = t.farmTitle; $("t-farmintro").textContent = t.farmIntro; $("t-farmnote").textContent = t.farmNote;
+  $("t-grtitle").textContent = t.grTitle; $("t-grintro").textContent = t.grIntro; $("t-grnote").textContent = t.grNote;
+  $("t-svtitle").textContent = t.svTitle; $("t-svintro").textContent = t.svIntro; $("t-svnote").textContent = t.svNote;
+  $("t-rmtitle").textContent = t.rmTitle; $("t-rmintro").textContent = t.rmIntro; $("t-rmnote").textContent = t.rmNote;
+  $("farmrows").innerHTML = '<div class="calcrow"><label for="farm-count">' + t.farmCount + '</label><input type="number" id="farm-count" min="0" step="any" inputmode="decimal" value="' + farmCount + '"></div>';
+  $("farmtargets").innerHTML = t.farmTargets.map(x => '<button type="button" data-fw="' + x[0] + '"' + (x[0] === farmTarget ? ' class="on"' : '') + '>' + x[1] + '</button>').join("");
+  $("grrows").innerHTML = GR_TILES.map((x, i) => '<div class="calcrow tilerow"><label for="gr-q' + i + '">' + t.grTiles[i] + '<span class="tspec">' + x.hp.toLocaleString("en-US") + ' HP ・ ' + x.gph + ' GPH ・ ' + t.grValueUnit + ' ' + x.value + '</span></label><input type="number" id="gr-q' + i + '" min="0" step="any" inputmode="decimal" value="' + grQty[i] + '"></div>').join("");
+  updateFarm(); updateGR();
+  renderSolver(); renderRoadmap();
+}
 function nextEventRun(evKey) {
   const today = todayJST();
   let k = today;
@@ -1562,7 +1891,7 @@ function renderMaterials() {
     cr.innerHTML = matFilter ? "" : '<div class="nodata">' + t.charNoData + '</div>';
   }
 }
-function renderAll() { renderStatic(); renderStatus(); renderRecPacks(); renderCalendar(); renderBuffNote(); renderEvo(); renderPacks(); renderCodes(); renderHistory(); renderMaterials(); renderTimes(); renderFaq(); renderTools(); }
+function renderAll() { renderStatic(); renderStatus(); renderRecPacks(); renderCalendar(); renderBuffNote(); renderEvo(); renderPacks(); renderCodes(); renderHistory(); renderMaterials(); renderTimes(); renderFaq(); renderTools(); renderTools2(); }
 
 /* ============ EVENTS ============ */
 $("tzseg").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; tz = b.dataset.tz; document.querySelectorAll("#tzseg button").forEach(x => x.classList.toggle("on", x === b)); renderStatus(); renderRecPacks(); renderTimes(); });
@@ -1577,6 +1906,27 @@ $("packsearch").addEventListener("input", () => { packExpanded = false; renderPa
 $("charsearch").addEventListener("input", () => { charQuery = $("charsearch").value; renderMaterials(); });
 $("acc-tools").addEventListener("input", e => { const id = e.target.id; if (id === "calc-price") { calcPrice = e.target.value; updateCalc(); } else if (id && id.indexOf("calc-q") === 0) { calcQty[Number(id.slice(6))] = e.target.value; updateCalc(); } });
 $("acc-tools").addEventListener("change", e => { if (e.target.id === "plan-tree") { planTree = Number(e.target.value); updatePlan(); } else if (e.target.id === "plan-horde") { planHorde = Number(e.target.value); updatePlan(); } });
+$("acc-tools").addEventListener("input", e => { const id = e.target.id; if (!id) return;
+  if (id === "farm-count") { farmCount = e.target.value; updateFarm(); }
+  else if (id.indexOf("gr-q") === 0) { grQty[Number(id.slice(4))] = e.target.value; updateGR(); }
+  else if (id.indexOf("sv-ts") === 0) { const x = svTreasures[Number(id.slice(5))]; if (x) { x.size = Math.max(1, Math.min(8, parseInt(e.target.value) || 1)); renderSolverBoard(); } }
+  else if (id.indexOf("sv-tc") === 0) { const x = svTreasures[Number(id.slice(5))]; if (x) { x.count = Math.max(0, Math.min(20, parseInt(e.target.value) || 0)); renderSolverBoard(); } }
+});
+$("acc-tools").addEventListener("change", e => { const id = e.target.id; if (!id) return;
+  if (id === "sv-size") { svSize = Number(e.target.value); svCells = new Array(svSize * svSize).fill(0); renderSolver(); }
+  else if (id.indexOf("sv-ts") === 0 || id.indexOf("sv-tc") === 0) { renderSolverControls(); renderSolverBoard(); }
+  else if (id.indexOf("rm-c") === 0) { const i = Number(id.slice(4)); rmChecks[i] = e.target.checked; saveRoadmap(); renderRoadmap(); }
+});
+$("acc-tools").addEventListener("click", e => {
+  const cell = e.target.closest("[data-svcell]");
+  if (cell) { const i = Number(cell.getAttribute("data-svcell")); svCells[i] = (svCells[i] + 1) % 4; renderSolverBoard(); return; }
+  const fw = e.target.closest("[data-fw]");
+  if (fw) { farmTarget = Number(fw.getAttribute("data-fw")); document.querySelectorAll("#farmtargets button").forEach(b => b.classList.toggle("on", Number(b.getAttribute("data-fw")) === farmTarget)); updateFarm(); return; }
+  const del = e.target.closest("[data-svdel]");
+  if (del) { svTreasures.splice(Number(del.getAttribute("data-svdel")), 1); if (!svTreasures.length) svTreasures.push({ size: 2, count: 1 }); renderSolver(); return; }
+  if (e.target.id === "sv-add") { if (svTreasures.length < 6) svTreasures.push({ size: 2, count: 1 }); renderSolver(); return; }
+  if (e.target.id === "sv-reset") { svCells = new Array(svSize * svSize).fill(0); renderSolverBoard(); return; }
+});
 $("morebtn").addEventListener("click", () => { packExpanded = !packExpanded; renderPacks(); });
 
 /* init pack type filter */
