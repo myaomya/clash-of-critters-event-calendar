@@ -355,6 +355,28 @@
   .sv-ctrl input[type="checkbox"] { width: 20px; height: 20px; min-height: 0; padding: 0; accent-color: var(--accent); vertical-align: -4px; }
   .sv-ctrl input.sv-bombs { width: 64px; }
   .sv-ctrl input.sv-bombs:disabled { opacity: .45; }
+  /* solver v3: heat cells, placement popover, mini diagrams, legend scale */
+  .sv-cell { transition: background-color .12s, color .12s; }
+  .sv-cell .sv-sub { font-size: 9.5px; font-weight: 600; opacity: .85; line-height: 1; }
+  .sv-cell .resic { width: 16px; height: 16px; }
+  .sv-cell.sv-hl { outline: 3px solid var(--accent); outline-offset: -1px; }
+  .sv-pop { margin-top: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+  .sv-pop[hidden] { display: none; }
+  .sv-pop-ttl { font-size: 13.5px; font-weight: 700; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .sv-pop-ttl button { background: transparent; border: 1px solid var(--filter-border); color: var(--filter-text); border-radius: 8px; width: 32px; height: 32px; font-size: 15px; cursor: pointer; font-family: inherit; line-height: 1; flex: none; }
+  .sv-popbtns { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .sv-popbtns button { background: transparent; border: 1.5px solid var(--filter-border); color: var(--filter-text); border-radius: 999px; padding: 6px 16px; font-size: 13.5px; cursor: pointer; font-family: inherit; min-height: 40px; }
+  .sv-popbtns button.primary { background: var(--accent); border-color: transparent; color: #fff; font-weight: 700; }
+  .sv-cands { display: flex; gap: 8px; flex-wrap: wrap; }
+  .sv-cand { background: transparent; border: 1.5px solid var(--filter-border); border-radius: 10px; padding: 6px; cursor: pointer; line-height: 0; }
+  .sv-cand.sel { border-color: var(--accent); outline: 2px solid var(--accent); outline-offset: -1px; }
+  .sv-mini { display: grid; gap: 1px; }
+  .sv-mini i { width: 8px; height: 8px; border-radius: 2px; background: var(--line); display: block; }
+  .sv-mini i.f { background: var(--accent); }
+  .sv-mini i.c { background: var(--val-hot); }
+  .sv-mini i.k { background: var(--buffrow); }
+  .sv-scale { display: inline-flex; align-items: center; gap: 3px; }
+  .sv-scale i { width: 13px; height: 13px; border-radius: 4px; display: inline-block; }
   .planrow input[type="number"] { font-family: inherit; font-size: 14px; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--input-border); background: var(--input-bg); color: var(--text); min-height: 40px; width: 96px; text-align: right; }
   .toolres .tr-sub { margin-top: 10px; font-size: 13px; font-weight: 700; color: var(--sub); }
   .toolres .tr-row.hl b { color: var(--val-hot); }
@@ -597,6 +619,7 @@
         <div class="sv-ctrl" id="sv-ctrl"></div>
         <div class="sv-treasure" id="sv-treasure"></div>
         <div class="sv-grid" id="sv-grid"></div>
+        <div class="sv-pop" id="sv-pop" hidden></div>
         <div class="sv-legend" id="sv-legend"></div>
         <div class="sv-actions" id="sv-actions"></div>
         <div id="sv-result"></div>
@@ -1362,6 +1385,94 @@ const I18N12 = {
     prioNote:"※ 顺序仅供参考。原始资料中部分顺序表述不一，这里采用最新的整体情况。进化素材与试炼请参考「素材逆查」与「进化路线图」。" }
 };
 Object.keys(I18N12).forEach(k => Object.assign(I18N[k], I18N12[k]));
+/* Strings for solver v3: rectangular treasures, real stage presets, DP probabilities, MC estimator (added 2026-12-03) */
+const I18N13 = {
+  ja: { svTitle:"お宝探し確率ソルバー", svIntro:"実際のステージ（1〜24）のプリセットから盤面と宝のセットを読み込めます。宝は長方形（1×2〜3×3）で、1回掘ると全体の形が判明します。掘った結果を入力すると、残りの宝の配置を数え上げて各マスが宝に覆われている確率と次に掘る候補（★）を表示し、クリアまでのツルハシ見積もりも出します。",
+    svStage:"ステージ", svCustom:"カスタム", svStageN:(n)=>"ステージ "+n, svSet:"宝のセット", svSize:"盤面サイズ", svPick:"ツルハシ / マス", svDP:"正確な確率（DP）", svBomb:"爆弾を考慮",
+    svCount:"個数", svAdd:"宝を追加", svQuickAdd:"クイック追加", svReset:"盤面リセット",
+    svLegendEmpty:"空", svLegendHit:"位置判明（埋没）", svLegendDug:"掘り出し済み", svLegendBest:"次に掘る候補 ★",
+    svRemaining:(list)=>"残りの宝："+list, svNone:"なし",
+    svExact:(n,dp)=>"正確な確率（配置 "+n.toLocaleString("en-US")+" 通り"+(dp?"・DP":"")+"）",
+    svEstimated:(n)=>"推定の確率（サンプル "+n.toLocaleString("en-US")+" 件）",
+    svConflict:"入力と矛盾しない配置がありません。マスの状態を見直してください。",
+    svNoTreasure:"宝を設定してください（プリセットを選ぶか、サイズと個数を追加）。",
+    svDone:"すべての宝を掘り出し済みです。お疲れさまでした。",
+    svEstHead:(p,d)=>"残りツルハシの見積もり：約 "+p+" 本（"+d+" マス）",
+    svEstRange:(lo,hi)=>"典型的な範囲："+lo+"〜"+hi+" 本",
+    svEstBomb:"爆弾を考慮した見積もりです。",
+    svEstNoBomb:"爆弾は考慮していません（実際の消費はこれより少なくなる場合があります）。",
+    svEstDet:"残りは位置判明した宝の掘り出しのみです。",
+    svDigTitle:"このマスの結果は？", svEmptyBtn:"空だった", svSizeBtn:(d,n)=>d+"（残り "+n+"）",
+    svAllFound:"宝はすべて位置判明済みです。",
+    svPlaceCand:"宝の配置を選んでください（向きに注意）", svPlaceIt:"配置する", svClose:"閉じる",
+    svDugBtn:"掘り出し済みにする", svBuriedBtn:"埋没に戻す", svRemoveBtn:"この宝を取り消す", svBackBtn:"未開封に戻す",
+    svHint:"Shift+クリック（PC）／長押し（タッチ）で「空」をすぐマークできます。",
+    svNote:"※ 確率は、入力と矛盾しない配置をすべて数えた正確な値です（プロファイルDP。盤面が非常に大きい場合は全列挙→モンテカルロ推定の順に切り替わり、状態行に表示されます）。ツルハシ見積もりは、確率の高い順に掘る進め方を多数回シミュレーションした平均で、範囲は10〜90%点です。爆弾を考慮すると、空マスを掘ったときに爆弾が追加のマスを無料で開けるゲーム内の出方で模擬します（一部のステージのセットでは爆弾の出やすさが異なります）。盤面はこの端末に保存されます。各ステージでは複数のセットから1つがランダムに選ばれるため、実際に配られたセットを選んでください。" },
+  en: { svTitle:"Treasure Hunt Probability Solver", svIntro:"Loads the real stages (1–24) with their treasure sets. Treasures are rectangles (1×2 to 3×3), and one dig reveals a treasure's whole footprint. Enter your dig results and the solver counts the remaining layouts, showing the probability that each tile covers a treasure, the best next dig (★), and an estimate of the pickaxes needed to finish.",
+    svStage:"Stage", svCustom:"Custom", svStageN:(n)=>"Stage "+n, svSet:"Treasure set", svSize:"Grid size", svPick:"Pickaxes / tile", svDP:"Exact probabilities (DP)", svBomb:"Account for bombs",
+    svCount:"Count", svAdd:"Add treasure", svQuickAdd:"Quick add", svReset:"Reset board",
+    svLegendEmpty:"Empty", svLegendHit:"Located (buried)", svLegendDug:"Dug up", svLegendBest:"Best next dig ★",
+    svRemaining:(list)=>"Remaining: "+list, svNone:"none",
+    svExact:(n,dp)=>"Exact probabilities ("+n.toLocaleString("en-US")+" layouts"+(dp?", DP":"")+")",
+    svEstimated:(n)=>"Estimated probabilities ("+n.toLocaleString("en-US")+" samples)",
+    svConflict:"No layout is consistent with the current marks. Please re-check the cell states.",
+    svNoTreasure:"Set the treasures first (pick a preset, or add sizes and counts).",
+    svDone:"All treasures have been dug up. Nice work!",
+    svEstHead:(p,d)=>"Estimated pickaxes to finish: about "+p+" ("+d+" tiles)",
+    svEstRange:(lo,hi)=>"Typical range: "+lo+"–"+hi,
+    svEstBomb:"This estimate accounts for bombs.",
+    svEstNoBomb:"Bombs are not accounted for (the real cost can be lower).",
+    svEstDet:"Only digging out located treasures remains.",
+    svDigTitle:"What did this tile hide?", svEmptyBtn:"Empty", svSizeBtn:(d,n)=>d+" ("+n+" left)",
+    svAllFound:"All treasures are already located.",
+    svPlaceCand:"Choose the placement (mind the direction)", svPlaceIt:"Place it", svClose:"Close",
+    svDugBtn:"Mark dug up", svBuriedBtn:"Mark buried", svRemoveBtn:"Remove this treasure", svBackBtn:"Back to unopened",
+    svHint:"Shift+click (PC) or long-press (touch) marks a tile empty right away.",
+    svNote:"* Probabilities are exact counts of every layout consistent with your marks (profile DP; on very large boards it falls back to full enumeration, then to Monte-Carlo sampling, and the status line says which ran). The pickaxe estimate averages many simulated plays that dig the highest-probability tiles first; the range is the 10th–90th percentile. With bombs on, the estimator simulates the in-game bomb behaviour (digging an empty tile can open extra tiles for free; a few stage sets have a different bomb rate). Your board is saved on this device. Each stage deals one of several sets at random — pick the set you were dealt." },
+  ru: { svTitle:"Солвер вероятностей Охоты за сокровищами", svIntro:"Загружает настоящие этапы (1–24) с их наборами сокровищ. Сокровища — прямоугольники (от 1×2 до 3×3), и одно копание открывает всю форму сокровища. Введите результаты копания — солвер подсчитает оставшиеся раскладки, покажет вероятность того, что клетка накрыта сокровищем, лучший следующий ход (★) и оценку кирок до завершения.",
+    svStage:"Этап", svCustom:"Свой вариант", svStageN:(n)=>"Этап "+n, svSet:"Набор сокровищ", svSize:"Размер поля", svPick:"Кирок / клетка", svDP:"Точные вероятности (DP)", svBomb:"Учитывать бомбы",
+    svCount:"Кол-во", svAdd:"Добавить сокровище", svQuickAdd:"Быстро добавить", svReset:"Сбросить поле",
+    svLegendEmpty:"Пусто", svLegendHit:"Найдено (закопано)", svLegendDug:"Выкопано", svLegendBest:"Лучший ход ★",
+    svRemaining:(list)=>"Осталось: "+list, svNone:"нет",
+    svExact:(n,dp)=>"Точные вероятности ("+n.toLocaleString("en-US")+" раскладок"+(dp?", DP":"")+")",
+    svEstimated:(n)=>"Оценочные вероятности ("+n.toLocaleString("en-US")+" выборок)",
+    svConflict:"Нет раскладки, согласованной с текущими отметками. Проверьте состояния клеток.",
+    svNoTreasure:"Сначала укажите сокровища (выберите пресет или добавьте размеры и количество).",
+    svDone:"Все сокровища выкопаны. Отличная работа!",
+    svEstHead:(p,d)=>"Оценка кирок до завершения: около "+p+" ("+d+" клеток)",
+    svEstRange:(lo,hi)=>"Типичный диапазон: "+lo+"–"+hi,
+    svEstBomb:"Оценка учитывает бомбы.",
+    svEstNoBomb:"Бомбы не учтены (реальный расход может быть ниже).",
+    svEstDet:"Осталось только выкопать найденные сокровища.",
+    svDigTitle:"Что было в этой клетке?", svEmptyBtn:"Пусто", svSizeBtn:(d,n)=>d+" (осталось "+n+")",
+    svAllFound:"Все сокровища уже найдены.",
+    svPlaceCand:"Выберите расположение (следите за направлением)", svPlaceIt:"Разместить", svClose:"Закрыть",
+    svDugBtn:"Отметить выкопанным", svBuriedBtn:"Отметить закопанным", svRemoveBtn:"Убрать это сокровище", svBackBtn:"Вернуть в неоткрытые",
+    svHint:"Shift+клик (ПК) или долгое нажатие (сенсор) сразу отмечает клетку пустой.",
+    svNote:"* Вероятности — точный подсчёт всех раскладок, согласованных с отметками (профильная DP; на очень больших полях — полный перебор, затем выборка Монте-Карло; строка состояния показывает, что сработало). Оценка кирок — среднее по многим смоделированным прохождениям, где копают клетки с наибольшей вероятностью; диапазон — 10–90-й перцентили. С учётом бомб моделируется игровое поведение бомб (копание пустой клетки может бесплатно открыть дополнительные; в нескольких наборах этапов частота бомб иная). Поле сохраняется на этом устройстве. Этап случайно выдаёт один из нескольких наборов — выберите тот, что выпал вам." },
+  zh: { svTitle:"寻宝概率求解器", svIntro:"可载入真实关卡（1〜24）及其宝藏组合。宝藏为矩形（1×2〜3×3），挖中一次即可得知整个宝藏的形状。输入挖掘结果后，求解器会统计剩余布局，显示每个格子被宝藏覆盖的概率、下一次挖掘首选（★），以及完成所需的镐头估算。",
+    svStage:"关卡", svCustom:"自定义", svStageN:(n)=>"第 "+n+" 关", svSet:"宝藏组合", svSize:"棋盘大小", svPick:"镐头 / 格", svDP:"精确概率（DP）", svBomb:"考虑炸弹",
+    svCount:"数量", svAdd:"添加宝藏", svQuickAdd:"快速添加", svReset:"重置棋盘",
+    svLegendEmpty:"空", svLegendHit:"已定位（未挖出）", svLegendDug:"已挖出", svLegendBest:"下一次挖掘首选 ★",
+    svRemaining:(list)=>"剩余宝藏："+list, svNone:"无",
+    svExact:(n,dp)=>"精确概率（"+n.toLocaleString("en-US")+" 种布局"+(dp?"，DP":"")+"）",
+    svEstimated:(n)=>"估算概率（"+n.toLocaleString("en-US")+" 次采样）",
+    svConflict:"没有与当前标记一致的布局，请检查格子状态。",
+    svNoTreasure:"请先设置宝藏（选择预设，或添加尺寸与数量）。",
+    svDone:"所有宝藏都已挖出，辛苦了！",
+    svEstHead:(p,d)=>"完成所需镐头估算：约 "+p+" 把（"+d+" 格）",
+    svEstRange:(lo,hi)=>"典型范围："+lo+"〜"+hi+" 把",
+    svEstBomb:"此估算已考虑炸弹。",
+    svEstNoBomb:"未考虑炸弹（实际消耗可能更少）。",
+    svEstDet:"只剩下挖出已定位的宝藏。",
+    svDigTitle:"这个格子里是什么？", svEmptyBtn:"空", svSizeBtn:(d,n)=>d+"（剩 "+n+"）",
+    svAllFound:"所有宝藏都已定位。",
+    svPlaceCand:"请选择宝藏的位置（注意方向）", svPlaceIt:"放置", svClose:"关闭",
+    svDugBtn:"标为已挖出", svBuriedBtn:"标为未挖出", svRemoveBtn:"移除这个宝藏", svBackBtn:"恢复为未打开",
+    svHint:"Shift+点击（电脑）或长按（触屏）可立即将格子标为空。",
+    svNote:"※ 概率为与标记一致的全部布局的精确计数（轮廓DP；棋盘过大时依次切换为全枚举、蒙特卡洛采样，状态行会注明）。镐头估算为多次模拟（按概率从高到低挖掘）的平均值，范围为第10〜90百分位。考虑炸弹时，将按游戏内炸弹的出现方式模拟（挖空一格可能免费打开额外格子；少数关卡组合的炸弹概率不同）。棋盘会保存在本设备上。每个关卡会随机发放几组宝藏之一，请选择实际发到的组合。" }
+};
+Object.keys(I18N13).forEach(k => Object.assign(I18N[k], I18N13[k]));
 
 /* FAQ: only facts confirmed in the official FAQ channel (2026-12-02). No estimates. */
 const FAQ = [
@@ -1964,153 +2075,640 @@ function updateGR() {
     + '<div class="tr-row"><span>' + t.grGPH + '</span><b>' + fmt(gph) + '</b></div>'
     + '</div>';
 }
-/* Treasure Hunt solver: enumerate every straight-line placement set consistent with the marks.
-   Cell states: 0 unopened, 1 empty, 2 located (part of a treasure, not dug up yet), 3 dug up.
-   Located/dug cells are fixed treasure cells: each must be claimed by exactly one segment,
-   which automatically enforces orientation/connectivity consistency for located cells.
-   Remaining-pickaxe estimate: located cells cost exactly 1 pickaxe each; unopened cells are
-   dug in descending-probability order and digging stops when the last treasure is found, so
-   the estimate is the average, over all consistent layouts, of (position of the last treasure
-   cell in that dig order) — an exact expectation for that strategy. If enumeration hits the
-   safety cap, it falls back to an independence approximation from the partial probabilities.
-   Bombs: with the bomb option on, each bomb opens one cell without using a pickaxe,
-   so the bomb count is subtracted from the estimate (never below 0). */
-let svSize = 5;
-let svCells = new Array(25).fill(0);
-let svTreasures = [{ size: 3, count: 1 }, { size: 2, count: 1 }];
-let svBombOn = false;
-let svBombs = 3;
-let svPresetId = "";
-/* Sample stage configurations (generic examples to speed up setup; not measured game data). */
-const SV_PRESETS = {
-  p4: { size: 4, treasures: [{ size: 2, count: 2 }, { size: 3, count: 1 }] },
-  p5: { size: 5, treasures: [{ size: 3, count: 1 }, { size: 2, count: 2 }] },
-  p6: { size: 6, treasures: [{ size: 4, count: 1 }, { size: 3, count: 1 }, { size: 2, count: 2 }] },
-  p7: { size: 7, treasures: [{ size: 4, count: 1 }, { size: 3, count: 2 }, { size: 2, count: 2 }] },
-  p8: { size: 8, treasures: [{ size: 5, count: 1 }, { size: 4, count: 1 }, { size: 3, count: 2 }, { size: 2, count: 2 }] }
-};
-let svResult = { counts: new Float64Array(25), total: 0, capped: false, est: 0, estRaw: 0 };
-function svTreasureCells() { return svTreasures.reduce((s, x) => s + (x.size > 0 && x.count > 0 ? x.size * x.count : 0), 0); }
-function svEnumerate(onSolution) {
-  const N = svSize, total = N * N;
-  const fixedCount = svCells.reduce((s, v) => s + (v === 2 || v === 3 ? 1 : 0), 0);
-  const remCells = svTreasureCells() - fixedCount;
-  const sizes = [];
-  svTreasures.forEach(x => { if (x.size > 0) for (let i = 0; i < (x.count || 0); i++) sizes.push(x.size); });
-  const out = { solutions: 0, capped: false };
-  if (remCells < 0 || sizes.length === 0) return out;
-  const placementsBySize = {};
-  [...new Set(sizes)].forEach(L => {
-    const list = [];
-    for (let r = 0; r < N; r++) for (let c = 0; c + L <= N; c++) { const cells = []; let ok = true; for (let k = 0; k < L; k++) { const i = r * N + c + k; if (svCells[i] === 1) { ok = false; break; } cells.push(i); } if (ok) list.push(cells); }
-    if (L > 1) for (let c = 0; c < N; c++) for (let r = 0; r + L <= N; r++) { const cells = []; let ok = true; for (let k = 0; k < L; k++) { const i = (r + k) * N + c; if (svCells[i] === 1) { ok = false; break; } cells.push(i); } if (ok) list.push(cells); }
-    placementsBySize[L] = list;
-  });
-  const items = sizes.slice().sort((a, b) => b - a);
-  const occ = new Uint8Array(total), claimed = new Uint8Array(total);
-  let placedCells = 0, nodes = 0;
-  function rec(idx, startPos) {
-    if (out.capped || placedCells > remCells) return;
-    if (++nodes > 6000000) { out.capped = true; return; }
-    if (idx === items.length) {
-      if (placedCells !== remCells) return;
-      for (let i = 0; i < total; i++) if ((svCells[i] === 2 || svCells[i] === 3) && !claimed[i]) return;
-      out.solutions++;
-      onSolution(occ);
-      if (out.solutions >= 1000000) out.capped = true;
-      return;
-    }
-    const L = items[idx], list = placementsBySize[L];
-    const from = (idx > 0 && items[idx - 1] === L) ? startPos : 0;
-    for (let pi = from; pi < list.length; pi++) {
-      const p = list[pi];
-      let ok = true;
-      for (const i of p) { if (svCells[i] === 2 || svCells[i] === 3) { if (claimed[i]) { ok = false; break; } } else if (occ[i]) { ok = false; break; } }
-      if (!ok) continue;
-      let add = 0;
-      for (const i of p) { if (svCells[i] === 2 || svCells[i] === 3) claimed[i] = 1; else { occ[i] = 1; add++; } }
-      placedCells += add;
-      rec(idx + 1, pi + 1);
-      placedCells -= add;
-      for (const i of p) { if (svCells[i] === 2 || svCells[i] === 3) claimed[i] = 0; else occ[i] = 0; }
-      if (out.capped) return;
-    }
-  }
-  rec(0, 0);
+/* Treasure Hunt solver v3 (rebuilt 2026-12-03): rectangular treasures and the
+   real stage presets. One dig reveals a located treasure's whole footprint, so
+   located pieces leave the placement puzzle entirely; every treasure tile
+   still has to be dug out individually. Probabilities are exact counts over all
+   consistent layouts (profile DP -> DFS enumeration -> Monte-Carlo fallback).
+   The pickaxe estimate Monte-Carlo-simulates greedy play; the optional bomb
+   model uses the in-game bomb distribution (a paid dig of an empty tile can
+   open extra tiles for free). Board state persists on this device.
+   Cell model: { s: 0 hidden | 1 empty | 2 item, id, type: "WxH", dug }. */
+const SV_STAGES = [
+  { n: 1, grid: 5, pick: 15, sets: [[[1, 3, 3]], [[1, 2, 4]]] },
+  { n: 2, grid: 5, pick: 15, sets: [[[2, 2, 1], [1, 2, 3]], [[1, 2, 4]], [[1, 2, 2], [1, 3, 2]]] },
+  { n: 3, grid: 5, pick: 15, sets: [[[1, 3, 1], [2, 2, 1], [1, 2, 2]], [[2, 2, 3]], [[1, 3, 1], [1, 2, 4]]] },
+  { n: 4, grid: 6, pick: 20, sets: [[[1, 3, 1], [1, 2, 2], [2, 3, 1]], [[1, 3, 3], [1, 2, 2]]] },
+  { n: 5, grid: 6, pick: 20, sets: [[[2, 2, 4]], [[1, 4, 2], [2, 2, 2]], [[1, 3, 4], [2, 2, 1]]] },
+  { n: 6, grid: 6, pick: 20, sets: [[[1, 3, 2], [2, 2, 1], [2, 3, 1]], [[1, 2, 2], [2, 3, 2]]] },
+  { n: 7, grid: 7, pick: 25, sets: [[[2, 2, 1], [2, 3, 1], [1, 4, 2]], [[1, 2, 4], [2, 4, 1]], [[2, 2, 1], [2, 3, 1], [2, 4, 1]]] },
+  { n: 8, grid: 7, pick: 25, sets: [[[1, 2, 2], [1, 4, 1], [3, 3, 1]], [[1, 3, 3], [3, 3, 1]]] },
+  { n: 9, grid: 7, pick: 25, sets: [[[1, 2, 2], [2, 2, 2], [2, 4, 1]], [[1, 2, 2], [1, 4, 2], [2, 4, 1]]] },
+  { n: 10, grid: 7, pick: 35, sets: [[[1, 2, 2], [1, 4, 2], [3, 3, 1]]] },
+  { n: 11, grid: 7, pick: 35, sets: [[[1, 3, 3], [1, 2, 2], [2, 4, 1]]] },
+  { n: 12, grid: 7, pick: 35, sets: [[[1, 4, 2], [2, 3, 1], [1, 2, 2], [3, 3, 1]]] },
+  { n: 13, grid: 7, pick: 70, sets: [[[1, 2, 2], [2, 4, 2]]] },
+  { n: 14, grid: 7, pick: 70, sets: [[[2, 3, 1], [1, 4, 2], [3, 3, 1]]] },
+  { n: 15, grid: 7, pick: 70, sets: [[[1, 3, 2], [1, 2, 2], [2, 3, 1], [2, 4, 1]]] },
+  { n: 16, grid: 7, pick: 100, sets: [[[1, 2, 2], [2, 2, 2], [2, 4, 1]]] },
+  { n: 17, grid: 7, pick: 100, sets: [[[1, 2, 2], [1, 3, 2], [2, 3, 1], [3, 3, 1]]] },
+  { n: 18, grid: 7, pick: 100, sets: [[[1, 2, 2], [1, 4, 2], [2, 3, 1], [3, 3, 1]]] },
+  { n: 19, grid: 7, pick: 150, sets: [[[1, 2, 2], [2, 2, 2], [2, 4, 1]]] },
+  { n: 20, grid: 7, pick: 150, sets: [[[1, 2, 2], [1, 3, 2], [2, 3, 1], [3, 3, 1]]] },
+  { n: 21, grid: 7, pick: 150, sets: [[[1, 2, 2], [1, 4, 2], [2, 3, 1], [3, 3, 1]]] },
+  { n: 22, grid: 7, pick: 200, sets: [[[1, 2, 2], [2, 2, 2], [2, 4, 1]]] },
+  { n: 23, grid: 7, pick: 200, sets: [[[1, 2, 2], [1, 3, 2], [2, 3, 1], [3, 3, 1]]] },
+  { n: 24, grid: 7, pick: 200, sets: [[[1, 2, 2], [1, 4, 2], [2, 3, 1], [3, 3, 1]]] }
+];
+const SV_DIMS = [[1, 2], [1, 3], [1, 4], [2, 2], [2, 3], [2, 4], [3, 3]];
+let svN = 5, svPick = 15, svStage = 1, svSetIdx = 0;
+let svPieces = [{ w: 1, h: 3, count: 3 }];
+let svCells = [];
+let svBombOn = false, svDPOn = true;
+let svItemSeq = 1;
+let svPop = null;   /* { i, phase: "choose" | "place" | "item" | "empty", key, cands, sel } */
+let svResult = null, svEst = null;
+let svInitDone = false;
+function svBlankCells() { return Array.from({ length: svN * svN }, () => ({ s: 0 })); }
+svCells = svBlankCells();
+function svNorm(w, h) { return w <= h ? [w, h] : [h, w]; }
+function svKey(w, h) { const nm = svNorm(w, h); return nm[0] + "x" + nm[1]; }
+function svDimsLabel(pieces) {
+  return pieces.filter(p => p.count > 0).map(p => { const nm = svNorm(p.w, p.h); return nm[0] + "×" + nm[1] + (p.count > 1 ? " (×" + p.count + ")" : ""); }).join(", ");
+}
+function svLocatedCounts() {
+  const seen = {}, out = {};
+  svCells.forEach(c => { if (c.s === 2 && !seen[c.id]) { seen[c.id] = 1; out[c.type] = (out[c.type] || 0) + 1; } });
   return out;
 }
-function svSolve() {
-  const total = svSize * svSize;
-  const counts = new Float64Array(total);
-  const p1 = svEnumerate(occ => { for (let i = 0; i < total; i++) if (occ[i]) counts[i]++; });
-  let est = 0;
-  if (p1.solutions > 0) {
-    let known = 0;
-    const unopened = [];
-    for (let i = 0; i < total; i++) { if (svCells[i] === 2) known++; else if (svCells[i] === 0) unopened.push(i); }
-    if (!p1.capped) {
-      const order = unopened.slice().sort((a, b) => counts[b] - counts[a]);
-      const rank = new Int32Array(total).fill(-1);
-      order.forEach((cell, r) => { rank[cell] = r; });
-      let sumLast = 0;
-      svEnumerate(occ => { let last = -1; for (let i = 0; i < total; i++) if (occ[i] && rank[i] > last) last = rank[i]; sumLast += last + 1; });
-      est = known + sumLast / p1.solutions;
-    } else {
-      const ps = unopened.map(i => counts[i] / p1.solutions).sort((a, b) => b - a);
-      let suf = 1, sum = 0;
-      for (let i = ps.length - 1; i >= 0; i--) { suf *= (1 - ps[i]); sum += 1 - suf; }
-      est = known + sum;
+function svRemaining() {
+  const loc = svLocatedCounts();
+  return svPieces.map(p => { const nm = svNorm(p.w, p.h); return { w: nm[0], h: nm[1], rem: p.count - (loc[nm[0] + "x" + nm[1]] || 0) }; }).filter(t => t.rem > 0);
+}
+function svEngineCells() {
+  return svCells.map(c => c.s === 2 ? { type: c.type, id: c.id, dug: !!c.dug } : c.s);
+}
+/* ---------- placements ---------- */
+function svBuildPlacements(N, blocked, w, h) {
+  const out = [];
+  const orients = (w === h) ? [[w, h]] : [[w, h], [h, w]];
+  for (const [pw, ph] of orients) {
+    for (let r = 0; r + ph <= N; r++) {
+      for (let c = 0; c + pw <= N; c++) {
+        const cells = [];
+        let ok = true;
+        for (let dr = 0; dr < ph && ok; dr++)
+          for (let dc = 0; dc < pw; dc++) {
+            const idx = (r + dr) * N + (c + dc);
+            if (blocked[idx]) { ok = false; break; }
+            cells.push(idx);
+          }
+        if (ok) out.push(cells);
+      }
     }
   }
-  const estB = svBombOn ? Math.max(0, est - Math.max(0, parseInt(svBombs) || 0)) : est;
-  svResult = { counts, total: p1.solutions, capped: p1.capped, est: estB, estRaw: est };
+  return out;
 }
+/* ---------- exact probabilities via profile DP ----------
+   Row-by-row counting: the state is (row, profile, remaining counts), where
+   profile[c] says how many rows column c is already occupied by a rectangle
+   started above. Pass 1 memoises completions B(s); pass 2 walks forward with
+   reach counts F(s) and adds F(s) * B(s') to every cell a row-fill occupies. */
+const SV_DP_BUDGET = 1500000;
+function svDpSolve(N, blocked, types) {
+  const M = N * N, T = types.length;
+  if (T === 0) return { cover: new Float64Array(M), total: 1 };
+  const oris = types.map(t => (t.w === t.h) ? [[t.w, t.h]] : [[t.w, t.h], [t.h, t.w]]);
+  let Hmax = 1;
+  for (const t of types) Hmax = Math.max(Hmax, t.w, t.h);
+  const radix = types.map(t => t.rem + 1);
+  let countSpace = 1; for (const r of radix) countSpace *= r;
+  const profSpace = Math.pow(Hmax, N);
+  const encP = P => { let k = 0; for (let c = N - 1; c >= 0; c--) k = k * Hmax + P[c]; return k; };
+  const encC = C => { let k = 0; for (let i = T - 1; i >= 0; i--) k = k * radix[i] + C[i]; return k; };
+  const keyOf = (r, P, C) => (r * profSpace + encP(P)) * countSpace + encC(C);
+  function fillRow(r, P, C, cb) {
+    const P2 = new Array(N).fill(0);
+    const claimed = new Uint8Array(N);
+    const C2 = C.slice();
+    (function col(c, mask) {
+      if (c === N) { cb(P2.slice(), C2.slice(), mask); return; }
+      if (claimed[c]) { col(c + 1, mask); return; }
+      if (P[c] > 0) { P2[c] = P[c] - 1; col(c + 1, mask | (1 << c)); return; }
+      if (blocked[r * N + c]) { P2[c] = 0; col(c + 1, mask); return; }
+      P2[c] = 0; col(c + 1, mask);
+      for (let t = 0; t < T; t++) {
+        if (C2[t] <= 0) continue;
+        for (const [pw, ph] of oris[t]) {
+          if (c + pw > N || r + ph > N) continue;
+          let ok = true;
+          for (let dc = 0; dc < pw && ok; dc++) {
+            const cc = c + dc;
+            if (P[cc] > 0 || claimed[cc] || blocked[r * N + cc]) { ok = false; break; }
+            for (let dr = 1; dr < ph; dr++) if (blocked[(r + dr) * N + cc]) { ok = false; break; }
+          }
+          if (!ok) continue;
+          for (let dc = 0; dc < pw; dc++) { claimed[c + dc] = 1; P2[c + dc] = ph - 1; }
+          C2[t]--;
+          let m2 = mask; for (let dc = 0; dc < pw; dc++) m2 |= (1 << (c + dc));
+          col(c + 1, m2);
+          C2[t]++;
+          for (let dc = 0; dc < pw; dc++) { claimed[c + dc] = 0; P2[c + dc] = 0; }
+        }
+      }
+    })(0, 0);
+  }
+  const memo = new Map(), transCache = new Map();
+  let aborted = false;
+  const t0 = Date.now();
+  function transitions(r, P, C) {
+    const k = keyOf(r, P, C);
+    let tr = transCache.get(k);
+    if (!tr) { tr = []; fillRow(r, P, C, (P2, C2, mask) => { tr.push([P2, C2, mask]); }); transCache.set(k, tr); }
+    return tr;
+  }
+  function B(r, P, C) {
+    if (r === N) return C.every(v => v === 0) ? 1 : 0;
+    const k = keyOf(r, P, C);
+    const hit = memo.get(k);
+    if (hit !== undefined) return hit;
+    if (memo.size > SV_DP_BUDGET) { aborted = true; return 0; }
+    if ((memo.size & 8191) === 0 && Date.now() - t0 > 2500) { aborted = true; return 0; }
+    let sum = 0;
+    for (const tr of transitions(r, P, C)) sum += B(r + 1, tr[0], tr[1]);
+    if (!aborted) memo.set(k, sum);
+    return sum;
+  }
+  const P0 = new Array(N).fill(0), C0 = types.map(t => t.rem);
+  const total = B(0, P0, C0);
+  if (aborted) return null;
+  const cover = new Float64Array(M);
+  let F = new Map();
+  F.set(keyOf(0, P0, C0), { P: P0, C: C0, n: 1 });
+  for (let r = 0; r < N; r++) {
+    const F2 = new Map();
+    for (const s of F.values()) {
+      for (const tr of transitions(r, s.P, s.C)) {
+        const b = B(r + 1, tr[0], tr[1]);
+        if (b > 0 && tr[2]) {
+          const add = s.n * b;
+          for (let c = 0; c < N; c++) if (tr[2] & (1 << c)) cover[r * N + c] += add;
+        }
+        const k2 = keyOf(r + 1, tr[0], tr[1]);
+        const e = F2.get(k2);
+        if (e) e.n += s.n; else F2.set(k2, { P: tr[0], C: tr[1], n: s.n });
+      }
+    }
+    F = F2;
+  }
+  return { cover, total };
+}
+/* ---------- exact DFS enumeration (fallback) ---------- */
+const SV_LEAF_BUDGET = 400000, SV_NODE_BUDGET = 6000000;
+function svTryExact(N, blocked, types) {
+  const M = N * N;
+  const cover = new Float64Array(M);
+  const placements = types.map(t => svBuildPlacements(N, blocked, t.w, t.h));
+  const expanded = [];
+  types.forEach((t, ti) => { for (let k = 0; k < t.rem; k++) expanded.push(ti); });
+  const occ = new Uint8Array(M), stack = [];
+  let total = 0, nodes = 0, aborted = false;
+  (function dfs(i, start) {
+    if (aborted) return;
+    if (++nodes > SV_NODE_BUDGET) { aborted = true; return; }
+    if (i === expanded.length) {
+      total++;
+      if (total > SV_LEAF_BUDGET) { aborted = true; return; }
+      for (const c of stack) cover[c]++;
+      return;
+    }
+    const ti = expanded[i], pls = placements[ti];
+    const from = (i > 0 && expanded[i - 1] === ti) ? start + 1 : 0;
+    for (let j = from; j < pls.length && !aborted; j++) {
+      const cells = pls[j];
+      let clash = false;
+      for (const c of cells) if (occ[c]) { clash = true; break; }
+      if (clash) continue;
+      for (const c of cells) { occ[c] = 1; stack.push(c); }
+      dfs(i + 1, j);
+      for (const c of cells) { occ[c] = 0; stack.pop(); }
+    }
+  })(0, -1);
+  if (aborted) return null;
+  return { cover, total };
+}
+/* ---------- Monte-Carlo probabilities (last fallback; approximate) ---------- */
+const SV_MC_SAMPLES = 40000, SV_MC_TIME = 300;
+function svMonteCarlo(N, blocked, types) {
+  const M = N * N;
+  const cover = new Float64Array(M);
+  const placements = types.map(t => svBuildPlacements(N, blocked, t.w, t.h));
+  const expanded = [];
+  types.forEach((t, ti) => { for (let k = 0; k < t.rem; k++) expanded.push(ti); });
+  const occ = new Uint8Array(M);
+  let success = 0, tried = 0;
+  const t0 = Date.now();
+  while (tried < SV_MC_SAMPLES) {
+    tried++;
+    const order = expanded.slice();
+    for (let i = order.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; const tmp = order[i]; order[i] = order[j]; order[j] = tmp; }
+    occ.fill(0);
+    const placedCells = [];
+    let ok = true;
+    for (const ti of order) {
+      const valid = [];
+      for (const cells of placements[ti]) {
+        let clash = false;
+        for (const c of cells) if (occ[c]) { clash = true; break; }
+        if (!clash) valid.push(cells);
+      }
+      if (!valid.length) { ok = false; break; }
+      const cells = valid[(Math.random() * valid.length) | 0];
+      for (const c of cells) { occ[c] = 1; placedCells.push(c); }
+    }
+    if (ok) { success++; for (const c of placedCells) cover[c]++; }
+    if ((tried & 1023) === 0 && Date.now() - t0 > SV_MC_TIME) break;
+  }
+  return { cover, total: success, samples: tried };
+}
+function svSolveBoard(N, cells, pieces, useDP) {
+  const M = N * N;
+  const blocked = new Uint8Array(M);
+  cells.forEach((c, i) => { if (c !== 0) blocked[i] = 1; });
+  const locIds = {}, locCount = {};
+  cells.forEach(c => { if (typeof c === "object" && c.type) locIds[c.type + "#" + c.id] = c.type; });
+  Object.values(locIds).forEach(tp => { locCount[tp] = (locCount[tp] || 0) + 1; });
+  const types = [];
+  pieces.forEach(p => {
+    const nm = svNorm(p.w, p.h);
+    const rem = p.count - (locCount[nm[0] + "x" + nm[1]] || 0);
+    if (rem > 0) types.push({ w: nm[0], h: nm[1], rem });
+  });
+  const cover = new Float64Array(M);
+  if (types.length === 0) return { cover, total: 1, mode: "exact", ok: true };
+  const placements = types.map(t => svBuildPlacements(N, blocked, t.w, t.h));
+  if (placements.some(pl => pl.length === 0)) return { cover, total: 0, mode: "exact", ok: false };
+  let dpAborted = false;
+  if (useDP && N <= 8) {
+    const dp = svDpSolve(N, blocked, types);
+    if (dp) return { cover: dp.cover, total: dp.total, mode: "dp", ok: dp.total > 0 };
+    dpAborted = true;   /* DP bailed on a dense board: DFS would burn its whole budget too */
+  }
+  if (!dpAborted) {
+    const ex = svTryExact(N, blocked, types);
+    if (ex) return { cover: ex.cover, total: ex.total, mode: "exact", ok: ex.total > 0 };
+  }
+  const mc = svMonteCarlo(N, blocked, types);
+  return { cover: mc.cover, total: mc.total, mode: "mc", samples: mc.samples, ok: mc.total > 0 };
+}
+/* ---------- pickaxe estimator (Monte-Carlo greedy simulation) ---------- */
+const SV_BOMB_DIST = [[0, 4000], [1, 3500], [2, 1600], [3, 800], [4, 100]];
+const SV_BOMB_W0 = { "6:1": 2000, "7:1": 2000, "8:1": 5000 };
+const SV_EST_TRIALS = 600, SV_EST_TIME = 1500;
+function svSampleLayout(N, baseKnown, types, placeByType) {
+  const M = N * N;
+  const occ = baseKnown.slice();
+  const owner = new Int32Array(M).fill(-1);
+  const insts = [];
+  types.forEach((t, ti) => { for (let k = 0; k < t.rem; k++) insts.push(ti); });
+  for (let i = insts.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; const tmp = insts[i]; insts[i] = insts[j]; insts[j] = tmp; }
+  const treasures = [];
+  for (const ti of insts) {
+    const valid = [];
+    for (const cells of placeByType[ti]) {
+      let ok = true;
+      for (const c of cells) if (occ[c]) { ok = false; break; }
+      if (ok) valid.push(cells);
+    }
+    if (!valid.length) return null;
+    const cells = valid[(Math.random() * valid.length) | 0];
+    const id = treasures.length;
+    for (const c of cells) { occ[c] = 1; owner[c] = id; }
+    treasures.push({ ti, cells });
+  }
+  return { owner, treasures };
+}
+function svGreedyScore(M, known, types, placeByType, rem, score) {
+  score.fill(0);
+  for (let ti = 0; ti < types.length; ti++) {
+    if (rem[ti] === 0) continue;
+    const wt = rem[ti];
+    for (const cells of placeByType[ti]) {
+      let ok = true;
+      for (const c of cells) if (known[c]) { ok = false; break; }
+      if (!ok) continue;
+      for (const c of cells) score[c] += wt;
+    }
+  }
+}
+function svSimGreedy(N, M, baseKnown, types, placeByType, layout, score) {
+  const known = baseKnown.slice();
+  const rem = types.map(t => t.rem);
+  let toFind = layout.treasures.length, empties = 0;
+  while (toFind > 0) {
+    svGreedyScore(M, known, types, placeByType, rem, score);
+    let best = -1, bestS = -1;
+    for (let i = 0; i < M; i++) if (!known[i] && score[i] > bestS) { bestS = score[i]; best = i; }
+    if (best < 0) break;
+    const o = layout.owner[best];
+    if (o < 0) { known[best] = 1; empties++; }
+    else {
+      const tr = layout.treasures[o];
+      for (const c of tr.cells) known[c] = 1;
+      rem[tr.ti]--; toFind--;
+    }
+  }
+  return empties;
+}
+function svSimBomb(N, M, baseKnown, opened0, preBuried, types, placeByType, layout, score, bombDist, bombTotal) {
+  const owner = layout.owner, treasures = layout.treasures;
+  const opened = opened0.slice(), blocked = baseKnown.slice();
+  const rem = types.map(t => t.rem);
+  const located = new Uint8Array(treasures.length);
+  let toLocate = treasures.length, unopened = 0, paid = 0;
+  for (let i = 0; i < M; i++) if (!opened[i] && (preBuried[i] || owner[i] >= 0)) unopened++;
+  function rollBomb() {
+    let r = (Math.random() * bombTotal) | 0, a = 0;
+    for (const wk of bombDist) { a += wk[1]; if (r < a) return wk[0]; }
+    return 0;
+  }
+  function open(cell) {
+    if (opened[cell]) return;
+    opened[cell] = 1; blocked[cell] = 1;
+    if (preBuried[cell]) { unopened--; return; }
+    const o = owner[cell];
+    if (o >= 0) {
+      unopened--;
+      if (!located[o]) {
+        located[o] = 1; toLocate--; rem[treasures[o].ti]--;
+        for (const c of treasures[o].cells) blocked[c] = 1;
+      }
+    }
+  }
+  function bomb() {
+    let k = rollBomb();
+    while (k-- > 0) {
+      const bag = [];
+      for (let i = 0; i < M; i++) if (!opened[i]) bag.push(i);
+      if (!bag.length) return;
+      open(bag[(Math.random() * bag.length) | 0]);
+    }
+  }
+  while (unopened > 0) {
+    let target = -1;
+    if (toLocate > 0) {
+      svGreedyScore(M, blocked, types, placeByType, rem, score);
+      let bestS = -1;
+      for (let i = 0; i < M; i++) if (!blocked[i] && score[i] > bestS) { bestS = score[i]; target = i; }
+    } else {
+      for (let i = 0; i < M; i++) if (!opened[i] && (preBuried[i] || owner[i] >= 0)) { target = i; break; }
+    }
+    if (target < 0) break;
+    const wasEmpty = owner[target] < 0 && !preBuried[target];
+    paid++; open(target);
+    if (wasEmpty) bomb();
+  }
+  return paid;
+}
+function svEstimateBoard(N, cells, pieces, opts) {
+  const M = N * N;
+  const baseKnown = new Uint8Array(M), opened0 = new Uint8Array(M), preBuried = new Uint8Array(M);
+  let buriedCount = 0;
+  cells.forEach((c, i) => {
+    if (typeof c === "object") {
+      baseKnown[i] = 1;
+      if (c.dug) opened0[i] = 1; else { preBuried[i] = 1; buriedCount++; }
+    } else if (c === 1) { baseKnown[i] = 1; opened0[i] = 1; }
+  });
+  const locIds = {}, locCount = {};
+  cells.forEach(c => { if (typeof c === "object" && c.type) locIds[c.type + "#" + c.id] = c.type; });
+  Object.values(locIds).forEach(tp => { locCount[tp] = (locCount[tp] || 0) + 1; });
+  const types = [];
+  pieces.forEach(p => {
+    const nm = svNorm(p.w, p.h);
+    const rem = p.count - (locCount[nm[0] + "x" + nm[1]] || 0);
+    if (rem > 0) types.push({ w: nm[0], h: nm[1], rem });
+  });
+  const numUnlocated = types.reduce((a, t) => a + t.rem, 0);
+  const unlocatedArea = types.reduce((a, t) => a + t.rem * t.w * t.h, 0);
+  if (numUnlocated === 0 && buriedCount === 0) return { done: true };
+  if (numUnlocated === 0) return { mean: buriedCount, p10: buriedCount, p90: buriedCount, trials: 0, deterministic: true };
+  const placeByType = types.map(t => svBuildPlacements(N, baseKnown, t.w, t.h));
+  if (placeByType.some(pl => pl.length === 0)) return { impossible: true };
+  let bombDist = SV_BOMB_DIST, bombTotal = 10000;
+  if (opts && opts.bomb) {
+    const w0 = (opts.stage != null && opts.setIdx != null) ? SV_BOMB_W0[opts.stage + ":" + opts.setIdx] : undefined;
+    bombDist = (w0 === undefined) ? SV_BOMB_DIST : [[0, w0]].concat(SV_BOMB_DIST.slice(1));
+    bombTotal = bombDist.reduce((a, wk) => a + wk[1], 0);
+  }
+  const score = new Float64Array(M), results = [];
+  let rejected = 0;
+  const t0 = Date.now();
+  for (let trial = 0; trial < SV_EST_TRIALS; trial++) {
+    const layout = svSampleLayout(N, baseKnown, types, placeByType);
+    if (!layout) { rejected++; if (rejected > SV_EST_TRIALS * 4) break; trial--; continue; }
+    if (opts && opts.bomb) results.push(svSimBomb(N, M, baseKnown, opened0, preBuried, types, placeByType, layout, score, bombDist, bombTotal));
+    else results.push(svSimGreedy(N, M, baseKnown, types, placeByType, layout, score) + unlocatedArea + buriedCount);
+    if ((trial & 15) === 0 && Date.now() - t0 > SV_EST_TIME) break;
+  }
+  if (!results.length) return { impossible: true };
+  results.sort((a, b) => a - b);
+  const n = results.length;
+  const mean = results.reduce((a, b) => a + b, 0) / n;
+  const pct = q => results[Math.min(n - 1, Math.max(0, Math.round(q * (n - 1))))];
+  return { mean, p10: pct(0.10), p90: pct(0.90), trials: n, bomb: !!(opts && opts.bomb) };
+}
+/* ---------- heat colour (solid per-cell hsl; ink by relative luminance) ---------- */
+function svHeat(p) { return "hsl(" + Math.round(240 * (1 - p)) + " 70% " + Math.round(38 + 14 * p) + "%)"; }
+function svHeatInk(p) {
+  const h = 240 * (1 - p), s = 0.70, l = (38 + 14 * p) / 100;
+  const a = s * Math.min(l, 1 - l);
+  const chan = n => { const k = (n + h / 30) % 12; return l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)); };
+  const lin = c => (c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4));
+  const lum = 0.2126 * lin(chan(0)) + 0.7152 * lin(chan(8)) + 0.0722 * lin(chan(4));
+  return lum > 0.179 ? "#000" : "#fff";
+}
+function svPct(p) { return (p * 100).toFixed(p >= 0.995 ? 0 : (p < 0.1 ? 1 : 0)) + "%"; }
+/* ---------- persistence ---------- */
+const SV_SAVE_KEY = "ms-solver-v3";
+function svSave() {
+  try { localStorage.setItem(SV_SAVE_KEY, JSON.stringify({ v: 3, N: svN, pick: svPick, stage: svStage, setIdx: svSetIdx, bomb: svBombOn, dp: svDPOn, pieces: svPieces, cells: svCells, seq: svItemSeq })); } catch (e) {}
+}
+function svRestore() {
+  try {
+    const b = JSON.parse(localStorage.getItem(SV_SAVE_KEY) || "null");
+    if (!b || b.v !== 3) return false;
+    if (!(b.N >= 2 && b.N <= 12) || !Array.isArray(b.cells) || b.cells.length !== b.N * b.N || !Array.isArray(b.pieces)) return false;
+    svN = b.N;
+    svPick = Math.max(1, Math.min(999, b.pick || 15));
+    svStage = (b.stage === "" || SV_STAGES.some(s => s.n === b.stage)) ? b.stage : "";
+    svSetIdx = b.setIdx | 0;
+    svBombOn = !!b.bomb; svDPOn = b.dp !== false;
+    svPieces = b.pieces.filter(p => p && p.w >= 1 && p.h >= 1 && p.count >= 0).map(p => ({ w: p.w | 0, h: p.h | 0, count: p.count | 0 }));
+    svCells = b.cells.map(c => (c && c.s === 2) ? { s: 2, id: c.id | 0, type: String(c.type || ""), dug: !!c.dug } : (c && c.s === 1) ? { s: 1 } : { s: 0 });
+    svItemSeq = Math.max(1, (b.seq | 0) || 1);
+    svCells.forEach(c => { if (c.s === 2) svItemSeq = Math.max(svItemSeq, (c.id | 0) + 1); });
+    return true;
+  } catch (e) { return false; }
+}
+/* ---------- setup ---------- */
+function svLoadStageSet() {
+  const stg = SV_STAGES.find(s => s.n === svStage);
+  if (!stg) return;
+  svN = stg.grid;
+  svPick = stg.pick;
+  svPieces = stg.sets[Math.min(svSetIdx, stg.sets.length - 1)].map(x => ({ w: x[0], h: x[1], count: x[2] }));
+  svCells = svBlankCells();
+  svPop = null;
+}
+function svMarkCustom() { svStage = ""; svSetIdx = 0; }
 function renderSolverControls() {
   const t = I18N[lang];
   const ctrl = $("sv-ctrl"); if (!ctrl) return;
-  ctrl.innerHTML = '<label for="sv-size">' + t.svSize + '</label><select id="sv-size">' + [4, 5, 6, 7, 8].map(n => '<option value="' + n + '"' + (n === svSize ? " selected" : "") + '>' + n + ' × ' + n + '</option>').join("") + '</select>'
-    + '<label for="sv-preset">' + t.svPreset + '</label><select id="sv-preset"><option value=""' + (svPresetId === "" ? " selected" : "") + '>' + t.svPresetCustom + '</option>' + Object.keys(SV_PRESETS).map(k => '<option value="' + k + '"' + (k === svPresetId ? " selected" : "") + '>' + SV_PRESETS[k].size + ' × ' + SV_PRESETS[k].size + '</option>').join("") + '</select>'
-    + '<label><input type="checkbox" id="sv-bomb-on"' + (svBombOn ? " checked" : "") + '> ' + itemIconImg("bomb") + t.svBomb + '</label><input type="number" class="sv-bombs" id="sv-bombs" min="0" max="99" step="1" inputmode="numeric" value="' + svBombs + '"' + (svBombOn ? "" : " disabled") + ' aria-label="' + t.svBombCount + '">';
-  $("sv-treasure").innerHTML = svTreasures.map((x, i) => '<span class="sv-trow"><span>' + t.svLen("") + '</span><input type="number" id="sv-ts' + i + '" min="1" max="8" step="1" inputmode="numeric" value="' + x.size + '"><span>' + t.svCount + '</span><input type="number" id="sv-tc' + i + '" min="0" max="20" step="1" inputmode="numeric" value="' + x.count + '"><button type="button" data-svdel="' + i + '" aria-label="remove">✕</button></span>').join("")
+  let html = '<label for="sv-stage">' + t.svStage + '</label><select id="sv-stage">'
+    + '<option value=""' + (svStage === "" ? " selected" : "") + '>' + t.svCustom + '</option>'
+    + SV_STAGES.map(s => '<option value="' + s.n + '"' + (svStage === s.n ? " selected" : "") + '>' + t.svStageN(s.n) + '</option>').join("") + '</select>';
+  const stg = SV_STAGES.find(s => s.n === svStage);
+  if (stg && stg.sets.length > 1) {
+    html += '<label for="sv-set">' + t.svSet + '</label><select id="sv-set">'
+      + stg.sets.map((set, i) => '<option value="' + i + '"' + (i === svSetIdx ? " selected" : "") + '>' + svDimsLabel(set.map(x => ({ w: x[0], h: x[1], count: x[2] }))) + '</option>').join("") + '</select>';
+  }
+  html += '<label for="sv-size">' + t.svSize + '</label><select id="sv-size">' + [4, 5, 6, 7, 8].map(n => '<option value="' + n + '"' + (n === svN ? " selected" : "") + '>' + n + ' × ' + n + '</option>').join("") + '</select>'
+    + '<label for="sv-pick">' + itemIconImg("pickaxe") + t.svPick + '</label><input type="number" id="sv-pick" min="1" max="999" step="1" inputmode="numeric" value="' + svPick + '">'
+    + '<label><input type="checkbox" id="sv-dp-on"' + (svDPOn ? " checked" : "") + '> ' + t.svDP + '</label>'
+    + '<label><input type="checkbox" id="sv-bomb-on"' + (svBombOn ? " checked" : "") + '> ' + itemIconImg("bomb") + t.svBomb + '</label>';
+  ctrl.innerHTML = html;
+  $("sv-treasure").innerHTML = svPieces.map((p, i) => '<span class="sv-trow"><input type="number" id="sv-pw' + i + '" min="1" max="8" step="1" inputmode="numeric" value="' + p.w + '" aria-label="width"><span>×</span><input type="number" id="sv-ph' + i + '" min="1" max="8" step="1" inputmode="numeric" value="' + p.h + '" aria-label="height"><span>' + t.svCount + '</span><input type="number" id="sv-pc' + i + '" min="0" max="20" step="1" inputmode="numeric" value="' + p.count + '"><button type="button" data-svdel="' + i + '" aria-label="remove">✕</button></span>').join("")
     + '<button type="button" class="sv-add" id="sv-add">' + t.svAdd + '</button>'
-    + '<span class="sv-quick"><span>' + t.svQuick + '</span>' + [1, 2, 3, 4, 5].map(s => '<button type="button" data-svquick="' + s + '" aria-label="' + t.svQuick + ' +' + s + '">+' + s + '</button>').join("") + '</span>';
-  $("sv-legend").innerHTML = '<span><span class="sw"></span>' + t.svLegendUnknown + '</span><span><span class="sw sw-e"></span>' + t.svLegendEmpty + '</span><span><span class="sw sw-h"></span>' + t.svLegendHit + '</span><span><span class="sw sw-d"></span>' + t.svLegendDug + '</span><span><span class="sw sw-b"></span>' + t.svLegendBest + '</span>';
+    + '<span class="sv-quick"><span>' + t.svQuickAdd + '</span>' + SV_DIMS.map(d => '<button type="button" data-svqa="' + d[0] + 'x' + d[1] + '">' + d[0] + '×' + d[1] + '</button>').join("") + '</span>';
+  const scale = [0, 0.2, 0.4, 0.6, 0.8, 1].map(p => '<i style="background:' + svHeat(p) + '"></i>').join("");
+  $("sv-legend").innerHTML = '<span class="sv-scale">0% ' + scale + ' 100%</span>'
+    + '<span><span class="sw sw-e"></span>' + t.svLegendEmpty + '</span><span><span class="sw sw-h"></span>' + t.svLegendHit + '</span><span><span class="sw sw-d"></span>' + t.svLegendDug + '</span><span>' + t.svLegendBest + '</span>'
+    + '<span>' + t.svHint + '</span>';
   $("sv-actions").innerHTML = '<button type="button" id="sv-reset">' + t.svReset + '</button>';
 }
+/* ---------- board ---------- */
+function svCompute() {
+  const ec = svEngineCells();
+  svResult = svSolveBoard(svN, ec, svPieces, svDPOn);
+  svEst = svPieces.some(p => p.count > 0)
+    ? svEstimateBoard(svN, ec, svPieces, { bomb: svBombOn, stage: svStage === "" ? null : svStage, setIdx: svSetIdx })
+    : null;
+}
 function renderSolverBoard() {
-  const t = I18N[lang];
   const g = $("sv-grid"); if (!g) return;
-  svSolve();
-  const res = svResult;
-  g.style.gridTemplateColumns = "repeat(" + svSize + ", 1fr)";
+  svCompute();
+  const res = svResult, N = svN;
+  const hasPieces = svPieces.some(p => p.count > 0);
+  g.style.gridTemplateColumns = "repeat(" + N + ", 1fr)";
   let bestP = 0;
-  if (res.total > 0) for (let i = 0; i < svCells.length; i++) if (svCells[i] === 0) { const p = res.counts[i] / res.total; if (p > bestP) bestP = p; }
-  g.innerHTML = svCells.map((s, i) => {
-    let cls = "sv-cell", txt = "";
-    if (s === 1) { cls += " st-empty"; txt = "✕"; }
-    else if (s === 2) { cls += " st-hit"; txt = "◆"; }
-    else if (s === 3) { cls += " st-dug"; txt = "✓"; }
-    else if (res.total > 0) { const p = res.counts[i] / res.total; if (bestP > 0 && Math.abs(p - bestP) < 1e-9) { cls += " best"; txt = '<span class="sv-star">★</span><span class="sv-pct">' + Math.round(p * 100) + '%</span>'; } else txt = '<span class="sv-pct">' + Math.round(p * 100) + '%</span>'; }
-    return '<button type="button" class="' + cls + '" data-svcell="' + i + '" aria-label="cell ' + (i + 1) + '">' + txt + '</button>';
-  }).join("");
-  const el = $("sv-result");
-  let rows = "";
-  if (svTreasureCells() <= 0) rows = '<div class="toolmsg">' + t.svNoTreasure + '</div>';
-  else if (res.total === 0) rows = '<div class="toolmsg">' + t.svConflict + '</div>';
-  else {
-    const dugCount = svCells.reduce((s, v) => s + (v === 3 ? 1 : 0), 0);
-    if (dugCount >= svTreasureCells()) rows = '<div class="toolmsg">' + t.svDone + '</div>';
+  if (res.ok && res.total > 0) for (let i = 0; i < svCells.length; i++) if (svCells[i].s === 0) { const p = res.cover[i] / res.total; if (p > bestP) bestP = p; }
+  g.innerHTML = svCells.map((c, i) => {
+    let cls = "sv-cell", txt = "", style = "";
+    if (c.s === 1) { cls += " st-empty"; txt = "✕"; }
+    else if (c.s === 2) { cls += c.dug ? " st-dug" : " st-hit"; txt = (c.dug ? "✓" : itemIconImg("pickaxe")) + '<span class="sv-sub">' + String(c.type).replace("x", "×") + '</span>'; }
+    else if (!hasPieces) { txt = ""; }
+    else if (!res.ok) { txt = "?"; style = ' style="background:#3a3030;color:#fff"'; }
     else {
-      if (bestP > 0) rows = '<div class="tr-row big"><span>' + t.svBest(Math.round(bestP * 100)) + '</span></div>';
-      const bombs = Math.max(0, parseInt(svBombs) || 0);
-      rows += '<div class="tr-row"><span>' + itemIconImg("pickaxe") + ((svBombOn && bombs > 0) ? t.svRemainB(Math.round(res.est), bombs) : t.svRemain(Math.round(res.est))) + '</span></div>';
+      const p = res.cover[i] / res.total;
+      style = ' style="background:' + svHeat(p) + ";color:" + svHeatInk(p) + '"';
+      if (bestP > 0 && p >= bestP - 1e-6) { cls += " best"; txt = '<span class="sv-star" style="color:inherit">★</span><span class="sv-pct">' + svPct(p) + '</span>'; }
+      else txt = '<span class="sv-pct">' + svPct(p) + '</span>';
     }
-    rows += '<div class="tr-row"><span>' + t.svCombos(res.total) + '</span></div>';
-    if (res.capped) rows += '<div class="toolmsg">' + t.svCap + '</div>';
+    return '<button type="button" class="' + cls + '" data-svcell="' + i + '"' + style + ' aria-label="cell ' + (i + 1) + '">' + txt + '</button>';
+  }).join("");
+  renderSvResult();
+  renderSvPop();
+  svSave();
+}
+function renderSvResult() {
+  const t = I18N[lang];
+  const el = $("sv-result"); if (!el) return;
+  let rows = "";
+  const hasPieces = svPieces.some(p => p.count > 0);
+  if (!hasPieces) rows = '<div class="toolmsg">' + t.svNoTreasure + '</div>';
+  else if (!svResult.ok) rows = '<div class="toolmsg">' + t.svConflict + '</div>';
+  else {
+    const rem = svRemaining();
+    const list = rem.length ? rem.map(x => x.w + "×" + x.h + (x.rem > 1 ? " (×" + x.rem + ")" : "")).join(", ") : t.svNone;
+    rows = '<div class="tr-row"><span>' + t.svRemaining(list) + '</span></div>'
+      + '<div class="tr-row"><span>' + (svResult.mode === "mc" ? t.svEstimated(svResult.samples) : t.svExact(svResult.total, svResult.mode === "dp")) + '</span></div>';
+    const est = svEst;
+    if (est) {
+      if (est.done) rows += '<div class="toolmsg">' + t.svDone + '</div>';
+      else if (est.impossible) rows += '<div class="toolmsg">' + t.svConflict + '</div>';
+      else {
+        rows += '<div class="tr-row big"><span>' + itemIconImg("pickaxe") + t.svEstHead(Math.round(est.mean * svPick).toLocaleString("en-US"), Math.round(est.mean).toLocaleString("en-US")) + '</span></div>';
+        if (est.deterministic) rows += '<div class="tr-row"><span>' + t.svEstDet + '</span></div>';
+        else rows += '<div class="tr-row"><span>' + t.svEstRange(Math.round(est.p10 * svPick).toLocaleString("en-US"), Math.round(est.p90 * svPick).toLocaleString("en-US")) + '</span></div>';
+        rows += '<div class="toolmsg">' + (svBombOn ? t.svEstBomb : t.svEstNoBomb) + '</div>';
+      }
+    }
   }
   el.innerHTML = '<div class="toolres">' + rows + '</div>';
 }
-function renderSolver() { renderSolverControls(); renderSolverBoard(); }
+/* ---------- placement popover ---------- */
+function svPlacementsFor(key) {
+  const parts = key.split("x");
+  const blocked = new Uint8Array(svN * svN);
+  svCells.forEach((c, i) => { if (c.s !== 0) blocked[i] = 1; });
+  return svBuildPlacements(svN, blocked, Number(parts[0]), Number(parts[1]));
+}
+function svTouchUI() {
+  try { return !!(window.matchMedia && window.matchMedia("(hover: none)").matches); } catch (e) { return false; }
+}
+function svHighlight(pl) {
+  svClearHl();
+  if (!pl) return;
+  const g = $("sv-grid"); if (!g) return;
+  pl.forEach(idx => { const el = g.children[idx]; if (el) el.classList.add("sv-hl"); });
+}
+function svClearHl() {
+  const g = $("sv-grid"); if (!g) return;
+  g.querySelectorAll(".sv-hl").forEach(el => el.classList.remove("sv-hl"));
+}
+function svMiniDiagram(pl, clicked) {
+  const inPl = new Set(pl);
+  let cellsHtml = "";
+  for (let j = 0; j < svN * svN; j++) {
+    let cls = "";
+    if (j === clicked) cls = "c";
+    else if (inPl.has(j)) cls = "f";
+    else if (svCells[j].s !== 0) cls = "k";
+    cellsHtml += '<i class="' + cls + '"></i>';
+  }
+  return '<span class="sv-mini" style="grid-template-columns:repeat(' + svN + ', 1fr)">' + cellsHtml + '</span>';
+}
+function renderSvPop() {
+  const t = I18N[lang];
+  const pop = $("sv-pop"); if (!pop) return;
+  if (!svPop) { pop.hidden = true; pop.innerHTML = ""; return; }
+  pop.hidden = false;
+  const i = svPop.i, c = svCells[i];
+  let title = "", body = "";
+  if (svPop.phase === "choose") {
+    title = t.svDigTitle;
+    const rem = svRemaining();
+    body = '<div class="sv-popbtns"><button type="button" data-svpop="empty">' + t.svEmptyBtn + '</button>'
+      + rem.map(x => { const key = x.w + "x" + x.h; return '<button type="button" data-svpopsize="' + key + '">' + t.svSizeBtn(x.w + "×" + x.h, x.rem) + '</button>'; }).join("") + '</div>'
+      + (rem.length ? "" : '<div class="toolmsg">' + t.svAllFound + '</div>');
+  } else if (svPop.phase === "place") {
+    title = t.svPlaceCand;
+    body = '<div class="sv-cands">' + svPop.cands.map((pl, ci) => '<button type="button" class="sv-cand' + (svPop.sel === ci ? " sel" : "") + '" data-svcand="' + ci + '" aria-label="placement ' + (ci + 1) + '">' + svMiniDiagram(pl, i) + '</button>').join("") + '</div>'
+      + (svTouchUI() && svPop.sel != null ? '<div class="sv-popbtns" style="margin-top:10px"><button type="button" class="primary" data-svpop="commit">' + t.svPlaceIt + '</button></div>' : "");
+  } else if (svPop.phase === "item") {
+    title = String(c.type).replace("x", "×");
+    body = '<div class="sv-popbtns"><button type="button" data-svpop="toggledug">' + (c.dug ? t.svBuriedBtn : t.svDugBtn) + '</button><button type="button" data-svpop="remove">' + t.svRemoveBtn + '</button></div>';
+  } else {
+    title = t.svLegendEmpty;
+    body = '<div class="sv-popbtns"><button type="button" data-svpop="back">' + t.svBackBtn + '</button></div>';
+  }
+  pop.innerHTML = '<div class="sv-pop-ttl"><span>' + title + '</span><button type="button" data-svpop="close" aria-label="' + t.svClose + '">✕</button></div>' + body;
+}
+function svCommitPlacement(pl) {
+  const id = svItemSeq++;
+  const type = svPop.key, clicked = svPop.i;
+  pl.forEach(idx => { svCells[idx] = { s: 2, id, type, dug: idx === clicked }; });
+  svPop = null;
+  svClearHl();
+  renderSolverBoard();
+}
+function renderSolver() {
+  if (!svInitDone) { svInitDone = true; if (!svRestore()) svLoadStageSet(); }
+  renderSolverControls();
+  renderSolverBoard();
+}
+
 
 /* Evolution roadmap: staged progression from a community priority guide (not a tier list). Checks persist on-device. */
 let rmChecks = [];
@@ -2481,15 +3079,16 @@ $("acc-tools").addEventListener("input", e => { const id = e.target.id; if (!id)
   else if (id === "art-mult") { artMult = e.target.value; updateArt(); }
   else if (id === "art-stages") { artStages = e.target.value; updateArt(); }
   else if (id.indexOf("gr-q") === 0) { grQty[Number(id.slice(4))] = e.target.value; updateGR(); }
-  else if (id.indexOf("sv-ts") === 0) { const x = svTreasures[Number(id.slice(5))]; if (x) { x.size = Math.max(1, Math.min(8, parseInt(e.target.value) || 1)); renderSolverBoard(); } }
-  else if (id.indexOf("sv-tc") === 0) { const x = svTreasures[Number(id.slice(5))]; if (x) { x.count = Math.max(0, Math.min(20, parseInt(e.target.value) || 0)); renderSolverBoard(); } }
-  else if (id === "sv-bombs") { svBombs = Math.max(0, Math.min(99, parseInt(e.target.value) || 0)); renderSolverBoard(); }
+  else if (id.indexOf("sv-pw") === 0 || id.indexOf("sv-ph") === 0 || id.indexOf("sv-pc") === 0) { const x = svPieces[Number(id.slice(5))]; if (x) { if (id.indexOf("sv-pw") === 0) x.w = Math.max(1, Math.min(8, parseInt(e.target.value) || 1)); else if (id.indexOf("sv-ph") === 0) x.h = Math.max(1, Math.min(8, parseInt(e.target.value) || 1)); else x.count = Math.max(0, Math.min(20, parseInt(e.target.value) || 0)); svMarkCustom(); svPop = null; renderSolverBoard(); } }
+  else if (id === "sv-pick") { svPick = Math.max(1, Math.min(999, parseInt(e.target.value) || 1)); renderSolverBoard(); }
 });
 $("acc-tools").addEventListener("change", e => { const id = e.target.id; if (!id) return;
-  if (id === "sv-size") { svSize = Number(e.target.value); svPresetId = ""; svCells = new Array(svSize * svSize).fill(0); renderSolver(); }
-  else if (id === "sv-preset") { const p = SV_PRESETS[e.target.value]; if (p) { svPresetId = e.target.value; svSize = p.size; svTreasures = p.treasures.map(x => ({ size: x.size, count: x.count })); svCells = new Array(svSize * svSize).fill(0); } else svPresetId = ""; renderSolver(); }
-  else if (id === "sv-bomb-on") { svBombOn = !!e.target.checked; renderSolver(); }
-  else if (id.indexOf("sv-ts") === 0 || id.indexOf("sv-tc") === 0) { svPresetId = ""; renderSolverControls(); renderSolverBoard(); }
+  if (id === "sv-stage") { if (e.target.value === "") { svStage = ""; renderSolverControls(); renderSolverBoard(); } else { svStage = Number(e.target.value); svSetIdx = 0; svLoadStageSet(); renderSolver(); } }
+  else if (id === "sv-set") { svSetIdx = Number(e.target.value); svLoadStageSet(); renderSolver(); }
+  else if (id === "sv-size") { svN = Number(e.target.value); svMarkCustom(); svCells = svBlankCells(); svPop = null; renderSolver(); }
+  else if (id === "sv-dp-on") { svDPOn = !!e.target.checked; renderSolverBoard(); }
+  else if (id === "sv-bomb-on") { svBombOn = !!e.target.checked; renderSolverBoard(); }
+  else if (id.indexOf("sv-pw") === 0 || id.indexOf("sv-ph") === 0 || id.indexOf("sv-pc") === 0) { renderSolver(); }
   else if (id.indexOf("rm-c") === 0) { const i = Number(id.slice(4)); rmChecks[i] = e.target.checked; saveRoadmap(); renderRoadmap(); }
   else if (id === "opt-tree") { optTree = Number(e.target.value); updateOpt(); }
   else if (id === "opt-horde") { optHorde = Number(e.target.value); updateOpt(); }
@@ -2499,10 +3098,43 @@ $("acc-tools").addEventListener("change", e => { const id = e.target.id; if (!id
   else if (id === "sht-tier") { shtTier = Number(e.target.value); updateSht(); }
 });
 $("acc-tools").addEventListener("click", e => {
+  const popAct = e.target.closest("[data-svpop]");
+  if (popAct && svPop) {
+    const act = popAct.getAttribute("data-svpop"), i = svPop.i, c = svCells[i];
+    if (act === "close") { svPop = null; svClearHl(); renderSvPop(); }
+    else if (act === "empty") { svCells[i] = { s: 1 }; svPop = null; renderSolverBoard(); }
+    else if (act === "back") { svCells[i] = { s: 0 }; svPop = null; renderSolverBoard(); }
+    else if (act === "toggledug") { svCells.forEach(cc => { if (cc.s === 2 && cc.id === c.id) cc.dug = !c.dug; }); svPop = null; renderSolverBoard(); }
+    else if (act === "remove") { svCells = svCells.map(cc => (cc.s === 2 && cc.id === c.id) ? { s: 0 } : cc); svPop = null; renderSolverBoard(); }
+    else if (act === "commit") { if (svPop.cands && svPop.sel != null) svCommitPlacement(svPop.cands[svPop.sel]); }
+    return;
+  }
+  const popSize = e.target.closest("[data-svpopsize]");
+  if (popSize && svPop) {
+    const key = popSize.getAttribute("data-svpopsize");
+    const cands = svPlacementsFor(key).filter(pl => pl.indexOf(svPop.i) >= 0);
+    if (cands.length) { svPop = { i: svPop.i, phase: "place", key, cands, sel: null }; renderSvPop(); if (!svTouchUI() && cands.length === 1) svCommitPlacement(cands[0]); }
+    return;
+  }
+  const cand = e.target.closest("[data-svcand]");
+  if (cand && svPop && svPop.phase === "place") {
+    const ci = Number(cand.getAttribute("data-svcand"));
+    if (svTouchUI()) { svPop.sel = ci; svHighlight(svPop.cands[ci]); renderSvPop(); svHighlight(svPop.cands[ci]); }
+    else svCommitPlacement(svPop.cands[ci]);
+    return;
+  }
   const cell = e.target.closest("[data-svcell]");
-  if (cell) { const i = Number(cell.getAttribute("data-svcell")); if (Date.now() - svLpAt < 800) return; if (e.shiftKey) { if (svCells[i] !== 1) { svCells[i] = 1; renderSolverBoard(); } return; } svCells[i] = (svCells[i] + 1) % 4; renderSolverBoard(); return; }
-  const quick = e.target.closest("[data-svquick]");
-  if (quick) { const s = Number(quick.getAttribute("data-svquick")); const ex = svTreasures.find(x => x.size === s); if (ex) ex.count = Math.min(20, (ex.count || 0) + 1); else if (svTreasures.length < 6) svTreasures.push({ size: s, count: 1 }); svPresetId = ""; renderSolver(); return; }
+  if (cell) {
+    const i = Number(cell.getAttribute("data-svcell"));
+    if (Date.now() - svLpAt < 800) return;
+    const c = svCells[i];
+    if (e.shiftKey) { if (c.s === 0) { svCells[i] = { s: 1 }; svPop = null; renderSolverBoard(); } return; }
+    svPop = { i, phase: c.s === 2 ? "item" : (c.s === 1 ? "empty" : "choose"), sel: null };
+    renderSvPop();
+    return;
+  }
+  const qa = e.target.closest("[data-svqa]");
+  if (qa) { const parts = qa.getAttribute("data-svqa").split("x"); const w = Number(parts[0]), h = Number(parts[1]); const ex = svPieces.find(p => svNorm(p.w, p.h).join("x") === w + "x" + h); if (ex) ex.count = Math.min(20, (ex.count || 0) + 1); else if (svPieces.length < 8) svPieces.push({ w, h, count: 1 }); svMarkCustom(); svPop = null; renderSolver(); return; }
   const fw = e.target.closest("[data-fw]");
   if (fw) { farmTarget = Number(fw.getAttribute("data-fw")); document.querySelectorAll("#farmtargets button").forEach(b => b.classList.toggle("on", Number(b.getAttribute("data-fw")) === farmTarget)); updateFarm(); return; }
   if (e.target.id === "calc-reset") { calcQty = RES_CALC.map(() => ""); calcPrice = ""; const cp = $("calc-price"); if (cp) cp.value = ""; renderTools(); return; }
@@ -2513,15 +3145,21 @@ $("acc-tools").addEventListener("click", e => {
   const fadd = e.target.closest("[data-fadd]");
   if (fadd) { farmCount = String((parseFloat(farmCount) || 0) + Number(fadd.getAttribute("data-fadd"))); const fi = $("farm-count"); if (fi) fi.value = farmCount; updateFarm(); return; }
   const del = e.target.closest("[data-svdel]");
-  if (del) { svTreasures.splice(Number(del.getAttribute("data-svdel")), 1); if (!svTreasures.length) svTreasures.push({ size: 2, count: 1 }); svPresetId = ""; renderSolver(); return; }
-  if (e.target.id === "sv-add") { if (svTreasures.length < 6) svTreasures.push({ size: 2, count: 1 }); svPresetId = ""; renderSolver(); return; }
-  if (e.target.id === "sv-reset") { svCells = new Array(svSize * svSize).fill(0); renderSolverBoard(); return; }
+  if (del) { svPieces.splice(Number(del.getAttribute("data-svdel")), 1); if (!svPieces.length) svPieces.push({ w: 1, h: 2, count: 1 }); svMarkCustom(); svPop = null; renderSolver(); return; }
+  if (e.target.id === "sv-add") { if (svPieces.length < 8) svPieces.push({ w: 1, h: 2, count: 1 }); svMarkCustom(); svPop = null; renderSolver(); return; }
+  if (e.target.id === "sv-reset") { svCells = svBlankCells(); svPop = null; renderSolverBoard(); return; }
 });
-/* solver: long-press (touch) marks a cell as empty at once; the click event that follows a
-   long-press is ignored in the click handler via svLpAt. Shift+click does the same on PC. */
-let svLpTimer = null, svLpAt = 0;
-$("sv-grid").addEventListener("pointerdown", e => { const cell = e.target.closest("[data-svcell]"); if (!cell) return; const i = Number(cell.getAttribute("data-svcell")); clearTimeout(svLpTimer); svLpTimer = setTimeout(() => { svLpAt = Date.now(); if (svCells[i] !== 1) { svCells[i] = 1; renderSolverBoard(); } }, 550); });
-["pointerup", "pointerleave", "pointercancel"].forEach(ev => $("sv-grid").addEventListener(ev, () => clearTimeout(svLpTimer)));
+/* solver popover: hover preview of placement candidates (desktop; popover
+   re-renders itself, so the listeners live on the stable #sv-pop container). */
+$("sv-pop").addEventListener("mouseover", e => { const cand = e.target.closest("[data-svcand]"); if (cand && svPop && svPop.phase === "place" && !svTouchUI()) svHighlight(svPop.cands[Number(cand.getAttribute("data-svcand"))]); });
+$("sv-pop").addEventListener("mouseout", e => { if (e.target.closest("[data-svcand]") && svPop && svPop.phase === "place" && !svTouchUI()) { if (svPop.sel != null) svHighlight(svPop.cands[svPop.sel]); else svClearHl(); } });
+/* solver: long-press (450ms, cancelled by >10px movement) marks a hidden cell
+   empty at once; the click that follows a long-press is ignored in the click
+   handler via svLpAt. Shift+click does the same on PC. */
+let svLpTimer = null, svLpAt = 0, svLpPos = null;
+$("sv-grid").addEventListener("pointerdown", e => { const cell = e.target.closest("[data-svcell]"); if (!cell) return; const i = Number(cell.getAttribute("data-svcell")); if (svCells[i].s !== 0) return; svLpPos = { x: e.clientX, y: e.clientY }; clearTimeout(svLpTimer); svLpTimer = setTimeout(() => { svLpAt = Date.now(); svPop = null; svCells[i] = { s: 1 }; renderSolverBoard(); }, 450); });
+$("sv-grid").addEventListener("pointermove", e => { if (svLpPos && (Math.abs(e.clientX - svLpPos.x) > 10 || Math.abs(e.clientY - svLpPos.y) > 10)) { clearTimeout(svLpTimer); svLpPos = null; } });
+["pointerup", "pointerleave", "pointercancel"].forEach(ev => $("sv-grid").addEventListener(ev, () => { clearTimeout(svLpTimer); svLpPos = null; }));
 $("sv-grid").addEventListener("contextmenu", e => { if (e.target.closest("[data-svcell]")) e.preventDefault(); });
 $("morebtn").addEventListener("click", () => { packExpanded = !packExpanded; renderPacks(); });
 
