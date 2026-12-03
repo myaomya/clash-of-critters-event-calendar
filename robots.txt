@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://myaomya.github.io/clash-of-critters-event-calendar/sitemap.xml
