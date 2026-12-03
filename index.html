@@ -327,6 +327,15 @@
   .sv-ctrl input[type="checkbox"] { width: 20px; height: 20px; min-height: 0; padding: 0; accent-color: var(--accent); vertical-align: -4px; }
   .sv-ctrl input.sv-bombs { width: 64px; }
   .sv-ctrl input.sv-bombs:disabled { opacity: .45; }
+  .planrow input[type="number"] { font-family: inherit; font-size: 14px; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--input-border); background: var(--input-bg); color: var(--text); min-height: 40px; width: 96px; text-align: right; }
+  .toolres .tr-sub { margin-top: 10px; font-size: 13px; font-weight: 700; color: var(--sub); }
+  .toolres .tr-row.hl b { color: var(--val-hot); }
+  .optblk { padding: 6px 0; border-top: 1px dashed var(--line); font-size: 13.5px; line-height: 1.6; }
+  .optblk .ob-head { font-weight: 700; font-size: 13px; color: var(--text); }
+  .optblk .ob-ev { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; }
+  .optmemo { margin-top: 12px; }
+  .optmemo .om-label { font-size: 13px; font-weight: 700; color: var(--sub); }
+  .optmemo ul { margin: 6px 0 0; padding-left: 18px; font-size: 13.5px; line-height: 1.7; color: var(--sub); }
   .rm-steps { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
   .rm-step { display: flex; gap: 10px; align-items: flex-start; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; cursor: pointer; }
   .rm-step input { width: 22px; height: 22px; margin-top: 1px; flex: none; accent-color: var(--accent); }
@@ -527,6 +536,7 @@
         <p class="intro" id="t-calcintro">パックの内容（資源の数量）と価格を入力すると、パック一覧と同じ単価で Value % を計算します。イベント素材や Candy などは計算に含まれません。</p>
         <div class="calcrows" id="calcrows"></div>
         <div class="calcprice"><label for="calc-price" id="t-calcprice">パック価格（USD）</label><input type="number" id="calc-price" min="0" step="0.01" inputmode="decimal" placeholder="4.99"></div>
+        <div class="sv-actions"><button type="button" id="calc-reset"></button></div>
         <div id="calc-result"></div>
       </div>
       <div class="toolbox">
@@ -540,6 +550,7 @@
         <h3 id="t-farmtitle"></h3>
         <p class="intro" id="t-farmintro"></p>
         <div class="calcrows" id="farmrows"></div>
+        <div class="sv-quick" id="farmquick" style="margin-top:10px"></div>
         <div class="farmtargets" id="farmtargets"></div>
         <div id="farm-result"></div>
         <p class="fxnote" id="t-farmnote"></p>
@@ -548,6 +559,7 @@
         <h3 id="t-grtitle"></h3>
         <p class="intro" id="t-grintro"></p>
         <div class="calcrows" id="grrows"></div>
+        <div class="sv-actions"><button type="button" id="gr-reset"></button></div>
         <div id="gr-result"></div>
         <p class="fxnote" id="t-grnote"></p>
       </div>
@@ -568,7 +580,32 @@
         <div class="rm-bar"><div id="rm-barfill" style="width:0%"></div></div>
         <div class="rm-steps" id="rm-steps"></div>
         <div id="rm-result"></div>
+        <div class="sv-actions"><button type="button" id="rm-reset"></button></div>
         <p class="fxnote" id="t-rmnote"></p>
+      </div>
+      <div class="toolbox">
+        <h3 id="t-arttitle"></h3>
+        <p class="intro" id="t-artintro"></p>
+        <div class="planrows" id="artrows"></div>
+        <div id="art-result"></div>
+        <p class="fxnote" id="t-artnote"></p>
+      </div>
+      <div class="toolbox">
+        <h3 id="t-shttitle"></h3>
+        <p class="intro" id="t-shtintro"></p>
+        <div class="planrows" id="shtrows"></div>
+        <div id="sht-result"></div>
+        <div id="sht-dist"></div>
+        <p class="fxnote" id="t-shtnote"></p>
+      </div>
+      <div class="toolbox">
+        <h3 id="t-opttitle"></h3>
+        <p class="intro" id="t-optintro"></p>
+        <div class="planrows" id="optrows"></div>
+        <div class="sv-actions"><button type="button" id="opt-reset"></button></div>
+        <div id="opt-result"></div>
+        <div id="opt-memos"></div>
+        <p class="fxnote" id="t-optnote"></p>
       </div>
     </div>
   </details>
@@ -1110,6 +1147,132 @@ const I18N9 = {
     rmNote:"※ 攻略建议：不要只按僵尸潮的强势阵容决定进化方向（下个赛季可能被削弱）；不要把 Common 系塔塔当作进化材料。本路线图是进度参考，并非塔塔强度排名。" }
 };
 Object.keys(I18N9).forEach(k => Object.assign(I18N[k], I18N9[k]));
+/* Strings for tools block 3: artifact EV / shooter EV + polish pass labels (added 2026-12-02, spec: EVENT_GUIDE.md) */
+const I18N10 = {
+  ja: { toolsIntro:"パックValue計算機、ピンボール収支プランナー、魔法の農場の肥料計算機、ゴールドラッシュのタイル価値プランナー、お宝探しの確率ソルバー、進化ロードマップ、アーティファクト期待値計算機、シューター期待値計算機の8つのツールを使えます。",
+    resetBtn:"リセット", farmRemain:"目標まであと", farmReached:"入力した肥料の数で、目標の色段階に到達します。",
+    artTitle:"アーティファクト期待値計算機", artIntro:"倍率・挑戦ステージ数・ゾボの種類から、1回の Expedition で得られる戦利品とArtifact等級の期待値を計算します。",
+    artMult:"倍率", artStages:"挑戦ステージ数", artZobo:"ゾボの種類（勝率）", artAlly:"味方のオンラインボーナス",
+    artAllyOpts:["なし","1人（+5%）","2人（+8%）","3人（+10%）"],
+    artRes:{ pinball:"期待ピンボール", candy:"期待キャンディ", torch:"松明（収支）", capsule:"期待カプセル", bento:"期待ベント", wishbox:"期待ウィッシュボックス", glitter:"期待グリッターフルーツ" },
+    artGrades:"Artifactの等級（期待個数）",
+    artDetail:(loot, fight, win)=>"期待する戦利品ステージは約 " + loot + "、ゾボに遭遇する確率は " + fight + "%、勝利して撃破時等級のArtifactを得る確率は " + win + "% です。",
+    artNote:"※ 数値はコミュニティの攻略ガイド（Artifact Adventure Strategy and Mechanics）に掲載された確率をもとにした概算です。計算モデル：遭遇タイマーが発動するステージより前を戦利品ステージ（宝箱1個分）とし、遭遇時は選択したゾボとの戦闘に勝てば撃破時分布のArtifactを1個、各戦利品ステージでも通常分布のArtifactを1個得るものとしています。敗北時は戦利品の30%を落とすため、その分を期待値に織り込んでいます。宝箱の中身は倍率で増え、味方のオンラインボーナスが戦利品に乗ります。松明は収支（得た分－消費した分）です。実際の結果は運や編成で大きく変わります。",
+    shtTitle:"シューター期待値計算機", shtIntro:"ゾボごとの期待宝箱／ショットを、自分の進化段階（命中ボーナス）で補正して表示します。狙う相手を決める目安にどうぞ。",
+    shtTier:"進化段階（命中ボーナス）", shtTierOpts:["青（+0%）","紫（+2.5%）","金（+5%）","赤（+7.5%）","虹（+10%）"],
+    shtZobos:{ shocker:"ショッカー", shaman:"シャーマン", nurse:"ナース／ペイシェント", twoheaded:"ツーヘッド", hanger:"ハンガー／ショットガン" },
+    shtBestLabel:"最適な狙い", shtBestMsg:(ev, h)=>"1ショットあたり約 " + ev + " 宝箱、100ショットで約 " + h + " 宝箱が期待できます。",
+    shtDistTitle:"シャーマンの宝箱分布", shtChests:(n)=>n + "個", shtDistExp:"期待値",
+    shtNote:"※ 数値はコミュニティの検証ガイド（Zobo Shooter for Nerds 等）に掲載された期待値をもとにした目安です。期待宝箱／ショットは「撃破確率 × 撃破あたりの期待宝箱数」で、進化段階の命中ボーナスぶんを単純に割り増ししています（例：ショッカーは虹で 0.01698 → 約0.01868）。注意：撃ち続けるほど期待値は下がります（キャノンの過労。画面には表示されません）。シャーマン1体につぎ込む上限は10kコインが目安とされています。ガイドにはナースの計算例（0.087 × 0.10 ＝ 0.0087）もあり、条件により値は変わります。" },
+  en: { toolsIntro:"Eight tools: a pack Value % calculator, a Pinball income planner, a Magic Farm fertilizer calculator, a Gold Rush tile value planner, a Treasure Hunt probability solver, an evolution roadmap, an Artifact Adventure expected-value calculator, and a Zobo Shooter expected-value calculator.",
+    resetBtn:"Reset", farmRemain:"Still needed for target", farmReached:"That many Fertilizers reaches the target color tier.",
+    artTitle:"Artifact Adventure EV Calculator", artIntro:"Estimate the loot and Artifact grades you can expect from one Expedition, based on the multiplier, planned stages and Zobo type.",
+    artMult:"Multiplier", artStages:"Planned stages", artZobo:"Zobo type (win rate)", artAlly:"Ally online bonus",
+    artAllyOpts:["None","1 ally (+5%)","2 allies (+8%)","3 allies (+10%)"],
+    artRes:{ pinball:"Expected Pinballs", candy:"Expected Candy", torch:"Torches (net)", capsule:"Expected Capsules", bento:"Expected Bento", wishbox:"Expected Wishboxes", glitter:"Expected Glitter Fruit" },
+    artGrades:"Artifact grades (expected count)",
+    artDetail:(loot, fight, win)=>"Expected loot stages: about " + loot + ". Chance of a Zobo encounter: " + fight + "%. Chance of winning and earning a defeat-grade Artifact: " + win + "%.",
+    artNote:"* Estimates based on probabilities published in a community strategy guide (Artifact Adventure Strategy and Mechanics). Model: stages before the encounter timer fires count as loot stages (one chest each); when the encounter fires, winning the fight against the selected Zobo grants one Artifact at the defeat grade distribution, and each loot stage also grants one Artifact at the normal grade distribution. Losing drops 30% of your loot, which is factored into the expectations. Chest contents scale with the multiplier, and the ally online bonus applies to loot. Torches are shown net (gained minus spent). Actual results vary widely with luck and team composition.",
+    shtTitle:"Zobo Shooter EV Calculator", shtIntro:"Shows the expected chests per shot for each Zobo, adjusted by your evolution tier (accuracy bonus). Use it to pick your target.",
+    shtTier:"Evolution tier (accuracy bonus)", shtTierOpts:["Blue (+0%)","Purple (+2.5%)","Gold (+5%)","Red (+7.5%)","Rainbow (+10%)"],
+    shtZobos:{ shocker:"Shocker", shaman:"Shaman", nurse:"Nurse / Patient", twoheaded:"Two-Headed", hanger:"Hanger / Shotgun" },
+    shtBestLabel:"Best target", shtBestMsg:(ev, h)=>"About " + ev + " chests per shot — roughly " + h + " chests per 100 shots.",
+    shtDistTitle:"Shaman chest distribution", shtChests:(n)=>n + " chests", shtDistExp:"Expected",
+    shtNote:"* Estimates based on expected values published in community research guides (Zobo Shooter for Nerds and others). Expected chests per shot = kill probability x expected chests per kill, scaled up by your evolution tier's accuracy bonus (e.g. Shocker at Rainbow: 0.01698 -> about 0.01868). Note: the more you keep shooting, the lower the expected value gets (cannon fatigue — not shown in game). A cap of about 10k coins per Shaman is the guide's rule of thumb. The guides also give a worked example for Nurse (0.087 x 0.10 = 0.0087); values vary with conditions." },
+  ru: { toolsIntro:"Восемь инструментов: калькулятор Value % наборов, планировщик дохода пинболов, калькулятор удобрений Волшебной фермы, планировщик ценности плиток Золотой лихорадки, солвер вероятностей Охоты за сокровищами, дорожная карта эволюции, калькулятор ожидаемой ценности Артефактов и калькулятор ожидаемой ценности Зобо-шутера.",
+    resetBtn:"Сброс", farmRemain:"До цели осталось", farmReached:"Этого количества удобрений хватит до целевого цветового уровня.",
+    artTitle:"Калькулятор ожидаемой ценности: Артефакты", artIntro:"Оценка добычи и классов артефактов за одну экспедицию по множителю, числу этапов и типу зобо.",
+    artMult:"Множитель", artStages:"Планируемые этапы", artZobo:"Тип зобо (шанс победы)", artAlly:"Бонус союзников онлайн",
+    artAllyOpts:["Нет","1 союзник (+5%)","2 союзника (+8%)","3 союзника (+10%)"],
+    artRes:{ pinball:"Ожид. пинболы", candy:"Ожид. конфеты", torch:"Факелы (чистый итог)", capsule:"Ожид. капсулы", bento:"Ожид. бенто", wishbox:"Ожид. вишбоксы", glitter:"Ожид. глиттер-фрукты" },
+    artGrades:"Классы артефактов (ожид. количество)",
+    artDetail:(loot, fight, win)=>"Ожидаемое число этапов с добычей: около " + loot + ". Шанс встречи с зобо: " + fight + "%. Шанс победы и получения артефакта класса «за победу»: " + win + "%.",
+    artNote:"* Оценки по вероятностям из общественного руководства по стратегии (Artifact Adventure Strategy and Mechanics). Модель: этапы до срабатывания таймера встречи считаются этапами добычи (по одному сундуку); при встрече победа над выбранным зобо даёт один артефакт по распределению «за победу», а каждый этап добычи — один артефакт по обычному распределению. Поражение роняет 30% добычи, что учтено в ожиданиях. Содержимое сундуков растёт с множителем, бонус союзников применяется к добыче. Факелы показаны как чистый итог (получено минус потрачено). Фактические результаты сильно зависят от удачи и состава команды.",
+    shtTitle:"Калькулятор ожидаемой ценности: Зобо-шутер", shtIntro:"Ожидаемое число сундуков за выстрел по каждому зобо с поправкой на вашу стадию эволюции (бонус точности). Помогает выбрать цель.",
+    shtTier:"Стадия эволюции (бонус точности)", shtTierOpts:["Синий (+0%)","Фиолетовый (+2,5%)","Золотой (+5%)","Красный (+7,5%)","Радужный (+10%)"],
+    shtZobos:{ shocker:"Шокер", shaman:"Шаман", nurse:"Медсестра / Пациент", twoheaded:"Двуглавый", hanger:"Вешалка / Дробовик" },
+    shtBestLabel:"Лучшая цель", shtBestMsg:(ev, h)=>"Около " + ev + " сундука за выстрел — примерно " + h + " сундука за 100 выстрелов.",
+    shtDistTitle:"Распределение сундуков Шамана", shtChests:(n)=>n + " сундуков", shtDistExp:"Ожидаемое",
+    shtNote:"* Оценки по ожидаемым значениям из общественных исследовательских руководств (Zobo Shooter for Nerds и др.). Ожидаемые сундуки за выстрел = шанс убийства x ожидаемые сундуки за убийство, с надбавкой за бонус точности вашей стадии эволюции (например, Шокер на радужной стадии: 0,01698 -> около 0,01868). Учтите: чем дольше стреляете, тем ниже ожидаемая ценность (усталость пушки — в игре не отображается). Ориентир из руководств — не более ~10 тыс. монет на одного Шамана. В руководствах есть и разобранный пример для Медсестры (0,087 x 0,10 = 0,0087); значения зависят от условий." },
+  zh: { toolsIntro:"共8个工具：礼包 Value % 计算器、弹珠收支规划器、魔法农场肥料计算器、淘金热地块价值规划器、寻宝概率求解器、进化路线图、遗迹探险期望值计算器、僵尸射手期望值计算器。",
+    resetBtn:"重置", farmRemain:"距目标还差", farmReached:"该肥料数量可达到目标颜色阶段。",
+    artTitle:"遗迹探险期望值计算器", artIntro:"根据倍率、挑战关卡数与僵尸种类，估算一次探险可获得的战利品与神器等级期望值。",
+    artMult:"倍率", artStages:"挑战关卡数", artZobo:"僵尸种类（胜率）", artAlly:"队友在线加成",
+    artAllyOpts:["无","1名队友（+5%）","2名队友（+8%）","3名队友（+10%）"],
+    artRes:{ pinball:"期望弹珠", candy:"期望糖果", torch:"火把（净收支）", capsule:"期望胶囊", bento:"期望便当", wishbox:"期望许愿盒", glitter:"期望闪亮果实" },
+    artGrades:"神器等级（期望数量）",
+    artDetail:(loot, fight, win)=>"期望战利品关卡约 " + loot + "，遭遇僵尸的概率为 " + fight + "%，获胜并获得击败等级神器的概率为 " + win + "%。",
+    artNote:"※ 数值为依据社区攻略（Artifact Adventure Strategy and Mechanics）公布的概率得出的估算。计算模型：遭遇计时器触发前的关卡计为战利品关卡（每关1个宝箱）；遭遇时若战胜所选僵尸，可获得1个击败等级分布的神器，每个战利品关卡也计为获得1个普通分布的神器。战败会掉落30%战利品，已计入期望值。宝箱内容随倍率增加，队友在线加成作用于战利品。火把为净收支（获得－消耗）。实际结果会因运气与阵容有很大差异。",
+    shtTitle:"僵尸射手期望值计算器", shtIntro:"按你的进化阶段（命中加成）修正后，显示每种僵尸每发的期望宝箱数，可作为选择目标的参考。",
+    shtTier:"进化阶段（命中加成）", shtTierOpts:["蓝（+0%）","紫（+2.5%）","金（+5%）","红（+7.5%）","彩虹（+10%）"],
+    shtZobos:{ shocker:"电击者", shaman:"萨满", nurse:"护士／患者", twoheaded:"双头", hanger:"衣架／霰弹" },
+    shtBestLabel:"最佳目标", shtBestMsg:(ev, h)=>"每发约 " + ev + " 个宝箱，每100发约 " + h + " 个宝箱。",
+    shtDistTitle:"萨满的宝箱分布", shtChests:(n)=>n + " 个", shtDistExp:"期望值",
+    shtNote:"※ 数值为依据社区验证攻略（Zobo Shooter for Nerds 等）公布的期望值得出的参考。期望宝箱/发＝击破概率 × 每次击破的期望宝箱数，并按进化阶段的命中加成简单上调（例：电击者在彩虹阶段 0.01698 → 约0.01868）。注意：持续射击时期望值会下降（火炮过劳，游戏内不显示）。攻略建议对单只萨满的投入上限约为1万金币。攻略中也有护士的计算示例（0.087 × 0.10 ＝ 0.0087），数值会随条件变化。" }
+};
+Object.keys(I18N10).forEach(k => Object.assign(I18N[k], I18N10[k]));
+/* Strings for tool 9: resource optimization planner (added 2026-12-03). Income uses the same
+   community-shared estimate formula as the income planner (419 + Tree + Horde); block policies
+   and timing notes are guide-based shared knowledge, labeled as estimates on screen. */
+const I18N11 = {
+  ja: { toolsIntro:"パックValue計算機、ピンボール収支プランナー、魔法の農場の肥料計算機、ゴールドラッシュのタイル価値プランナー、お宝探しの確率ソルバー、進化ロードマップ、アーティファクト期待値計算機、シューター期待値計算機、資源最適化プランナーの9つのツールを使えます。",
+    optTitle:"資源最適化プランナー", optIntro:"現在のピンボールと目標を入力すると、日収の目安から目標までの不足分と必要日数を計算し、イベントの3日周期に沿った貯蓄・使用の方針を表示します。",
+    optHave:"現在のピンボール所持数", optGoal:"目標",
+    optGoalOpts:[[10000,"ゴールドラッシュ備蓄（10,000）"],[20000,"お宝・進化用（20,000）"],[40000,"T4進化の目安（40,000）"],[-1,"カスタム"]],
+    optCustom:"カスタム金額", optFert:"肥料の所持数（任意）",
+    optDaysLabel:"目標まであと", optDays:(n)=>"約 "+n+" 日", optReach:"達成見込み日", optShort:"不足分", optDaily:"1日の収入（目安）",
+    optDone:"すでに目標を達成しています。", optNeedGoal:"目標金額を入力してください。",
+    optToday:"今日やること", optBlocksTitle:"期間中の方針（3日ごと）", optMore:"以降も同じ6イベントの周期が繰り返されます。",
+    optPolicy:{ fishing:"使う：ピンボールを釣り竿・餌に回す好機です。", treasure:"使う：ツルハシにピンボールを回し、鍵とステージ進行を優先します。", siege:"使う（放出）：貯めたピンボールをここで放出し、報酬を取りにいきます。", race:"貯める寄り：無理に使わず、次のイベントに向けて備蓄します。", ruins:"様子見：倍率は低めに抑え、大きな消費は控えます。", farm:"肥料は進化に必要な分を残して使います。" },
+    optFertNeed:"参考：T4進化にはピンボールのほかに肥料7,200個が別途必要とされています（ガイドの目安）。",
+    optFertMore:(n)=>"肥料はあと約 "+n+" 個必要です。", optFertOk:"肥料は目安の7,200個を満たしています。",
+    optMemoLabel:"裁定メモ（目安・共有知見）",
+    optMemos:["ホード報酬はメールに保留し、釣り大会の期間に開けると効率が良いとされています。","釣りの節目報酬（2.2m／5.6m）は前倒しで受け取らず、包囲戦に回すと雪だるま式に効くとされています。","進化の試練は途中で変更すると進捗が消えるため、開始前に素材を揃えておくことが勧められています。"],
+    optNote:"※ 1日の収入（基本419＋ツリー＋ホルデ）はプレイヤー間で共有されている目安の計算式による概算で、実際の収入は進行度や参加状況により異なります。方針と裁定メモはガイド由来の共有知見をもとにした目安であり、最適な進め方は状況により変わります。" },
+  en: { toolsIntro:"Nine tools: a pack Value % calculator, a Pinball income planner, a Magic Farm fertilizer calculator, a Gold Rush tile value planner, a Treasure Hunt probability solver, an evolution roadmap, an Artifact Adventure expected-value calculator, a Zobo Shooter expected-value calculator, and a resource optimization planner.",
+    optTitle:"Resource Optimization Planner", optIntro:"Enter your current Pinballs and a goal. The planner works out the shortfall and the days needed from your estimated daily income, and lays out a save/spend policy along the 3-day event cycle.",
+    optHave:"Pinballs on hand", optGoal:"Goal",
+    optGoalOpts:[[10000,"Gold Rush reserve (10,000)"],[20000,"Treasure / evolution (20,000)"],[40000,"T4 evolution guide (40,000)"],[-1,"Custom"]],
+    optCustom:"Custom amount", optFert:"Fertilizers on hand (optional)",
+    optDaysLabel:"Time to goal", optDays:(n)=>"about "+n+" days", optReach:"Estimated reach date", optShort:"Shortfall", optDaily:"Daily income (est.)",
+    optDone:"You have already reached this goal.", optNeedGoal:"Enter a goal amount.",
+    optToday:"Today", optBlocksTitle:"Policy by 3-day block", optMore:"The same 6-event cycle repeats after this.",
+    optPolicy:{ fishing:"Spend: a good window to put Pinballs into rods and bait.", treasure:"Spend: put Pinballs into pickaxes and prioritize keys and stage progress.", siege:"Spend (release): release your saved Pinballs here and collect the rewards.", race:"Lean save: avoid heavy spending and build reserves for the next event.", ruins:"Hold back: keep the multiplier low and avoid big spending.", farm:"Use Fertilizers, but keep the share you need for evolution." },
+    optFertNeed:"Note: T4 evolution is said to need about 7,200 Fertilizers on top of the Pinballs (guide estimate).",
+    optFertMore:(n)=>"You still need about "+n+" more Fertilizers.", optFertOk:"Your Fertilizers cover the 7,200 guide figure.",
+    optMemoLabel:"Timing notes (estimates / shared knowledge)",
+    optMemos:["Horde rewards are said to be more efficient if you keep them in your mail and open them during the Fishing Tournament.","Fishing milestone rewards (2.2m / 5.6m) are said to snowball if you hold off claiming them early and save them for the Siege instead.","Changing an evolution trial midway wipes its progress, so gather the materials before you start."],
+    optNote:"* Daily income (base 419 + Tree + Horde) is a rough estimate from a formula shared among players; actual income varies with progress and participation. The policies and timing notes are guidelines based on shared guide knowledge, and the best approach depends on your situation." },
+  ru: { toolsIntro:"Девять инструментов: калькулятор Value % наборов, планировщик дохода пинболов, калькулятор удобрений Волшебной фермы, планировщик ценности плиток Золотой лихорадки, солвер вероятностей Охоты за сокровищами, дорожная карта эволюции, калькулятор ожидаемой ценности Артефактов, калькулятор ожидаемой ценности Зобо-шутера и планировщик оптимизации ресурсов.",
+    optTitle:"Планировщик оптимизации ресурсов", optIntro:"Введите текущие пинболы и цель. Планировщик рассчитает недостающую сумму и число дней по оценке дневного дохода, а также распишет политику накоплений и трат по 3-дневному циклу событий.",
+    optHave:"Пинболы в наличии", optGoal:"Цель",
+    optGoalOpts:[[10000,"Запас на Золотую лихорадку (10 000)"],[20000,"Сокровища / эволюция (20 000)"],[40000,"Ориентир эволюции T4 (40 000)"],[-1,"Своя сумма"]],
+    optCustom:"Своя сумма", optFert:"Удобрения в наличии (необязательно)",
+    optDaysLabel:"До цели", optDays:(n)=>"около "+n+" дн.", optReach:"Ожидаемая дата", optShort:"Не хватает", optDaily:"Доход в день (оценка)",
+    optDone:"Цель уже достигнута.", optNeedGoal:"Введите сумму цели.",
+    optToday:"Сегодня", optBlocksTitle:"Политика по 3-дневным блокам", optMore:"Далее тот же цикл из 6 событий повторяется.",
+    optPolicy:{ fishing:"Тратить: удачный момент вложить пинболы в удочки и наживку.", treasure:"Тратить: вкладывайте пинболы в кирки, приоритет — ключи и прогресс этапов.", siege:"Тратить (выпускать запас): выпустите накопленные пинболы здесь и заберите награды.", race:"Скорее копить: избегайте крупных трат и наращивайте запас к следующему событию.", ruins:"Выжидать: держите множитель низким и избегайте больших трат.", farm:"Используйте удобрения, но сохраняйте долю, нужную для эволюции." },
+    optFertNeed:"Справка: для эволюции T4, по оценкам руководств, помимо пинболов нужно около 7 200 удобрений.",
+    optFertMore:(n)=>"Нужно ещё около "+n+" удобрений.", optFertOk:"Удобрений хватает на ориентир в 7 200.",
+    optMemoLabel:"Заметки о тайминге (оценки / общие знания)",
+    optMemos:["Награды Орды считается выгоднее держать в почте и открывать во время Рыболовного турнира.","Веховые награды рыбалки (2,2 млн / 5,6 млн) советуют не забирать досрочно, а приберечь для Осады — так они работают как снежный ком.","Смена испытания эволюции на полпути стирает прогресс, поэтому материалы стоит собрать до старта."],
+    optNote:"* Дневной доход (база 419 + дерево + Орда) — приблизительная оценка по формуле, которой делятся игроки; фактический доход зависит от прогресса и участия. Политика и заметки — ориентиры из общих знаний руководств; лучший подход зависит от ситуации." },
+  zh: { toolsIntro:"共9个工具：礼包 Value % 计算器、弹珠收支规划器、魔法农场肥料计算器、淘金热地块价值规划器、寻宝概率求解器、进化路线图、遗迹探险期望值计算器、僵尸射手期望值计算器、资源优化规划器。",
+    optTitle:"资源优化规划器", optIntro:"输入当前弹珠数与目标，规划器会按每日预计收入算出差额与所需天数，并沿3天活动周期给出攒／用的方针。",
+    optHave:"当前弹珠数", optGoal:"目标",
+    optGoalOpts:[[10000,"淘金热储备（10,000）"],[20000,"寻宝・进化用（20,000）"],[40000,"T4进化参考（40,000）"],[-1,"自定义"]],
+    optCustom:"自定义金额", optFert:"肥料数量（可选）",
+    optDaysLabel:"距目标还需", optDays:(n)=>"约 "+n+" 天", optReach:"预计达成日期", optShort:"差额", optDaily:"每日收入（估算）",
+    optDone:"已达成该目标。", optNeedGoal:"请输入目标金额。",
+    optToday:"今日事项", optBlocksTitle:"各周期方针（每3天）", optMore:"之后同样的6个活动周期将继续重复。",
+    optPolicy:{ fishing:"使用：将弹珠投入鱼竿与鱼饵的好时机。", treasure:"使用：将弹珠投入镐头，优先钥匙与关卡进度。", siege:"使用（释放）：在此释放攒下的弹珠，领取奖励。", race:"偏攒：避免大额消耗，为下个活动储备。", ruins:"观望：倍率保持低位，避免大额消耗。", farm:"肥料可使用，但要留出进化所需的部分。" },
+    optFertNeed:"参考：据攻略参考，T4进化除弹珠外还需约7,200个肥料。",
+    optFertMore:(n)=>"肥料还差约 "+n+" 个。", optFertOk:"肥料已达到7,200个的参考量。",
+    optMemoLabel:"时机备忘（参考・流传经验）",
+    optMemos:["据流传经验，僵尸潮奖励保留在邮件中、在钓鱼大赛期间开启效率更高。","钓鱼的里程碑奖励（2.2m／5.6m）不提前领取、留给围攻战使用，可产生滚雪球效果。","进化试炼中途变更会清空进度，建议开始前先备齐素材。"],
+    optNote:"※ 每日收入（基础419＋弹珠树＋僵尸潮）为依据玩家间流传公式的估算，实际收入会因进度与参加情况而不同。方针与备忘为依据攻略流传经验的参考，最佳做法会随情况变化。" }
+};
+Object.keys(I18N11).forEach(k => Object.assign(I18N[k], I18N11[k]));
 
 /* FAQ: only facts confirmed in the official FAQ channel (2026-12-02). No estimates. */
 const FAQ = [
@@ -1621,7 +1784,7 @@ const RES_CALC = [
 ];
 let calcQty = RES_CALC.map(() => "");
 let calcPrice = "";
-let planTree = 400, planHorde = 660;
+let planTree = 400, planHorde = 330;
 function calcTotalGems() { let s = 0; RES_CALC.forEach((r, i) => { s += (parseFloat(calcQty[i]) || 0) * r.unit; }); return s; }
 function updateCalc() {
   const t = I18N[lang]; const el = $("calc-result"); if (!el) return;
@@ -1632,21 +1795,22 @@ function updateCalc() {
   const verdict = val >= 300 ? t.vGreat : (val >= 150 ? t.vGood : (val >= 100 ? t.vStd : t.vPoor));
   const f = fmtPrice(String(usd));
   el.innerHTML = '<div class="toolres">'
+    + '<div class="tr-row big"><span>Value %</span><b class="val ' + vcls + '">' + Math.round(val) + '%</b></div>'
+    + '<div class="toolmsg">' + verdict + '</div>'
     + '<div class="tr-row"><span>' + t.calcTotal + '</span><b>' + Math.round(total).toLocaleString("en-US") + '</b></div>'
     + '<div class="tr-row"><span>' + t.calcPriceGems + '</span><b>' + Math.round(pg).toLocaleString("en-US") + ' (' + f.main + ')</b></div>'
-    + '<div class="tr-row big"><span>Value %</span><b class="val ' + vcls + '">' + Math.round(val) + '%</b></div>'
-    + '<div class="toolmsg">' + verdict + '</div></div>';
+    + '</div>';
 }
 function updatePlan() {
   const t = I18N[lang]; const el = $("plan-result"); if (!el) return;
   const daily = 419 + planTree + planHorde;
   const fmt = n => n.toLocaleString("en-US");
   el.innerHTML = '<div class="toolres">'
-    + '<div class="tr-row"><span>' + t.planDaily + '</span><b>' + fmt(daily) + '</b></div>'
+    + '<div class="tr-row big"><span>' + t.planDaily + '</span><b>' + fmt(daily) + '</b></div>'
+    + '<div class="tr-row"><span>' + t.planSave6000 + '</span><b>' + t.planDays(Math.ceil(6000 / daily)) + '</b></div>'
     + '<div class="tr-row"><span>' + t.planCycle + '</span><b>' + fmt(daily * 3) + '</b></div>'
     + '<div class="tr-row"><span>' + t.planWeekly + '</span><b>' + fmt(daily * 7) + '</b></div>'
     + '<div class="tr-row"><span>' + t.planMonthly + '</span><b>' + fmt(daily * 30) + '</b></div>'
-    + '<div class="tr-row"><span>' + t.planSave6000 + '</span><b>' + t.planDays(Math.ceil(6000 / daily)) + '</b></div>'
     + '</div>';
 }
 function renderTools() {
@@ -1658,6 +1822,7 @@ function renderTools() {
     + '<div class="planrow"><label for="plan-tree">' + t.planTree + '</label><select id="plan-tree">' + t.treeOpts.map(o => '<option value="' + o[0] + '"' + (o[0] === planTree ? " selected" : "") + '>' + o[1] + '</option>').join("") + '</select></div>'
     + '<div class="planrow"><label for="plan-horde">' + t.planHorde + '</label><select id="plan-horde">' + t.hordeOpts.map(o => '<option value="' + o[0] + '"' + (o[0] === planHorde ? " selected" : "") + '>' + o[1] + '</option>').join("") + '</select></div>';
   const cp = $("calc-price"); if (cp && cp.value !== String(calcPrice)) cp.value = calcPrice;
+  const crb = $("calc-reset"); if (crb) crb.textContent = t.resetBtn;
   updateCalc(); updatePlan();
 }
 /* ============ TOOLS 2 (farm fertilizer / gold rush tiles / treasure solver / evolution roadmap) ============ */
@@ -1671,10 +1836,11 @@ function updateFarm() {
   const f = parseFloat(farmCount) || 0;
   const tgt = t.farmTargets.find(x => x[0] === farmTarget) || t.farmTargets[0];
   const need = Math.ceil(farmNeedFor(farmTarget));
-  el.innerHTML = '<div class="toolres">'
-    + '<div class="tr-row"><span>' + t.farmWeight + '</span><b>' + (f > 0 ? (Math.round(farmWeight(f) * 10) / 10).toLocaleString("en-US") + ' kg' : '—') + '</b></div>'
-    + '<div class="tr-row"><span>' + t.farmNeed + ' (' + tgt[1] + ')</span><b>' + need.toLocaleString("en-US") + '</b></div>'
-    + '</div>';
+  let rows = '<div class="tr-row big"><span>' + t.farmWeight + '</span><b>' + (f > 0 ? (Math.round(farmWeight(f) * 10) / 10).toLocaleString("en-US") + ' kg' : '—') + '</b></div>';
+  if (f > 0 && need > f) rows += '<div class="tr-row"><span>' + t.farmRemain + ' (' + tgt[1] + ')</span><b>' + Math.ceil(need - f).toLocaleString("en-US") + '</b></div>';
+  rows += '<div class="tr-row"><span>' + t.farmNeed + ' (' + tgt[1] + ')</span><b>' + need.toLocaleString("en-US") + '</b></div>';
+  if (f > 0 && need <= f) rows += '<div class="toolmsg">' + t.farmReached + '</div>';
+  el.innerHTML = '<div class="toolres">' + rows + '</div>';
 }
 /* Gold Rush tiles: community guide figures (HP / GPH / value). 1x1 tiles have no value. */
 const GR_TILES = [
@@ -1690,9 +1856,9 @@ function updateGR() {
   GR_TILES.forEach((x, i) => { const q = parseFloat(grQty[i]) || 0; hp += q * x.hp; gph += q * x.gph; val += q * x.value; });
   const fmt = n => n.toLocaleString("en-US");
   el.innerHTML = '<div class="toolres">'
+    + '<div class="tr-row big"><span>' + t.grValue + '</span><b>' + (Math.round(val * 1000) / 1000).toLocaleString("en-US") + '</b></div>'
     + '<div class="tr-row"><span>' + t.grHP + '</span><b>' + fmt(hp) + '</b></div>'
     + '<div class="tr-row"><span>' + t.grGPH + '</span><b>' + fmt(gph) + '</b></div>'
-    + '<div class="tr-row big"><span>' + t.grValue + '</span><b>' + (Math.round(val * 1000) / 1000).toLocaleString("en-US") + '</b></div>'
     + '</div>';
 }
 /* Treasure Hunt solver: enumerate every straight-line placement set consistent with the marks.
@@ -1830,13 +1996,13 @@ function renderSolverBoard() {
   else if (res.total === 0) rows = '<div class="toolmsg">' + t.svConflict + '</div>';
   else {
     const dugCount = svCells.reduce((s, v) => s + (v === 3 ? 1 : 0), 0);
-    rows = '<div class="tr-row"><span>' + t.svCombos(res.total) + '</span></div>';
-    if (dugCount >= svTreasureCells()) rows += '<div class="toolmsg">' + t.svDone + '</div>';
+    if (dugCount >= svTreasureCells()) rows = '<div class="toolmsg">' + t.svDone + '</div>';
     else {
-      if (bestP > 0) rows += '<div class="tr-row"><span>' + t.svBest(Math.round(bestP * 100)) + '</span></div>';
+      if (bestP > 0) rows = '<div class="tr-row big"><span>' + t.svBest(Math.round(bestP * 100)) + '</span></div>';
       const bombs = Math.max(0, parseInt(svBombs) || 0);
       rows += '<div class="tr-row"><span>' + ((svBombOn && bombs > 0) ? t.svRemainB(Math.round(res.est), bombs) : t.svRemain(Math.round(res.est))) + '</span></div>';
     }
+    rows += '<div class="tr-row"><span>' + t.svCombos(res.total) + '</span></div>';
     if (res.capped) rows += '<div class="toolmsg">' + t.svCap + '</div>';
   }
   el.innerHTML = '<div class="toolres">' + rows + '</div>';
@@ -1856,7 +2022,7 @@ function renderRoadmap() {
   let next;
   if (done >= t.rmSteps.length) next = t.rmDoneAll;
   else { const ni = t.rmSteps.findIndex((_, i) => !rmChecks[i]); next = t.rmNext + t.rmSteps[ni][0]; }
-  $("rm-result").innerHTML = '<div class="toolres"><div class="tr-row"><span>' + t.rmProgress(done, t.rmSteps.length, pct) + '</span></div><div class="toolmsg">' + next + '</div></div>';
+  $("rm-result").innerHTML = '<div class="toolres"><div class="toolmsg">' + next + '</div><div class="tr-row"><span>' + t.rmProgress(done, t.rmSteps.length, pct) + '</span></div></div>';
 }
 function renderTools2() {
   const t = I18N[lang];
@@ -1866,10 +2032,187 @@ function renderTools2() {
   $("t-svtitle").textContent = t.svTitle; $("t-svintro").textContent = t.svIntro; $("t-svnote").textContent = t.svNote;
   $("t-rmtitle").textContent = t.rmTitle; $("t-rmintro").textContent = t.rmIntro; $("t-rmnote").textContent = t.rmNote;
   $("farmrows").innerHTML = '<div class="calcrow"><label for="farm-count">' + t.farmCount + '</label><input type="number" id="farm-count" min="0" step="any" inputmode="decimal" value="' + farmCount + '"></div>';
-  $("farmtargets").innerHTML = t.farmTargets.map(x => '<button type="button" data-fw="' + x[0] + '"' + (x[0] === farmTarget ? ' class="on"' : '') + '>' + x[1] + '</button>').join("");
+  $("farmquick").innerHTML = '<span>' + t.svQuick + '</span>' + [10, 100, 1000].map(n => '<button type="button" data-fadd="' + n + '">+' + n + '</button>').join("") + '<button type="button" id="farm-clear">' + t.resetBtn + '</button>';
+  $("farmtargets").innerHTML = t.farmTargets.map(x => '<button type="button" data-fw="' + x[0] + '"' + (x[0] === farmTarget ? ' class="on"' : '') + '>' + x[1] + ' ≈ ' + Math.ceil(farmNeedFor(x[0])).toLocaleString("en-US") + '</button>').join("");
+  const grb = $("gr-reset"); if (grb) grb.textContent = t.resetBtn;
+  const rrb = $("rm-reset"); if (rrb) rrb.textContent = t.resetBtn;
   $("grrows").innerHTML = GR_TILES.map((x, i) => '<div class="calcrow tilerow"><label for="gr-q' + i + '">' + t.grTiles[i] + '<span class="tspec">' + x.hp.toLocaleString("en-US") + ' HP ・ ' + x.gph + ' GPH ・ ' + t.grValueUnit + ' ' + x.value + '</span></label><input type="number" id="gr-q' + i + '" min="0" step="any" inputmode="decimal" value="' + grQty[i] + '"></div>').join("");
   updateFarm(); updateGR();
   renderSolver(); renderRoadmap();
+}
+/* ============ TOOLS 3 (artifact EV / shooter EV) — spec: EVENT_GUIDE.md ============ */
+/* Artifact Adventure: probabilities from a community strategy guide.
+   Model (approximation, documented in the on-page note): the encounter timer fires at stage T
+   with probability ART_TIMER[T]. Stages before T are loot stages worth one chest each; if the
+   planned stage count S ends first, there is no fight. A won fight grants one Artifact at the
+   "defeat" grade distribution; each loot stage also grants one Artifact at the normal grade
+   distribution. Losing drops 30% of the loot, applied as an expected reduction factor on chest
+   loot. Chest contents scale with the multiplier and with the ally online bonus.
+   Torch result is net: expected torches gained minus multiplier x stages attempted. */
+const ART_TIMER = [[2, 0.25], [3, 0.375], [4, 0.2625], [5, 0.09], [6, 0.0225]];
+const ART_ZOBOS = [
+  { name: "Two-Headed", win: 0.90 }, { name: "Goonch", win: 0.80 }, { name: "Pop Star", win: 0.70 },
+  { name: "Road Bully", win: 0.55 }, { name: "Tipsy", win: 0.50 }, { name: "Clown", win: 0.45 },
+  { name: "Sailor", win: 0.40 }, { name: "Climber", win: 0.30 }, { name: "Shaman", win: 0.25 }, { name: "Pharaoh", win: 0.20 }
+];
+/* Per-chest expected amounts at multiplier 1 (probability x quantity, from the guide's chest table). */
+const ART_CHEST = {
+  pinball: 3 * 0.20 + 5 * 0.05 + 1 * 0.20,
+  candy: 500 * 0.20,
+  torch: 2 * 0.15 + 3 * 0.05,
+  capsule: 0.1 * 0.10,
+  bento: 0.1 * 0.09,
+  wishbox: 0.02 * 0.008,
+  glitter: 0.02 * 0.002
+};
+const ART_GRADE_N = [0.30, 0.30, 0.30, 0.09, 0.01];
+const ART_GRADE_W = [0, 0.40, 0.40, 0.18, 0.02];
+const ART_ALLY = [0, 0.05, 0.08, 0.10];
+let artMult = "1", artStages = "10", artZobo = 0, artAlly = 0;
+function artCalc(mult, S, zi, ally) {
+  const w = ART_ZOBOS[zi].win;
+  let pFight = 0, eLoot = 0;
+  ART_TIMER.forEach(pr => { if (pr[0] <= S) { pFight += pr[1]; eLoot += pr[1] * (pr[0] - 1); } });
+  eLoot += (1 - pFight) * S;
+  const bonus = 1 + ART_ALLY[ally];
+  const lossF = 1 - 0.3 * pFight * (1 - w);
+  const loot = {};
+  Object.keys(ART_CHEST).forEach(k => { loot[k] = ART_CHEST[k] * eLoot * mult * bonus * lossF; });
+  const eWin = pFight * w;
+  const grades = ART_GRADE_N.map((p, i) => eLoot * p + eWin * ART_GRADE_W[i]);
+  const torchNet = loot.torch - mult * (eLoot + pFight);
+  return { pFight, eLoot, eWin, loot, grades, torchNet, lossF };
+}
+function fmtEV(n) {
+  const a = Math.abs(n);
+  if (a >= 1000) return Math.round(n).toLocaleString("en-US");
+  if (a >= 100) return String(Math.round(n * 10) / 10);
+  if (a >= 1) return String(Math.round(n * 100) / 100);
+  return String(Math.round(n * 10000) / 10000);
+}
+function updateArt() {
+  const t = I18N[lang]; const el = $("art-result"); if (!el) return;
+  const r = artCalc(Math.max(1, parseInt(artMult) || 1), Math.max(1, parseInt(artStages) || 1), artZobo, artAlly);
+  const R = t.artRes;
+  const row = (label, v) => '<div class="tr-row"><span>' + label + '</span><b>' + v + '</b></div>';
+  el.innerHTML = '<div class="toolres">'
+    + '<div class="tr-row big"><span>' + R.pinball + '</span><b>' + fmtEV(r.loot.pinball) + '</b></div>'
+    + row(R.candy, fmtEV(r.loot.candy))
+    + row(R.torch, fmtEV(r.torchNet))
+    + row(R.capsule, fmtEV(r.loot.capsule))
+    + row(R.bento, fmtEV(r.loot.bento))
+    + row(R.wishbox, fmtEV(r.loot.wishbox))
+    + row(R.glitter, fmtEV(r.loot.glitter))
+    + '<div class="tr-sub">' + t.artGrades + '</div>'
+    + ["D", "C", "B", "A", "S"].map((g, i) => row(g, fmtEV(r.grades[i]))).join("")
+    + '<div class="toolmsg">' + t.artDetail(fmtEV(r.eLoot), Math.round(r.pFight * 100), Math.round(r.eWin * 100)) + '</div>'
+    + '</div>';
+}
+/* Zobo Shooter: expected chests per shot from community research guides.
+   Shocker is the measured anchor (0.01698); the others follow the guides' relative
+   differences (Shaman -0.9% vs Shocker, Nurse/Patient -8.5% vs Shaman, Two-Headed -18.7%
+   and Hanger/Shotgun -21% vs the best). The evolution tier's accuracy bonus scales the
+   value linearly (guide example: Shocker at +10% is about 0.01868). */
+const SHT_BASE = [
+  { key: "shocker", ev: 0.01698 },
+  { key: "shaman", ev: 0.01698 / 1.009 },
+  { key: "nurse", ev: 0.01698 / 1.009 * 0.915 },
+  { key: "twoheaded", ev: 0.01698 * 0.813 },
+  { key: "hanger", ev: 0.01698 * 0.79 }
+];
+const SHT_TIERS = [0, 0.025, 0.05, 0.075, 0.10];
+const SHT_SHAMAN_DIST = [[2, 30], [3, 35], [5, 24], [10, 10], [20, 1]];
+let shtTier = 3;
+function shtCalc(tier) { const f = 1 + SHT_TIERS[tier]; return SHT_BASE.map(z => ({ key: z.key, ev: z.ev * f })); }
+function updateSht() {
+  const t = I18N[lang]; const el = $("sht-result"); if (!el) return;
+  const rows = shtCalc(shtTier);
+  const best = rows[0];
+  el.innerHTML = '<div class="toolres">'
+    + '<div class="tr-row big"><span>' + t.shtBestLabel + '</span><b>' + t.shtZobos[best.key] + '</b></div>'
+    + '<div class="toolmsg">' + t.shtBestMsg(best.ev.toFixed(5), fmtEV(best.ev * 100)) + '</div>'
+    + rows.map((z, i) => '<div class="tr-row' + (i === 0 ? " hl" : "") + '"><span>' + t.shtZobos[z.key] + '</span><b>' + z.ev.toFixed(5) + '</b></div>').join("")
+    + '</div>';
+}
+function renderTools3() {
+  const t = I18N[lang];
+  if (!$("artrows")) return;
+  $("t-arttitle").textContent = t.artTitle; $("t-artintro").textContent = t.artIntro; $("t-artnote").textContent = t.artNote;
+  $("t-shttitle").textContent = t.shtTitle; $("t-shtintro").textContent = t.shtIntro; $("t-shtnote").textContent = t.shtNote;
+  $("artrows").innerHTML = '<div class="planrow"><label for="art-mult">' + t.artMult + '</label><input type="number" id="art-mult" min="1" step="1" inputmode="numeric" value="' + artMult + '"></div>'
+    + '<div class="planrow"><label for="art-stages">' + t.artStages + '</label><input type="number" id="art-stages" min="1" step="1" inputmode="numeric" value="' + artStages + '"></div>'
+    + '<div class="planrow"><label for="art-zobo">' + t.artZobo + '</label><select id="art-zobo">' + ART_ZOBOS.map((z, i) => '<option value="' + i + '"' + (i === artZobo ? " selected" : "") + '>' + z.name + ' (' + Math.round(z.win * 100) + '%)</option>').join("") + '</select></div>'
+    + '<div class="planrow"><label for="art-ally">' + t.artAlly + '</label><select id="art-ally">' + t.artAllyOpts.map((o, i) => '<option value="' + i + '"' + (i === artAlly ? " selected" : "") + '>' + o + '</option>').join("") + '</select></div>';
+  $("shtrows").innerHTML = '<div class="planrow"><label for="sht-tier">' + t.shtTier + '</label><select id="sht-tier">' + t.shtTierOpts.map((o, i) => '<option value="' + i + '"' + (i === shtTier ? " selected" : "") + '>' + o + '</option>').join("") + '</select></div>';
+  $("sht-dist").innerHTML = '<div class="toolres"><div class="tr-sub">' + t.shtDistTitle + '</div>'
+    + SHT_SHAMAN_DIST.map(d => '<div class="tr-row"><span>' + t.shtChests(d[0]) + '</span><b>' + d[1] + '%</b></div>').join("")
+    + '<div class="tr-row"><span>' + t.shtDistExp + '</span><b>4.05</b></div></div>';
+  updateArt(); updateSht();
+}
+/* ============ TOOL 9: resource optimization planner ============
+   Daily income reuses the income planner's community-shared estimate (419 + Tree + Horde).
+   The plan walks the existing 3-day rotation (mainEvent) from today to the reach date and
+   attaches a save/spend policy per block. Fertilizer 7,200 is the T4 guide figure. */
+let optHave = "", optTree = 400, optHorde = 330, optGoal = 10000, optCustom = "", optFert = "";
+function optGoalAmount() { return optGoal === -1 ? (parseFloat(optCustom) || 0) : optGoal; }
+function updateOpt() {
+  const t = I18N[lang]; const el = $("opt-result"); if (!el) return;
+  const daily = 419 + optTree + optHorde;
+  const have = Math.max(0, parseFloat(optHave) || 0);
+  const goal = optGoalAmount();
+  const fmt = n => Math.round(n).toLocaleString("en-US");
+  if (!(goal > 0)) { el.innerHTML = '<div class="toolmsg">' + t.optNeedGoal + '</div>'; return; }
+  const remain = goal - have;
+  let fertHtml = "";
+  if (optGoal === 40000) {
+    fertHtml = '<div class="toolmsg">' + t.optFertNeed + '</div>';
+    if (optFert !== "" && !isNaN(parseFloat(optFert))) {
+      const more = 7200 - parseFloat(optFert);
+      fertHtml += '<div class="toolmsg">' + (more > 0 ? t.optFertMore(fmt(more)) : t.optFertOk) + '</div>';
+    }
+  }
+  if (remain <= 0) {
+    el.innerHTML = '<div class="toolres"><div class="toolmsg">' + t.optDone + '</div>'
+      + '<div class="tr-row"><span>' + t.optDaily + '</span><b>' + fmt(daily) + '</b></div></div>' + fertHtml;
+    return;
+  }
+  const days = Math.ceil(remain / daily);
+  const today = todayJST();
+  const reach = keyAdd(today, days);
+  const meT = mainEvent(today);
+  let html = '<div class="toolres">'
+    + '<div class="tr-row big"><span>' + t.optDaysLabel + '</span><b>' + t.optDays(days) + '</b></div>'
+    + '<div class="tr-row"><span>' + t.optReach + '</span><b>' + fmtDate(reach) + '</b></div>'
+    + '<div class="tr-row"><span>' + t.optShort + '</span><b>' + fmt(remain) + '</b></div>'
+    + '<div class="tr-row"><span>' + t.optDaily + '</span><b>' + fmt(daily) + '</b></div>'
+    + '<div class="tr-sub">' + t.optToday + '</div>'
+    + '<div class="optblk"><span class="ob-ev" style="background:' + EV[meT.key].color + '"></span><span class="ob-head">' + evName(meT.key) + '</span><br>' + t.optPolicy[meT.key] + '</div>'
+    + '<div class="tr-sub">' + t.optBlocksTitle + '</div>';
+  let bs = keyAdd(today, -(meT.day - 1)), n = 0, capped = false;
+  while (diffDays(bs, reach) <= 0) {
+    if (n >= 30) { capped = true; break; }
+    const bk = mainEvent(bs).key;
+    html += '<div class="optblk"><span class="ob-ev" style="background:' + EV[bk].color + '"></span><span class="ob-head">' + fmtShort(bs) + '〜' + fmtShort(keyAdd(bs, 2)) + ' ' + evName(bk) + '</span><br>' + t.optPolicy[bk] + '</div>';
+    n++; bs = keyAdd(bs, 3);
+  }
+  if (capped) html += '<div class="toolmsg">' + t.optMore + '</div>';
+  html += '</div>' + fertHtml;
+  el.innerHTML = html;
+}
+function renderTools4() {
+  const t = I18N[lang];
+  if (!$("optrows")) return;
+  $("t-opttitle").textContent = t.optTitle; $("t-optintro").textContent = t.optIntro; $("t-optnote").textContent = t.optNote;
+  $("optrows").innerHTML = '<div class="planrow"><label for="opt-have">' + t.optHave + '</label><input type="number" id="opt-have" min="0" step="1" inputmode="numeric" value="' + optHave + '"></div>'
+    + '<div class="planrow"><label>' + t.planBase + '</label><span class="pval">419</span></div>'
+    + '<div class="planrow"><label for="opt-tree">' + t.planTree + '</label><select id="opt-tree">' + t.treeOpts.map(o => '<option value="' + o[0] + '"' + (o[0] === optTree ? " selected" : "") + '>' + o[1] + '</option>').join("") + '</select></div>'
+    + '<div class="planrow"><label for="opt-horde">' + t.planHorde + '</label><select id="opt-horde">' + t.hordeOpts.map(o => '<option value="' + o[0] + '"' + (o[0] === optHorde ? " selected" : "") + '>' + o[1] + '</option>').join("") + '</select></div>'
+    + '<div class="planrow"><label for="opt-goal">' + t.optGoal + '</label><select id="opt-goal">' + t.optGoalOpts.map(o => '<option value="' + o[0] + '"' + (o[0] === optGoal ? " selected" : "") + '>' + o[1] + '</option>').join("") + '</select></div>'
+    + (optGoal === -1 ? '<div class="planrow"><label for="opt-custom">' + t.optCustom + '</label><input type="number" id="opt-custom" min="0" step="1" inputmode="numeric" value="' + optCustom + '"></div>' : "")
+    + '<div class="planrow"><label for="opt-fert">' + t.optFert + '</label><input type="number" id="opt-fert" min="0" step="1" inputmode="numeric" value="' + optFert + '"></div>';
+  const rb = $("opt-reset"); if (rb) rb.textContent = t.resetBtn;
+  $("opt-memos").innerHTML = '<div class="optmemo"><div class="om-label">' + t.optMemoLabel + '</div><ul>' + t.optMemos.map(m => '<li>' + m + '</li>').join("") + '</ul></div>';
+  updateOpt();
 }
 function nextEventRun(evKey) {
   const today = todayJST();
@@ -1944,7 +2287,7 @@ function renderMaterials() {
     cr.innerHTML = matFilter ? "" : '<div class="nodata">' + t.charNoData + '</div>';
   }
 }
-function renderAll() { renderStatic(); renderStatus(); renderRecPacks(); renderCalendar(); renderBuffNote(); renderEvo(); renderPacks(); renderCodes(); renderHistory(); renderMaterials(); renderTimes(); renderFaq(); renderTools(); renderTools2(); }
+function renderAll() { renderStatic(); renderStatus(); renderRecPacks(); renderCalendar(); renderBuffNote(); renderEvo(); renderPacks(); renderCodes(); renderHistory(); renderMaterials(); renderTimes(); renderFaq(); renderTools(); renderTools2(); renderTools3(); renderTools4(); }
 
 /* ============ EVENTS ============ */
 $("tzseg").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; tz = b.dataset.tz; document.querySelectorAll("#tzseg button").forEach(x => x.classList.toggle("on", x === b)); renderStatus(); renderRecPacks(); renderTimes(); });
@@ -1961,6 +2304,11 @@ $("acc-tools").addEventListener("input", e => { const id = e.target.id; if (id =
 $("acc-tools").addEventListener("change", e => { if (e.target.id === "plan-tree") { planTree = Number(e.target.value); updatePlan(); } else if (e.target.id === "plan-horde") { planHorde = Number(e.target.value); updatePlan(); } });
 $("acc-tools").addEventListener("input", e => { const id = e.target.id; if (!id) return;
   if (id === "farm-count") { farmCount = e.target.value; updateFarm(); }
+  else if (id === "opt-have") { optHave = e.target.value; updateOpt(); }
+  else if (id === "opt-custom") { optCustom = e.target.value; updateOpt(); }
+  else if (id === "opt-fert") { optFert = e.target.value; updateOpt(); }
+  else if (id === "art-mult") { artMult = e.target.value; updateArt(); }
+  else if (id === "art-stages") { artStages = e.target.value; updateArt(); }
   else if (id.indexOf("gr-q") === 0) { grQty[Number(id.slice(4))] = e.target.value; updateGR(); }
   else if (id.indexOf("sv-ts") === 0) { const x = svTreasures[Number(id.slice(5))]; if (x) { x.size = Math.max(1, Math.min(8, parseInt(e.target.value) || 1)); renderSolverBoard(); } }
   else if (id.indexOf("sv-tc") === 0) { const x = svTreasures[Number(id.slice(5))]; if (x) { x.count = Math.max(0, Math.min(20, parseInt(e.target.value) || 0)); renderSolverBoard(); } }
@@ -1972,6 +2320,12 @@ $("acc-tools").addEventListener("change", e => { const id = e.target.id; if (!id
   else if (id === "sv-bomb-on") { svBombOn = !!e.target.checked; renderSolver(); }
   else if (id.indexOf("sv-ts") === 0 || id.indexOf("sv-tc") === 0) { svPresetId = ""; renderSolverControls(); renderSolverBoard(); }
   else if (id.indexOf("rm-c") === 0) { const i = Number(id.slice(4)); rmChecks[i] = e.target.checked; saveRoadmap(); renderRoadmap(); }
+  else if (id === "opt-tree") { optTree = Number(e.target.value); updateOpt(); }
+  else if (id === "opt-horde") { optHorde = Number(e.target.value); updateOpt(); }
+  else if (id === "opt-goal") { optGoal = Number(e.target.value); renderTools4(); }
+  else if (id === "art-zobo") { artZobo = Number(e.target.value); updateArt(); }
+  else if (id === "art-ally") { artAlly = Number(e.target.value); updateArt(); }
+  else if (id === "sht-tier") { shtTier = Number(e.target.value); updateSht(); }
 });
 $("acc-tools").addEventListener("click", e => {
   const cell = e.target.closest("[data-svcell]");
@@ -1980,6 +2334,13 @@ $("acc-tools").addEventListener("click", e => {
   if (quick) { const s = Number(quick.getAttribute("data-svquick")); const ex = svTreasures.find(x => x.size === s); if (ex) ex.count = Math.min(20, (ex.count || 0) + 1); else if (svTreasures.length < 6) svTreasures.push({ size: s, count: 1 }); svPresetId = ""; renderSolver(); return; }
   const fw = e.target.closest("[data-fw]");
   if (fw) { farmTarget = Number(fw.getAttribute("data-fw")); document.querySelectorAll("#farmtargets button").forEach(b => b.classList.toggle("on", Number(b.getAttribute("data-fw")) === farmTarget)); updateFarm(); return; }
+  if (e.target.id === "calc-reset") { calcQty = RES_CALC.map(() => ""); calcPrice = ""; const cp = $("calc-price"); if (cp) cp.value = ""; renderTools(); return; }
+  if (e.target.id === "opt-reset") { optHave = ""; optTree = 400; optHorde = 330; optGoal = 10000; optCustom = ""; optFert = ""; renderTools4(); return; }
+  if (e.target.id === "gr-reset") { grQty = GR_TILES.map(() => ""); renderTools2(); return; }
+  if (e.target.id === "rm-reset") { rmChecks = []; saveRoadmap(); renderRoadmap(); return; }
+  if (e.target.id === "farm-clear") { farmCount = ""; const fi = $("farm-count"); if (fi) fi.value = ""; updateFarm(); return; }
+  const fadd = e.target.closest("[data-fadd]");
+  if (fadd) { farmCount = String((parseFloat(farmCount) || 0) + Number(fadd.getAttribute("data-fadd"))); const fi = $("farm-count"); if (fi) fi.value = farmCount; updateFarm(); return; }
   const del = e.target.closest("[data-svdel]");
   if (del) { svTreasures.splice(Number(del.getAttribute("data-svdel")), 1); if (!svTreasures.length) svTreasures.push({ size: 2, count: 1 }); svPresetId = ""; renderSolver(); return; }
   if (e.target.id === "sv-add") { if (svTreasures.length < 6) svTreasures.push({ size: 2, count: 1 }); svPresetId = ""; renderSolver(); return; }
