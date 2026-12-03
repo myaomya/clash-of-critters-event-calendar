@@ -226,6 +226,18 @@
   /* ===== ruby (Ignis Gem) price ===== */
   .ruby { white-space: nowrap; font-weight: 600; }
   .rubyic { width: 15px; height: 15px; vertical-align: -2px; margin-right: 3px; }
+  /* ===== icons: unified inline-SVG line set + real game item/event images (hotlinked, auto-hidden on failure) ===== */
+  .ic { width: 20px; height: 20px; flex: none; color: var(--accent); }
+  .acc > summary .secttl { display: inline-flex; align-items: center; gap: 9px; min-width: 0; }
+  .toolbox h3 .ic { width: 19px; height: 19px; }
+  .sumrow .ic { width: 17px; height: 17px; align-self: center; color: var(--sub); }
+  .faqitem .q .ic { width: 16px; height: 16px; margin-top: 3px; }
+  .ic-inline { width: 16px; height: 16px; vertical-align: -3px; margin-right: 4px; color: var(--accent); }
+  .resic { width: 17px; height: 17px; vertical-align: -3px; margin-right: 4px; object-fit: contain; }
+  .evic { width: 19px; height: 19px; vertical-align: -4px; margin-right: 5px; object-fit: contain; }
+  .evchip .evic, .evbadge .evic, .recpack .rp-ev .evic { width: 15px; height: 15px; vertical-align: -2px; margin-right: 2px; }
+  .timerow .tlabel .evic { width: 17px; height: 17px; vertical-align: -3px; }
+  .matrow .mname .resic { width: 18px; height: 18px; }
   .recpack .rp-stat { display: flex; align-items: baseline; gap: 8px; margin-top: 5px; }
   .rp-lab { font-size: 11px; color: var(--faint); font-weight: 700; letter-spacing: .03em; flex: none; min-width: 54px; }
   /* ===== gift codes / release history / materials ===== */
@@ -244,7 +256,7 @@
   .timerow .tnote { font-size: 12.5px; color: var(--sub); margin-top: 4px; line-height: 1.6; }
   .faqlist { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
   .faqitem { background: var(--buffrow); border-radius: 12px; padding: 12px 14px; }
-  .faqitem .q { font-size: 15px; font-weight: 700; line-height: 1.5; }
+  .faqitem .q { font-size: 15px; font-weight: 700; line-height: 1.5; display: flex; gap: 7px; align-items: flex-start; }
   .faqitem .a { font-size: 13.5px; color: var(--sub); line-height: 1.6; margin-top: 4px; }
   .copybtn { margin-left: auto; border: 0; background: var(--filter-on-bg); color: var(--filter-on-text); border-radius: 999px; padding: 7px 16px; font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit; min-height: 38px; }
   .coderow .cmeta { width: 100%; font-size: 12.5px; color: var(--sub); line-height: 1.5; }
@@ -271,10 +283,26 @@
   .charrow .cname { font-weight: 700; font-size: 15px; }
   .charrow .cevrow { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
   .charrow .cmat { font-size: 12px; color: var(--sub); }
+  /* ===== priority section (added 2026-12-03) ===== */
+  .pribox { background: var(--buffrow); border-radius: 12px; padding: 12px 14px; margin-top: 10px; }
+  .pri-pr { font-size: 13.5px; line-height: 1.6; padding-left: 14px; position: relative; }
+  .pri-pr + .pri-pr { margin-top: 6px; }
+  .pri-pr::before { content: ""; position: absolute; left: 0; top: 8px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  .pri-sec { font-weight: 700; font-size: 15px; margin: 18px 0 2px; }
+  .pri-step { font-size: 13.5px; line-height: 1.6; margin-top: 6px; }
+  .pri-note { font-size: 12.5px; color: var(--sub); line-height: 1.6; margin-top: 8px; }
+  .prirow { margin-top: 10px; }
+  .prirank { font-size: 12.5px; font-weight: 700; color: var(--accent); margin-bottom: 6px; }
+  .priitems { display: flex; flex-wrap: wrap; gap: 6px; }
+  .prichip { display: inline-flex; align-items: center; gap: 6px; background: var(--buffrow); border-radius: 999px; padding: 3px 10px 3px 3px; font-size: 13px; line-height: 1.4; }
+  .prichip img { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; background: var(--buff-img-bg); flex: none; }
+  .prichip .priname { font-weight: 600; }
+  .prichip .pritag { font-size: 11px; color: var(--sub); border: 1px solid var(--line); border-radius: 999px; padding: 1px 6px; white-space: nowrap; }
+  #priseg { flex-wrap: wrap; margin: 14px 0 2px; }
   .charresults .nodata { font-size: 13px; color: var(--sub); padding: 2px; }
   /* ===== tools (pack value calculator / pinball planner) ===== */
   .toolbox { background: var(--buffrow); border-radius: 14px; padding: 16px; margin-top: 14px; }
-  .toolbox h3 { font-size: 16px; font-weight: 700; }
+  .toolbox h3 { font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
   .toolbox p.intro { color: var(--sub); font-size: 13.5px; margin-top: 6px; line-height: 1.6; }
   .calcrows { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; margin-top: 12px; }
   .calcrow { display: flex; align-items: center; gap: 8px; }
@@ -444,14 +472,14 @@
   </header>
 
   <section id="summary">
-    <div class="sumrow"><span class="sumlabel" id="t-ongoing"></span><span class="sumval" id="now-main"></span><span class="sumsub" id="now-main-sub"></span><span class="sumcd" id="cd-main"></span></div>
-    <div class="sumrow"><span class="sumlabel" id="t-ongoingpaid"></span><span class="sumval" id="now-sub"></span><span class="sumsub" id="now-sub-sub"></span></div>
-    <div class="sumrow"><span class="sumlabel" id="t-nextnew"></span><span class="sumval" id="next-new"></span><span class="sumsub" id="next-new-sub"></span><span class="sumcd" id="cd-new"></span></div>
-    <div class="sumrow"><span class="sumlabel" id="t-recshort"></span><span class="sumval" id="sum-rec"></span><button class="sumgo" id="sum-rec-go"></button></div>
+    <div class="sumrow"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/></svg><span class="sumlabel" id="t-ongoing"></span><span class="sumval" id="now-main"></span><span class="sumsub" id="now-main-sub"></span><span class="sumcd" id="cd-main"></span></div>
+    <div class="sumrow"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12.5v-9h9L21 12l-8.5 8.5z"/><circle cx="8" cy="8" r="1.6"/></svg><span class="sumlabel" id="t-ongoingpaid"></span><span class="sumval" id="now-sub"></span><span class="sumsub" id="now-sub-sub"></span></div>
+    <div class="sumrow"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.6l2.55 5.2 5.75.8-4.15 4.05 1 5.7L12 16.7l-5.15 2.65 1-5.7L3.7 9.6l5.75-.8z"/></svg><span class="sumlabel" id="t-nextnew"></span><span class="sumval" id="next-new"></span><span class="sumsub" id="next-new-sub"></span><span class="sumcd" id="cd-new"></span></div>
+    <div class="sumrow"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5"/><path d="M12 12v9"/></svg><span class="sumlabel" id="t-recshort"></span><span class="sumval" id="sum-rec"></span><button class="sumgo" id="sum-rec-go"></button></div>
   </section>
 
   <details class="acc" id="acc-times">
-    <summary><span id="t-times">時刻ボード</span><span class="chev">▾</span></summary>
+    <summary><span class="secttl"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="t-times">時刻ボード</span></span><span class="chev">▾</span></summary>
     <div class="accbody">
       <p class="intro" id="t-timesintro">ゾンビラッシュの開催枠・日次リセットなど、時刻に関する情報をまとめました。時刻表示は JST／UTC の切り替えに対応しています。</p>
       <div class="timeslist" id="timeslist"></div>
@@ -460,7 +488,7 @@
   </details>
 
   <details class="acc" id="acc-cal" open>
-    <summary><span id="t-rotation"></span><span class="chev">▾</span></summary>
+    <summary><span class="secttl"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M8 3v4"/><path d="M16 3v4"/></svg><span id="t-rotation"></span></span><span class="chev">▾</span></summary>
     <div class="panel">
     <div class="nowline"><span id="t-nowlabel"></span><span class="evname" id="now-ev"></span><span class="pill" id="now-count"></span></div>
     <div class="sched" id="t-sched"></div>
@@ -488,7 +516,7 @@
   </details>
 
   <details class="acc" id="acc-rec">
-    <summary><span id="t-recpacks"></span><span class="chev">▾</span></summary>
+    <summary><span class="secttl"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.6l2.55 5.2 5.75.8-4.15 4.05 1 5.7L12 16.7l-5.15 2.65 1-5.7L3.7 9.6l5.75-.8z"/></svg><span id="t-recpacks"></span></span><span class="chev">▾</span></summary>
     <div class="accbody">
       <p class="intro" id="recnote" style="display:none"></p>
       <div class="recgrid" id="recgrid"></div>
@@ -499,7 +527,7 @@
   <div class="ad-slot" id="ad-slot-1"><div class="ad-sp"><!-- admax --><script src="https://adm.shinobi.jp/s/2d115075d167ab8e1ef2480aeeb32bdb"></script><!-- admax --></div><div class="ad-pc"><!-- admax --><script src="https://adm.shinobi.jp/s/e591576942cc6f8f25697b5252aed2cb"></script><!-- admax --></div></div>
 
   <details class="acc" id="acc-packs">
-    <summary><span id="t-packs"></span><span class="chev">▾</span></summary>
+    <summary><span class="secttl"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5"/><path d="M12 12v9"/></svg><span id="t-packs"></span></span><span class="chev">▾</span></summary>
     <div class="accbody">
     <p class="intro" id="t-packsintro"></p>
     <div class="packctrl">
@@ -528,11 +556,11 @@
   </details>
 
   <details class="acc" id="acc-tools">
-    <summary><span id="t-tools">便利ツール</span><span class="chev">▾</span></summary>
+    <summary><span class="secttl"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg><span id="t-tools">便利ツール</span></span><span class="chev">▾</span></summary>
     <div class="accbody">
       <p class="intro" id="t-toolsintro">パックの Value % を自分で計算できる計算機と、1日のピンボール収入を見積もるプランナーです。</p>
       <div class="toolbox">
-        <h3 id="t-calctitle">パックValue計算機</h3>
+        <h3><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7.5h7"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 15.5h.01M12 15.5h.01M15.5 15.5h.01"/></svg><span id="t-calctitle">パックValue計算機</span></h3>
         <p class="intro" id="t-calcintro">パックの内容（資源の数量）と価格を入力すると、パック一覧と同じ単価で Value % を計算します。イベント素材や Candy などは計算に含まれません。</p>
         <div class="calcrows" id="calcrows"></div>
         <div class="calcprice"><label for="calc-price" id="t-calcprice">パック価格（USD）</label><input type="number" id="calc-price" min="0" step="0.01" inputmode="decimal" placeholder="4.99"></div>
@@ -540,14 +568,14 @@
         <div id="calc-result"></div>
       </div>
       <div class="toolbox">
-        <h3 id="t-plantitle">ピンボール収支プランナー</h3>
+        <h3><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><path d="M7.5 20v-6M12 20V6M16.5 20v-9"/></svg><span id="t-plantitle">ピンボール収支プランナー</span></h3>
         <p class="intro" id="t-planintro">1日に得られるピンボールの目安を試算します。イベントに回せる量や、目標まで貯める日数の目安にどうぞ。</p>
         <div class="planrows" id="planrows"></div>
         <div id="plan-result"></div>
         <p class="fxnote" id="t-plannote"></p>
       </div>
       <div class="toolbox">
-        <h3 id="t-farmtitle"></h3>
+        <h3><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 18.5C5.5 11 11 5 19.5 4.5c.5 8.5-5 14-13 14"/><path d="M5.5 18.5C7.5 13 11 9.5 15.5 7.5"/></svg><span id="t-farmtitle"></span></h3>
         <p class="intro" id="t-farmintro"></p>
         <div class="calcrows" id="farmrows"></div>
         <div class="sv-quick" id="farmquick" style="margin-top:10px"></div>
@@ -556,7 +584,7 @@
         <p class="fxnote" id="t-farmnote"></p>
       </div>
       <div class="toolbox">
-        <h3 id="t-grtitle"></h3>
+        <h3><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M3.5 9.2h17M3.5 14.8h17M9.2 3.5v17M14.8 3.5v17"/></svg><span id="t-grtitle"></span></h3>
         <p class="intro" id="t-grintro"></p>
         <div class="calcrows" id="grrows"></div>
         <div class="sv-actions"><button type="button" id="gr-reset"></button></div>
@@ -564,7 +592,7 @@
         <p class="fxnote" id="t-grnote"></p>
       </div>
       <div class="toolbox">
-        <h3 id="t-svtitle"></h3>
+        <h3><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 12V3.5M12 12l6.2 6.2"/></svg><span id="t-svtitle"></span></h3>
         <p class="intro" id="t-svintro"></p>
         <div class="sv-ctrl" id="sv-ctrl"></div>
         <div class="sv-treasure" id="sv-treasure"></div>
@@ -575,7 +603,7 @@
         <p class="fxnote" id="t-svnote"></p>
       </div>
       <div class="toolbox">
-        <h3 id="t-rmtitle"></h3>
+        <h3><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21.5v-17"/><path d="M5 5c3.5-1.8 6.5 1.8 11 0v8.5c-4.5 1.8-7.5-1.8-11 0"/></svg><span id="t-rmtitle"></span></h3>
         <p class="intro" id="t-rmintro"></p>
         <div class="rm-bar"><div id="rm-barfill" style="width:0%"></div></div>
         <div class="rm-steps" id="rm-steps"></div>
@@ -584,14 +612,14 @@
         <p class="fxnote" id="t-rmnote"></p>
       </div>
       <div class="toolbox">
-        <h3 id="t-arttitle"></h3>
+        <h3><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10l3.5 5L12 20.5 3.5 9 7 4z"/><path d="M3.5 9h17"/><path d="M8.5 9L12 20.5 15.5 9"/><path d="M8.5 9L10 4M15.5 9L14 4"/></svg><span id="t-arttitle"></span></h3>
         <p class="intro" id="t-artintro"></p>
         <div class="planrows" id="artrows"></div>
         <div id="art-result"></div>
         <p class="fxnote" id="t-artnote"></p>
       </div>
       <div class="toolbox">
-        <h3 id="t-shttitle"></h3>
+        <h3><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none"/></svg><span id="t-shttitle"></span></h3>
         <p class="intro" id="t-shtintro"></p>
         <div class="planrows" id="shtrows"></div>
         <div id="sht-result"></div>
@@ -599,7 +627,7 @@
         <p class="fxnote" id="t-shtnote"></p>
       </div>
       <div class="toolbox">
-        <h3 id="t-opttitle"></h3>
+        <h3><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5h8M18.5 7.5H20"/><circle cx="15" cy="7.5" r="2.3"/><path d="M4 16.5h2.5M13 16.5h7"/><circle cx="9.5" cy="16.5" r="2.3"/></svg><span id="t-opttitle"></span></h3>
         <p class="intro" id="t-optintro"></p>
         <div class="planrows" id="optrows"></div>
         <div class="sv-actions"><button type="button" id="opt-reset"></button></div>
@@ -610,8 +638,21 @@
     </div>
   </details>
 
+  <details class="acc" id="acc-priority">
+    <summary><span class="secttl"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20v-6M10 20V9M16 20V4"/><path d="M2.5 20h19"/></svg><span id="t-priority">育成優先度・進化ルート</span></span><span class="chev">▾</span></summary>
+    <div class="accbody">
+      <p class="intro" id="t-priorityintro"></p>
+      <div class="pribox" id="pri-principles"></div>
+      <div class="pri-sec" id="pri-dojotitle"></div>
+      <div class="pribox" id="pri-dojo"></div>
+      <div class="seg" id="priseg"></div>
+      <div id="pri-body"></div>
+      <p class="fxnote" id="t-prioritynote"></p>
+    </div>
+  </details>
+
   <details class="acc" id="acc-codes">
-    <summary><span id="t-codes">ギフトコード一覧</span><span class="chev">▾</span></summary>
+    <summary><span class="secttl"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a3 3 0 0 0 0 6v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a3 3 0 0 0 0-6z"/><path d="M13 7v2M13 11v2M13 15v2"/></svg><span id="t-codes">ギフトコード一覧</span></span><span class="chev">▾</span></summary>
     <div class="accbody">
       <p class="intro" id="t-codesintro">モンスターサバイバル（モンサバ）の公式ギフトコード一覧です。コードはタップでコピーできます。コードは予告なく終了する場合があるため、お早めにご利用ください。</p>
       <div class="codelist" id="codelist"></div>
@@ -621,7 +662,7 @@
   </details>
 
   <details class="acc" id="acc-history">
-    <summary><span id="t-history">新キャラ・アップデート履歴</span><span class="chev">▾</span></summary>
+    <summary><span class="secttl"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5V10h5.5"/><path d="M4.2 10a8.5 8.5 0 1 1-.6 4"/><path d="M12 8v4.2l3 1.8"/></svg><span id="t-history">新キャラ・アップデート履歴</span></span><span class="chev">▾</span></summary>
     <div class="accbody">
       <p class="intro" id="t-historyintro">モンスターサバイバル（モンサバ）の新タタ（新キャラ）実装履歴です。新キャラは隔週水曜日に実装されます。過去の実装日とバージョンをまとめています。</p>
       <div class="histlist" id="histlist"></div>
@@ -629,7 +670,7 @@
   </details>
 
   <details class="acc" id="acc-materials">
-    <summary><span id="t-materials">素材の逆引き（入手イベント）</span><span class="chev">▾</span></summary>
+    <summary><span class="secttl"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5L16.7 16.7"/></svg><span id="t-materials">素材の逆引き（入手イベント）</span></span><span class="chev">▾</span></summary>
     <div class="accbody">
       <p class="intro" id="t-materialsintro">進化素材ごとに、必要なタタと、そのタタが進化できるイベント・次回開催日をまとめました。モンサバの素材集めの計画にご利用ください。</p>
       <div class="packctrl" style="margin-top:12px"><input type="text" id="charsearch" autocomplete="off"></div>
@@ -640,7 +681,7 @@
   </details>
 
   <details class="acc" id="acc-faq">
-    <summary><span id="t-faq">よくある質問</span><span class="chev">▾</span></summary>
+    <summary><span class="secttl"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.4 9.2A2.7 2.7 0 1 1 12 12.6v.4"/><path d="M12 17h.01"/></svg><span id="t-faq">よくある質問</span></span><span class="chev">▾</span></summary>
     <div class="accbody">
       <p class="intro" id="t-faqintro">公式FAQに載っている確定情報をまとめました。分からないことはここから確認できます。</p>
       <div class="faqlist" id="faqlist"></div>
@@ -651,14 +692,14 @@
   <div class="ad-slot" id="ad-slot-2"><div class="ad-sp"><!-- admax --><script src="https://adm.shinobi.jp/s/602ecef718933cd04f52b41cd5f1632b"></script><!-- admax --></div><div class="ad-pc"><!-- admax --><script src="https://adm.shinobi.jp/s/4909258637a41d79d01787c47ad9bef8"></script><!-- admax --></div></div>
 
   <details class="acc" id="acc-links">
-    <summary><span id="t-links"></span><span class="chev">▾</span></summary>
+    <summary><span class="secttl"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14.5a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 1 0-6.4-6.4l-1.5 1.5"/><path d="M14 9.5a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 1 0 6.4 6.4l1.5-1.5"/></svg><span id="t-links"></span></span><span class="chev">▾</span></summary>
     <div class="accbody">
       <div class="links" id="linklist"></div>
     </div>
   </details>
 
   <details class="acc" id="acc-about">
-    <summary><span>このサイトについて</span><span class="chev">▾</span></summary>
+    <summary><span class="secttl"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.8h.01"/></svg><span>このサイトについて</span></span><span class="chev">▾</span></summary>
     <div class="accbody seotext">
       <h3>モンスターサバイバル イベントカレンダー</h3>
       <p>モンスターサバイバル（Clash of Critters）の非公式イベントカレンダーです。今日開催中のイベントと今後のローテーション、新キャラ（新タタ）の実装日、課金パックの Value % ランキング、イベントごとのおすすめ進化を1ページで確認できます。表示は日本語・English・Русский・中文の4言語、時刻は JST／UTC の切り替えに対応しています。</p>
@@ -1273,6 +1314,54 @@ const I18N11 = {
     optNote:"※ 每日收入（基础419＋弹珠树＋僵尸潮）为依据玩家间流传公式的估算，实际收入会因进度与参加情况而不同。方针与备忘为依据攻略流传经验的参考，最佳做法会随情况变化。" }
 };
 Object.keys(I18N11).forEach(k => Object.assign(I18N[k], I18N11[k]));
+/* Strings for the priority section (added 2026-12-03) */
+const I18N12 = {
+  ja: { prio:"育成優先度・進化ルート", prioIntro:"属性ごとに、進化させる優先順と役割の目安をまとめました。強さの順位表（Tier表）ではなく、進化の進め方の目安です。タブで属性を切り替えられます。",
+    prioPr:["ホード（ゾンビラッシュ）のメタだけで進化を決めない。次のシーズンで弱体化されることがあります。","最初のT2は各属性でタンク1体＋DPS1体にするのが基本です。","T4オーラはホードでは機能しません。コモン（青）のタタは絶対に餌にしないでください。"],
+    prioDojoTitle:"道場と進化の段階",
+    prioDojo:["Dojo 2：T2×5（属性ごと）— バッジ：HP +20%","Dojo 3〜5：T3×1 → ×3 → ×6 — Dojo 3のバッジ：攻撃 +20%","Dojo 6〜7：T4×1 → ×3 — バッジ：草7は防御 +20%、岩6は攻撃 +20%"],
+    prioDojoNote:"道場を先に進めると、希少なウィッシュボックスや洗濯機を節約できます。",
+    prioOverall:"全体の目安（最新）：T4は Monkey = Lion > Puppy > Mantis > Butterfly/Crab の順。3体目のT4は属性で 岩 ＝ 雷 ＞ 草 ＞ 火 ＞＞ 水 の順。",
+    prioTier2:"T2 優先度", prioTier3:"T3 優先度", prioTier4:"T4 優先度",
+    prioRanks:{ top:"最優先", tank:"タンク（1体選ぶ）", next:"次点", invest:"T3で化ける", niche:"ニッチ", r1:"1st", r23:"2nd・3rd", r45:"4th・5th", r6:"6th", dps:"DPS", sup:"サポート", last:"最後に" },
+    prioTags:{ tank:"タンク", dps:"DPS", sup:"サポート", heal:"ヒーラー", easy:"進化が容易", meta:"メタ", cc:"CC", aoe:"AoE", stall:"耐久", boss:"ボス向け", gr:"GR向け", horde:"ホルデ向け" },
+    prioElems:{ water:"水", fire:"火", grass:"草", rock:"岩", thunder:"雷" },
+    prioNote:"※ 順序は目安です。元の資料内で表記が異なる箇所があり、最新の全体像を採用しています。進化に必要な素材や試練は「素材の逆引き」や進化ロードマップもご覧ください。" },
+  en: { prio:"Evolution Priority & Route", prioIntro:"A per-element guide to which Tatari to evolve first and what they do. This is a progression guide, not a strength ranking (tier list). Switch elements with the tabs.",
+    prioPr:["Don't choose evolutions based on the Horde meta alone — it can be weakened next season.","For your first T2s, take one tank and one DPS per element.","T4 auras don't work in the Horde. Never use Common (blue) Tatari as evolution fodder."],
+    prioDojoTitle:"Dojo stages",
+    prioDojo:["Dojo 2: 5 T2s (per element) — Badge: HP +20%","Dojo 3–5: 1 → 3 → 6 T3s — Dojo 3 badge: Atk +20%","Dojo 6–7: 1 → 3 T4s — Badges: Grass 7 Def +20%, Rock 6 Atk +20%"],
+    prioDojoNote:"Clearing Dojo stages first saves rare Wishboxes and washing machines.",
+    prioOverall:"Latest overall picture: T4 order is Monkey = Lion > Puppy > Mantis > Butterfly/Crab. For the third T4, the element order is Rock = Thunder > Grass > Fire >> Water.",
+    prioTier2:"T2 priority", prioTier3:"T3 priority", prioTier4:"T4 priority",
+    prioRanks:{ top:"Top priority", tank:"Tank (pick 1)", next:"Next", invest:"Shines at T3", niche:"Niche", r1:"1st", r23:"2nd–3rd", r45:"4th–5th", r6:"6th", dps:"DPS", sup:"Support", last:"Last" },
+    prioTags:{ tank:"Tank", dps:"DPS", sup:"Support", heal:"Healer", easy:"Easy to evolve", meta:"Meta", cc:"CC", aoe:"AoE", stall:"Stall", boss:"Boss", gr:"Gold Rush", horde:"Horde" },
+    prioElems:{ water:"Water", fire:"Fire", grass:"Grass", rock:"Rock", thunder:"Thunder" },
+    prioNote:"* The order is a guide. The source material lists some orders differently; the latest overall picture is used here. For evolution materials and trials, see the Materials lookup and the Evolution Roadmap." },
+  ru: { prio:"Приоритет эволюции", prioIntro:"По каждой стихии — кого эволюционировать в первую очередь и какую роль они играют. Это гайд по прогрессу, а не рейтинг силы (тир-лист). Переключайте стихии вкладками.",
+    prioPr:["Не выбирайте эволюции только по мете Орды — в следующем сезоне её могут ослабить.","Первые T2: по одному танку и одному DPS на каждую стихию.","Ауры T4 не работают в Орде. Никогда не используйте обычных (синих) Татари как корм для эволюции."],
+    prioDojoTitle:"Этапы Додзё",
+    prioDojo:["Додзё 2: 5× T2 (на стихию) — значок: HP +20%","Додзё 3–5: 1 → 3 → 6× T3 — значок Додзё 3: Атака +20%","Додзё 6–7: 1 → 3× T4 — значки: Трава 7 Защита +20%, Камень 6 Атака +20%"],
+    prioDojoNote:"Сначала пройдите Додзё — это экономит редкие Wishbox и стиральные машины.",
+    prioOverall:"Последняя общая картина: порядок T4 — Monkey = Lion > Puppy > Mantis > Butterfly/Crab. Для третьего T4 порядок стихий: Камень = Гроза > Трава > Огонь >> Вода.",
+    prioTier2:"Приоритет T2", prioTier3:"Приоритет T3", prioTier4:"Приоритет T4",
+    prioRanks:{ top:"В первую очередь", tank:"Танк (выбрать 1)", next:"Далее", invest:"Раскрывается на T3", niche:"Нишевые", r1:"1-е", r23:"2–3-е", r45:"4–5-е", r6:"6-е", dps:"DPS", sup:"Поддержка", last:"В последнюю очередь" },
+    prioTags:{ tank:"Танк", dps:"DPS", sup:"Поддержка", heal:"Лекарь", easy:"Легко эволюционировать", meta:"Мета", cc:"Контроль", aoe:"AoE", stall:"Затяжной бой", boss:"Босс", gr:"Gold Rush", horde:"Орда" },
+    prioElems:{ water:"Вода", fire:"Огонь", grass:"Трава", rock:"Камень", thunder:"Гроза" },
+    prioNote:"* Порядок — ориентир. В исходном материале есть расхождения; использована последняя общая картина. Материалы и испытания для эволюции — см. «Материалы» и «Дорожную карту эволюции»." },
+  zh: { prio:"培养优先级与进化路线", prioIntro:"按属性列出进化优先顺序与角色定位。这是进度指南，并非强度排行榜（Tier表）。可用标签切换属性。",
+    prioPr:["不要只看僵尸潮的版本强势来决定进化，下赛季可能会被削弱。","最初的T2，每个属性先练1个坦克＋1个输出。","T4光环在僵尸潮中无效。绝不要把普通（蓝色）塔塔当作进化材料。"],
+    prioDojoTitle:"道场阶段",
+    prioDojo:["道场2：T2×5（每属性）——徽章：生命 +20%","道场3～5：T3×1 → ×3 → ×6——道场3徽章：攻击 +20%","道场6～7：T4×1 → ×3——徽章：草7 防御 +20%、岩6 攻击 +20%"],
+    prioDojoNote:"先推进道场可节省稀有的许愿盒与洗衣机。",
+    prioOverall:"最新整体情况：T4顺序为 Monkey = Lion > Puppy > Mantis > Butterfly/Crab。第三只T4的属性顺序为 岩 ＝ 雷 ＞ 草 ＞ 火 ＞＞ 水。",
+    prioTier2:"T2 优先级", prioTier3:"T3 优先级", prioTier4:"T4 优先级",
+    prioRanks:{ top:"最优先", tank:"坦克（选1个）", next:"其次", invest:"升T3后发力", niche:"小众", r1:"第1位", r23:"第2～3位", r45:"第4～5位", r6:"第6位", dps:"输出", sup:"辅助", last:"最后" },
+    prioTags:{ tank:"坦克", dps:"输出", sup:"辅助", heal:"治疗", easy:"容易进化", meta:"强势", cc:"控制", aoe:"范围", stall:"拖延", boss:"Boss战", gr:"淘金热", horde:"僵尸潮" },
+    prioElems:{ water:"水", fire:"火", grass:"草", rock:"岩", thunder:"雷" },
+    prioNote:"※ 顺序仅供参考。原始资料中部分顺序表述不一，这里采用最新的整体情况。进化素材与试炼请参考「素材逆查」与「进化路线图」。" }
+};
+Object.keys(I18N12).forEach(k => Object.assign(I18N[k], I18N12[k]));
 
 /* FAQ: only facts confirmed in the official FAQ channel (2026-12-02). No estimates. */
 const FAQ = [
@@ -1363,6 +1452,7 @@ function renderStatic() {
   $("t-times").textContent = t.times; $("t-timesintro").textContent = t.timesIntro; $("t-timesnote").textContent = t.timesNote;
   $("t-faq").textContent = t.faq; $("t-faqintro").textContent = t.faqIntro;
   $("t-tools").textContent = t.tools; $("t-toolsintro").textContent = t.toolsIntro;
+  $("t-priority").textContent = t.prio; $("t-priorityintro").textContent = t.prioIntro; $("t-prioritynote").textContent = t.prioNote;
   $("t-calctitle").textContent = t.calcTitle; $("t-calcintro").textContent = t.calcIntro; $("t-calcprice").textContent = t.calcPriceLabel;
   $("t-plantitle").textContent = t.planTitle; $("t-planintro").textContent = t.planIntro; $("t-plannote").textContent = t.planNote;
   $("t-materials").textContent = t.materials; $("t-materialsintro").textContent = t.materialsIntro; $("t-materialsnote").textContent = t.materialsNote;
@@ -1375,11 +1465,11 @@ function renderStatic() {
 function renderStatus() {
   const t = I18N[lang], today = todayJST();
   const me = mainEvent(today), se = subEvent(today);
-  $("now-main").textContent = evName(me.key);
+  $("now-main").innerHTML = evIconImg(me.key) + evName(me.key);
   $("now-main-sub").textContent = t.dayOf(me.day, 3) + " ・ " + t.starts(startTime()) + " ・ " + t.countMain(me.daysLeft, evName(nextMainKey(today)));
   $("now-sub").textContent = subName(se.key);
   $("now-sub-sub").textContent = t.dayOf(se.day, 3) + " ・ " + t.countSub(se.daysLeft, subName(nextSubKey(today)));
-  $("now-ev").textContent = "【" + evName(me.key) + "】";
+  $("now-ev").innerHTML = evIconImg(me.key) + "【" + evName(me.key) + "】";
   $("now-count").textContent = t.countMain(me.daysLeft, evName(nextMainKey(today)));
   const nd = nextNewDate(today), entry = newCharEntry(nd);
   let nm = t.unknown;
@@ -1428,7 +1518,7 @@ function renderEvo() {
   const t = I18N[lang];
   const ek = mainEvent(selected).key;
   const head = (EVO_HEADING[ek] && EVO_HEADING[ek][lang]) || evName(ek);
-  $("evo-title").textContent = head + t.evoSuffix;
+  $("evo-title").innerHTML = evIconImg(ek) + head + t.evoSuffix;
   const data = EVO[ek]; let html = "";
   if (evoFilter === "all" || evoFilter === "t3") {
     html += '<div class="tierhead"><span class="sq3">■</span> '+t.t3+'</div><div class="evogrid">' + data.t3.map(c => evoCell(c, false)).join("") + '</div>';
@@ -1454,7 +1544,7 @@ function packEventKey(name) {
 function num(v) { return Number(String(v).replace(/[$,]/g, "")) || 0; }
 function contentsStr(p, labels) {
   const parts = [];
-  labels.forEach((lb, i) => { const v = p[5+i]; if (v && v !== "—") parts.push(lb+" ×"+v); });
+  labels.forEach((lb, i) => { const v = p[5+i]; if (v && v !== "—") parts.push(resIconImg(lb)+lb+" ×"+v); });
   return parts.join(", ");
 }
 /* ===== Pack price FX (rates as of 2026-12-02, approximate; data prices are USD) ===== */
@@ -1471,6 +1561,19 @@ function fmtPrice(usdStr) {
   return { main: main, sub: cur === "USD" ? "" : "$" + usd.toFixed(2) };
 }
 const RUBY_ICON = "https://clashofcritters.wiki.gg/images/Red_Gemstone.png";
+/* Real in-game item / event icons (hotlinked only; every <img> hides itself if the load fails). */
+const ICON_BASE = "https://kenzkunz.github.io/tatari-companion/";
+const RES_ICONS = { "Pinballs": "shop-assets/pinballs.png", "Wishboxes": "shop-assets/wishboxes.png", "Tatari Capsules": "shop-assets/tatari-capsules.png", "Delicate Bento": "shop-assets/delicate-bento.png", "Deluxe Bento": "shop-assets/deluxe-bento.png", "Glitter Fruit": "shop-assets/glitter-fruit.png", "Pills": "shop-assets/pills.png", "Scan Capsules": "shop-assets/scan-capsules.png", "Energy Drinks": "shop-assets/energy-drinks.png" };
+const CALC_ICON_KEYS = ["Pinballs", "Wishboxes", "Tatari Capsules", "Delicate Bento", "Deluxe Bento", "Glitter Fruit", "Pills", "Scan Capsules", "Energy Drinks"];
+const ITEM_ICONS = { pinball: "shop-assets/pinballs.png", wishbox: "shop-assets/wishboxes.png", capsule: "shop-assets/tatari-capsules.png", bento: "shop-assets/delicate-bento.png", glitter: "shop-assets/glitter-fruit.png", candy: "guide-assets/fishing/candy.png", pickaxe: "guide-assets/treasure-hunt/pickaxe.png", bomb: "guide-assets/treasure-hunt/bomb.png", coin: "guide-assets/zobo-shooter/coin.png", torch: "guide-assets/adventure/torch-1.webp", rod: "assets/fishrod.png" };
+const EV_ICONS = { fishing: "assets/fishingcontest.png", farm: "assets/cozyfarm.png", race: "evolution-assets/trial-raft.webp", siege: "evolution-assets/trial-shooter.webp", island: "assets/goldrush.png" };
+function iconImg(cls, url) { return '<img class="' + cls + '" src="' + url + '" alt="" loading="lazy" onerror="this.style.display=\'none\'">'; }
+function resIconImg(key) { const u = RES_ICONS[key]; return u ? iconImg("resic", ICON_BASE + u) : ""; }
+function itemIconImg(key) { const u = ITEM_ICONS[key]; return u ? iconImg("resic", ICON_BASE + u) : ""; }
+function evIconImg(ek) { const u = EV_ICONS[ek]; return u ? iconImg("evic", ICON_BASE + u) : ""; }
+const FERT_SVG = '<svg class="ic-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 18.5C5.5 11 11 5 19.5 4.5c.5 8.5-5 14-13 14"/><path d="M5.5 18.5C7.5 13 11 9.5 15.5 7.5"/></svg>';
+const FAQ_Q_SVG = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.4 9.2A2.7 2.7 0 1 1 12 12.6v.4"/><path d="M12 17h.01"/></svg>';
+function matIconImg(key) { if (key === "rod") return itemIconImg("rod"); if (key === "torch") return itemIconImg("torch"); if (key === "fert") return FERT_SVG; return ""; }
 function rubyHTML(p) {
   return '<span class="ruby"><img class="rubyic" src="' + RUBY_ICON + '" alt="" loading="lazy" onerror="this.style.display=\'none\'">' + I18N[lang].rubyName + " \u00D7" + p[3] + "</span>";
 }
@@ -1618,7 +1721,7 @@ function renderRecPacks() {
     const p = c.p, v = valNum(p[4]);
     const vcls = v >= 300 ? "hot" : (v >= 150 ? "good" : (v < 100 ? "low" : ""));
     const contents = c.nt ? contentsTop(p, RES_LABELS.slice(0, 6), 11) : contentsTop(p, RES_LABELS, 13);
-    return '<div class="recpack"><div class="rp-ev">' + recEvLabel(c.ev) + (c.nt ? ' <span class="newbadge">NEW</span>' : "")
+    return '<div class="recpack"><div class="rp-ev">' + evIconImg(c.ev) + recEvLabel(c.ev) + (c.nt ? ' <span class="newbadge">NEW</span>' : "")
       + '</div><div class="rp-nm">' + packNameHTML(p[0]) + '</div>'
       + '<div class="rp-stat"><span class="rp-lab">' + t.lbValue + '</span><span class="val ' + vcls + '">' + p[4] + '</span></div>'
       + '<div class="rp-stat"><span class="rp-lab">' + t.lbPrice + '</span><span class="rp-price">' + priceInlineHTML(p) + '</span></div>'
@@ -1653,7 +1756,7 @@ function renderPacks() {
   $("packbody").innerHTML = shown.map(p => {
     const ek = packEventKey(p[0]);
     const v = valNum(p[4]); const vcls = v >= 300 ? "hot" : (v >= 150 ? "good" : (v < 100 ? "low" : ""));
-    const badge = ek ? '<br><a class="evbadge" data-ev="'+ek+'">'+t.evBadge(evName(ek))+'</a>' : "";
+    const badge = ek ? '<br><a class="evbadge" data-ev="'+ek+'">'+evIconImg(ek)+t.evBadge(evName(ek))+'</a>' : "";
     const other = p[13] && p[13] !== "\u2014" ? '<br><span class="nt">+ '+p[13]+'</span>' : "";
     const note = p[14] && p[14] !== "\u2014" ? p[14] : "";
     return "<tr><td class='nm'>"+packNameHTML(p[0])+badge+"</td><td data-label='"+t.cType+"'>"+p[1]+"</td><td data-label='"+t.cPrice+"' style='white-space:nowrap'>"+priceCellHTML(p)+"</td>"
@@ -1677,7 +1780,7 @@ function renderPacks() {
 }
 function renderExplain() {
   const rows = [["Pinballs","0.556"],["Wishboxes","400"],["Tatari Capsules","40"],["Delicate Bento","143"],["Deluxe Bento","238"],["Glitter Fruit","250"],["Pills","250"],["Scan Capsules","2"],["Energy Drinks","0.72"]]
-    .map(r => "<tr><td>"+r[0]+"</td><td>"+r[1]+"</td></tr>").join("");
+    .map(r => "<tr><td>"+resIconImg(r[0])+r[0]+"</td><td>"+r[1]+"</td></tr>").join("");
   const tbl = '<table><tr><th>Resource</th><th>Gems</th></tr>'+rows+'</table>';
   const ex = {
     ja: '<h3>Value % の計算方法</h3><p>Value % は「そのパックが基準パック（Standard Pack = 100%）と比べてどれだけお得か」を表す指標です。$1 = 100 Ignis Gems として換算します。</p><code>Value % = Σ（資源の数量 × ジェム単価） ÷ パック価格（ジェム） × 100</code><p>資源のジェム単価:</p>'+tbl+'<p>計算に入らないもの: Other Contents（Candy など）と、イベント素材（Fertilizer / Rods / Pickaxes / Skateboards / Shooter Coins）は Value % に含まれません。そのためイベント系パックの % は実際より低めに表示されます。</p><p>計算例 — Deepsea Dive Pass（$19.99 = 2,000 Gems）: Pinballs 3,120×0.556 + Wishboxes 34×400 + Tatari Capsules 30×40 + Delicate Bento 6×143 + Scan Capsules 1,000×2 = 19,392 ÷ 2,000 × 100 ≒ <b>970%</b></p>',
@@ -1758,7 +1861,7 @@ function renderTimes() {
     + '<div class="tval">' + t.resetAt + '</div>'
     + '<div class="tcd">' + t.resetIn(fmtDur(nextResetMs() - now)) + '</div></div>';
   const gr = GR_MS - now;
-  const grRow = '<div class="timerow"><div class="tlabel">' + t.goldrush + '</div>'
+  const grRow = '<div class="timerow"><div class="tlabel">' + evIconImg("island") + t.goldrush + '</div>'
     + '<div class="tval">' + fmtDate("2026-12-09") + ' ' + (tz === "JST" ? "9:00 JST" : "0:00 UTC") + '</div>'
     + '<div class="tcd">' + (gr > 0 ? t.goldrushIn(fmtDur(gr)) : t.goldrushStarted) + '</div></div>';
   const mtRow = '<div class="timerow"><div class="tlabel">' + t.maint + '</div><div class="tnote">' + t.maintText + '</div></div>';
@@ -1767,7 +1870,7 @@ function renderTimes() {
 /* ============ FAQ ============ */
 function renderFaq() {
   const t = I18N[lang]; const el = $("faqlist"); if (!el) return;
-  el.innerHTML = FAQ.map(f => '<div class="faqitem"><div class="q">' + (f.q[lang] || f.q.ja) + '</div><div class="a">' + (f.a[lang] || f.a.ja) + '</div></div>').join("");
+  el.innerHTML = FAQ.map(f => '<div class="faqitem"><div class="q">' + FAQ_Q_SVG + '<span>' + (f.q[lang] || f.q.ja) + '</span></div><div class="a">' + (f.a[lang] || f.a.ja) + '</div></div>').join("");
 }
 /* ============ TOOLS (pack Value calculator / pinball income planner) ============ */
 /* Unit prices are the same gem unit prices used by the pack list (see the Value % explanation). */
@@ -1806,7 +1909,7 @@ function updatePlan() {
   const daily = 419 + planTree + planHorde;
   const fmt = n => n.toLocaleString("en-US");
   el.innerHTML = '<div class="toolres">'
-    + '<div class="tr-row big"><span>' + t.planDaily + '</span><b>' + fmt(daily) + '</b></div>'
+    + '<div class="tr-row big"><span>' + itemIconImg("pinball") + t.planDaily + '</span><b>' + fmt(daily) + '</b></div>'
     + '<div class="tr-row"><span>' + t.planSave6000 + '</span><b>' + t.planDays(Math.ceil(6000 / daily)) + '</b></div>'
     + '<div class="tr-row"><span>' + t.planCycle + '</span><b>' + fmt(daily * 3) + '</b></div>'
     + '<div class="tr-row"><span>' + t.planWeekly + '</span><b>' + fmt(daily * 7) + '</b></div>'
@@ -1816,10 +1919,10 @@ function updatePlan() {
 function renderTools() {
   const t = I18N[lang];
   const cr = $("calcrows"); if (!cr) return;
-  cr.innerHTML = RES_CALC.map((r, i) => '<div class="calcrow"><label for="calc-q' + i + '">' + (r.names[lang] || r.names.en) + '<span class="nt">' + r.unit + ' ' + t.perItem + '</span></label><input type="number" id="calc-q' + i + '" min="0" step="any" inputmode="decimal" value="' + calcQty[i] + '"></div>').join("");
+  cr.innerHTML = RES_CALC.map((r, i) => '<div class="calcrow"><label for="calc-q' + i + '">' + resIconImg(CALC_ICON_KEYS[i]) + (r.names[lang] || r.names.en) + '<span class="nt">' + r.unit + ' ' + t.perItem + '</span></label><input type="number" id="calc-q' + i + '" min="0" step="any" inputmode="decimal" value="' + calcQty[i] + '"></div>').join("");
   const pr = $("planrows"); if (!pr) return;
   pr.innerHTML = '<div class="planrow"><label>' + t.planBase + '</label><span class="pval">419</span></div>'
-    + '<div class="planrow"><label for="plan-tree">' + t.planTree + '</label><select id="plan-tree">' + t.treeOpts.map(o => '<option value="' + o[0] + '"' + (o[0] === planTree ? " selected" : "") + '>' + o[1] + '</option>').join("") + '</select></div>'
+    + '<div class="planrow"><label for="plan-tree">' + itemIconImg("pinball") + t.planTree + '</label><select id="plan-tree">' + t.treeOpts.map(o => '<option value="' + o[0] + '"' + (o[0] === planTree ? " selected" : "") + '>' + o[1] + '</option>').join("") + '</select></div>'
     + '<div class="planrow"><label for="plan-horde">' + t.planHorde + '</label><select id="plan-horde">' + t.hordeOpts.map(o => '<option value="' + o[0] + '"' + (o[0] === planHorde ? " selected" : "") + '>' + o[1] + '</option>').join("") + '</select></div>';
   const cp = $("calc-price"); if (cp && cp.value !== String(calcPrice)) cp.value = calcPrice;
   const crb = $("calc-reset"); if (crb) crb.textContent = t.resetBtn;
@@ -1967,7 +2070,7 @@ function renderSolverControls() {
   const ctrl = $("sv-ctrl"); if (!ctrl) return;
   ctrl.innerHTML = '<label for="sv-size">' + t.svSize + '</label><select id="sv-size">' + [4, 5, 6, 7, 8].map(n => '<option value="' + n + '"' + (n === svSize ? " selected" : "") + '>' + n + ' × ' + n + '</option>').join("") + '</select>'
     + '<label for="sv-preset">' + t.svPreset + '</label><select id="sv-preset"><option value=""' + (svPresetId === "" ? " selected" : "") + '>' + t.svPresetCustom + '</option>' + Object.keys(SV_PRESETS).map(k => '<option value="' + k + '"' + (k === svPresetId ? " selected" : "") + '>' + SV_PRESETS[k].size + ' × ' + SV_PRESETS[k].size + '</option>').join("") + '</select>'
-    + '<label><input type="checkbox" id="sv-bomb-on"' + (svBombOn ? " checked" : "") + '> ' + t.svBomb + '</label><input type="number" class="sv-bombs" id="sv-bombs" min="0" max="99" step="1" inputmode="numeric" value="' + svBombs + '"' + (svBombOn ? "" : " disabled") + ' aria-label="' + t.svBombCount + '">';
+    + '<label><input type="checkbox" id="sv-bomb-on"' + (svBombOn ? " checked" : "") + '> ' + itemIconImg("bomb") + t.svBomb + '</label><input type="number" class="sv-bombs" id="sv-bombs" min="0" max="99" step="1" inputmode="numeric" value="' + svBombs + '"' + (svBombOn ? "" : " disabled") + ' aria-label="' + t.svBombCount + '">';
   $("sv-treasure").innerHTML = svTreasures.map((x, i) => '<span class="sv-trow"><span>' + t.svLen("") + '</span><input type="number" id="sv-ts' + i + '" min="1" max="8" step="1" inputmode="numeric" value="' + x.size + '"><span>' + t.svCount + '</span><input type="number" id="sv-tc' + i + '" min="0" max="20" step="1" inputmode="numeric" value="' + x.count + '"><button type="button" data-svdel="' + i + '" aria-label="remove">✕</button></span>').join("")
     + '<button type="button" class="sv-add" id="sv-add">' + t.svAdd + '</button>'
     + '<span class="sv-quick"><span>' + t.svQuick + '</span>' + [1, 2, 3, 4, 5].map(s => '<button type="button" data-svquick="' + s + '" aria-label="' + t.svQuick + ' +' + s + '">+' + s + '</button>').join("") + '</span>';
@@ -2000,7 +2103,7 @@ function renderSolverBoard() {
     else {
       if (bestP > 0) rows = '<div class="tr-row big"><span>' + t.svBest(Math.round(bestP * 100)) + '</span></div>';
       const bombs = Math.max(0, parseInt(svBombs) || 0);
-      rows += '<div class="tr-row"><span>' + ((svBombOn && bombs > 0) ? t.svRemainB(Math.round(res.est), bombs) : t.svRemain(Math.round(res.est))) + '</span></div>';
+      rows += '<div class="tr-row"><span>' + itemIconImg("pickaxe") + ((svBombOn && bombs > 0) ? t.svRemainB(Math.round(res.est), bombs) : t.svRemain(Math.round(res.est))) + '</span></div>';
     }
     rows += '<div class="tr-row"><span>' + t.svCombos(res.total) + '</span></div>';
     if (res.capped) rows += '<div class="toolmsg">' + t.svCap + '</div>';
@@ -2031,7 +2134,7 @@ function renderTools2() {
   $("t-grtitle").textContent = t.grTitle; $("t-grintro").textContent = t.grIntro; $("t-grnote").textContent = t.grNote;
   $("t-svtitle").textContent = t.svTitle; $("t-svintro").textContent = t.svIntro; $("t-svnote").textContent = t.svNote;
   $("t-rmtitle").textContent = t.rmTitle; $("t-rmintro").textContent = t.rmIntro; $("t-rmnote").textContent = t.rmNote;
-  $("farmrows").innerHTML = '<div class="calcrow"><label for="farm-count">' + t.farmCount + '</label><input type="number" id="farm-count" min="0" step="any" inputmode="decimal" value="' + farmCount + '"></div>';
+  $("farmrows").innerHTML = '<div class="calcrow"><label for="farm-count">' + FERT_SVG + t.farmCount + '</label><input type="number" id="farm-count" min="0" step="any" inputmode="decimal" value="' + farmCount + '"></div>';
   $("farmquick").innerHTML = '<span>' + t.svQuick + '</span>' + [10, 100, 1000].map(n => '<button type="button" data-fadd="' + n + '">+' + n + '</button>').join("") + '<button type="button" id="farm-clear">' + t.resetBtn + '</button>';
   $("farmtargets").innerHTML = t.farmTargets.map(x => '<button type="button" data-fw="' + x[0] + '"' + (x[0] === farmTarget ? ' class="on"' : '') + '>' + x[1] + ' ≈ ' + Math.ceil(farmNeedFor(x[0])).toLocaleString("en-US") + '</button>').join("");
   const grb = $("gr-reset"); if (grb) grb.textContent = t.resetBtn;
@@ -2096,13 +2199,13 @@ function updateArt() {
   const R = t.artRes;
   const row = (label, v) => '<div class="tr-row"><span>' + label + '</span><b>' + v + '</b></div>';
   el.innerHTML = '<div class="toolres">'
-    + '<div class="tr-row big"><span>' + R.pinball + '</span><b>' + fmtEV(r.loot.pinball) + '</b></div>'
-    + row(R.candy, fmtEV(r.loot.candy))
-    + row(R.torch, fmtEV(r.torchNet))
-    + row(R.capsule, fmtEV(r.loot.capsule))
-    + row(R.bento, fmtEV(r.loot.bento))
-    + row(R.wishbox, fmtEV(r.loot.wishbox))
-    + row(R.glitter, fmtEV(r.loot.glitter))
+    + '<div class="tr-row big"><span>' + itemIconImg("pinball") + R.pinball + '</span><b>' + fmtEV(r.loot.pinball) + '</b></div>'
+    + row(itemIconImg("candy") + R.candy, fmtEV(r.loot.candy))
+    + row(itemIconImg("torch") + R.torch, fmtEV(r.torchNet))
+    + row(itemIconImg("capsule") + R.capsule, fmtEV(r.loot.capsule))
+    + row(itemIconImg("bento") + R.bento, fmtEV(r.loot.bento))
+    + row(itemIconImg("wishbox") + R.wishbox, fmtEV(r.loot.wishbox))
+    + row(itemIconImg("glitter") + R.glitter, fmtEV(r.loot.glitter))
     + '<div class="tr-sub">' + t.artGrades + '</div>'
     + ["D", "C", "B", "A", "S"].map((g, i) => row(g, fmtEV(r.grades[i]))).join("")
     + '<div class="toolmsg">' + t.artDetail(fmtEV(r.eLoot), Math.round(r.pFight * 100), Math.round(r.eWin * 100)) + '</div>'
@@ -2144,7 +2247,7 @@ function renderTools3() {
     + '<div class="planrow"><label for="art-zobo">' + t.artZobo + '</label><select id="art-zobo">' + ART_ZOBOS.map((z, i) => '<option value="' + i + '"' + (i === artZobo ? " selected" : "") + '>' + z.name + ' (' + Math.round(z.win * 100) + '%)</option>').join("") + '</select></div>'
     + '<div class="planrow"><label for="art-ally">' + t.artAlly + '</label><select id="art-ally">' + t.artAllyOpts.map((o, i) => '<option value="' + i + '"' + (i === artAlly ? " selected" : "") + '>' + o + '</option>').join("") + '</select></div>';
   $("shtrows").innerHTML = '<div class="planrow"><label for="sht-tier">' + t.shtTier + '</label><select id="sht-tier">' + t.shtTierOpts.map((o, i) => '<option value="' + i + '"' + (i === shtTier ? " selected" : "") + '>' + o + '</option>').join("") + '</select></div>';
-  $("sht-dist").innerHTML = '<div class="toolres"><div class="tr-sub">' + t.shtDistTitle + '</div>'
+  $("sht-dist").innerHTML = '<div class="toolres"><div class="tr-sub">' + itemIconImg("coin") + t.shtDistTitle + '</div>'
     + SHT_SHAMAN_DIST.map(d => '<div class="tr-row"><span>' + t.shtChests(d[0]) + '</span><b>' + d[1] + '%</b></div>').join("")
     + '<div class="tr-row"><span>' + t.shtDistExp + '</span><b>4.05</b></div></div>';
   updateArt(); updateSht();
@@ -2173,7 +2276,7 @@ function updateOpt() {
   }
   if (remain <= 0) {
     el.innerHTML = '<div class="toolres"><div class="toolmsg">' + t.optDone + '</div>'
-      + '<div class="tr-row"><span>' + t.optDaily + '</span><b>' + fmt(daily) + '</b></div></div>' + fertHtml;
+      + '<div class="tr-row"><span>' + itemIconImg("pinball") + t.optDaily + '</span><b>' + fmt(daily) + '</b></div></div>' + fertHtml;
     return;
   }
   const days = Math.ceil(remain / daily);
@@ -2184,7 +2287,7 @@ function updateOpt() {
     + '<div class="tr-row big"><span>' + t.optDaysLabel + '</span><b>' + t.optDays(days) + '</b></div>'
     + '<div class="tr-row"><span>' + t.optReach + '</span><b>' + fmtDate(reach) + '</b></div>'
     + '<div class="tr-row"><span>' + t.optShort + '</span><b>' + fmt(remain) + '</b></div>'
-    + '<div class="tr-row"><span>' + t.optDaily + '</span><b>' + fmt(daily) + '</b></div>'
+    + '<div class="tr-row"><span>' + itemIconImg("pinball") + t.optDaily + '</span><b>' + fmt(daily) + '</b></div>'
     + '<div class="tr-sub">' + t.optToday + '</div>'
     + '<div class="optblk"><span class="ob-ev" style="background:' + EV[meT.key].color + '"></span><span class="ob-head">' + evName(meT.key) + '</span><br>' + t.optPolicy[meT.key] + '</div>'
     + '<div class="tr-sub">' + t.optBlocksTitle + '</div>';
@@ -2203,13 +2306,13 @@ function renderTools4() {
   const t = I18N[lang];
   if (!$("optrows")) return;
   $("t-opttitle").textContent = t.optTitle; $("t-optintro").textContent = t.optIntro; $("t-optnote").textContent = t.optNote;
-  $("optrows").innerHTML = '<div class="planrow"><label for="opt-have">' + t.optHave + '</label><input type="number" id="opt-have" min="0" step="1" inputmode="numeric" value="' + optHave + '"></div>'
+  $("optrows").innerHTML = '<div class="planrow"><label for="opt-have">' + itemIconImg("pinball") + t.optHave + '</label><input type="number" id="opt-have" min="0" step="1" inputmode="numeric" value="' + optHave + '"></div>'
     + '<div class="planrow"><label>' + t.planBase + '</label><span class="pval">419</span></div>'
-    + '<div class="planrow"><label for="opt-tree">' + t.planTree + '</label><select id="opt-tree">' + t.treeOpts.map(o => '<option value="' + o[0] + '"' + (o[0] === optTree ? " selected" : "") + '>' + o[1] + '</option>').join("") + '</select></div>'
+    + '<div class="planrow"><label for="opt-tree">' + itemIconImg("pinball") + t.planTree + '</label><select id="opt-tree">' + t.treeOpts.map(o => '<option value="' + o[0] + '"' + (o[0] === optTree ? " selected" : "") + '>' + o[1] + '</option>').join("") + '</select></div>'
     + '<div class="planrow"><label for="opt-horde">' + t.planHorde + '</label><select id="opt-horde">' + t.hordeOpts.map(o => '<option value="' + o[0] + '"' + (o[0] === optHorde ? " selected" : "") + '>' + o[1] + '</option>').join("") + '</select></div>'
     + '<div class="planrow"><label for="opt-goal">' + t.optGoal + '</label><select id="opt-goal">' + t.optGoalOpts.map(o => '<option value="' + o[0] + '"' + (o[0] === optGoal ? " selected" : "") + '>' + o[1] + '</option>').join("") + '</select></div>'
     + (optGoal === -1 ? '<div class="planrow"><label for="opt-custom">' + t.optCustom + '</label><input type="number" id="opt-custom" min="0" step="1" inputmode="numeric" value="' + optCustom + '"></div>' : "")
-    + '<div class="planrow"><label for="opt-fert">' + t.optFert + '</label><input type="number" id="opt-fert" min="0" step="1" inputmode="numeric" value="' + optFert + '"></div>';
+    + '<div class="planrow"><label for="opt-fert">' + FERT_SVG + t.optFert + '</label><input type="number" id="opt-fert" min="0" step="1" inputmode="numeric" value="' + optFert + '"></div>';
   const rb = $("opt-reset"); if (rb) rb.textContent = t.resetBtn;
   $("opt-memos").innerHTML = '<div class="optmemo"><div class="om-label">' + t.optMemoLabel + '</div><ul>' + t.optMemos.map(m => '<li>' + m + '</li>').join("") + '</ul></div>';
   updateOpt();
@@ -2234,7 +2337,7 @@ function evChipHTML(ek) {
   const t = I18N[lang];
   const run = nextEventRun(ek);
   const when = run ? (run.ongoing ? (t.ongoingNow + " 〜" + fmtShort(run.end)) : t.nextRun(fmtShort(run.start), fmtShort(run.end))) : "";
-  return '<span class="evchip" style="background:' + EV[ek].color + '">' + evName(ek) + (when ? '<span class="evwhen">' + when + '</span>' : "") + '</span>';
+  return '<span class="evchip" style="background:' + EV[ek].color + '">' + evIconImg(ek) + evName(ek) + (when ? '<span class="evwhen">' + when + '</span>' : "") + '</span>';
 }
 let charQuery = "";
 function renderMaterials() {
@@ -2263,7 +2366,7 @@ function renderMaterials() {
     const d = idx[m.key];
     const chips = Object.keys(d.evs).map(ek => evChipHTML(ek)).join("");
     const chars = Object.keys(d.chars).map(ja => charName(ja)).join(", ");
-    return '<div class="matrow"><div class="mname">' + (m.names[lang] || m.names.ja) + '</div><div class="mev">' + chips + '</div>'
+    return '<div class="matrow"><div class="mname">' + matIconImg(m.key) + (m.names[lang] || m.names.ja) + '</div><div class="mev">' + chips + '</div>'
       + '<div class="mchars">' + t.neededBy + ": " + chars + '</div></div>';
   }).join("");
   const cr = $("charresults");
@@ -2287,11 +2390,79 @@ function renderMaterials() {
     cr.innerHTML = matFilter ? "" : '<div class="nodata">' + t.charNoData + '</div>';
   }
 }
-function renderAll() { renderStatic(); renderStatus(); renderRecPacks(); renderCalendar(); renderBuffNote(); renderEvo(); renderPacks(); renderCodes(); renderHistory(); renderMaterials(); renderTimes(); renderFaq(); renderTools(); renderTools2(); renderTools3(); renderTools4(); }
+/* ============ PRIORITY (evolution priority & route) — spec: PRIORITY_DATA.md ============ */
+/* Names are EN as in the source guide. JP name + icon come from CHARS when present;
+   otherwise the EN name is shown as-is (never invented). PRIO_ALIAS maps the guide's
+   spelling to the site character data's spelling for the same Tatari. */
+const PRIO_ALIAS = { Electroroar: "Electroar", Galeweather: "Galewether", Blitzmaine: "Blitzmane" };
+const EN2JP = {};
+Object.keys(CHARS).forEach(jp => { const c = CHARS[jp]; if (c.en) EN2JP[c.en] = jp; });
+const PRIO_ELEMS = ["water", "fire", "grass", "rock", "thunder"];
+/* Row format: [rankKey, [[EN name, "tag,tag"], ...]] — tags are keys of I18N[lang].prioTags. */
+const PRIO = {
+  water: {
+    t2: [["top",[["Frostnip","dps,easy"],["Droppit","cc,meta"]]],["tank",[["Waddledo","tank"],["Maskfry","tank,aoe"]]],["next",[["Sealing","cc"],["Dewgrub","cc,meta"]]],["invest",[["Cribbler","gr"],["Dolphie","sup,meta"]]],["niche",[["Skinklet",""],["Snowcub",""],["Dumbopus",""],["Lulley",""]]]],
+    t3: [["r1",[["Frostnip","dps,easy"]]],["r23",[["Ripplewing","cc,meta"],["Bubbit","cc,meta"]]],["r45",[["Sealoon","dps,meta"],["Clawzor","gr,dps"]]],["r6",[["Ospisces","cc,horde"]]],["niche",[["Blubbles",""],["Skinkoon",""],["Swaystroll",""],["Polarpaw",""],["Dazopus",""],["Yawnelly",""]]]],
+    t4: [["r1",[["Cribbler","gr,meta"],["Waveflutter","meta"]]],["r23",[["Seaswirl","gr,horde"]]],["dps",[["Frostique","dps,easy"],["Armorjaw","tank"],["Ninjaguana","dps,horde"]]],["sup",[["Tideon","gr"],["Aquariel","heal,sup"]]],["niche",[["Blizzgrizz","gr"]]],["last",[["Stoodbeak","stall"],["Souverelle",""],["Fishopus",""]]]]
+  },
+  fire: {
+    t2: [["top",[["Blueflick","aoe,easy"],["Pyropup","tank,meta"],["Sparkit","dps"]]],["next",[["Ashlarva","heal,sup"],["Shrimpyro","dps"],["Maskfry","tank,aoe"]]],["invest",[["Flameow","sup"],["Poakie","horde,meta"]]],["niche",[["Tindercub",""],["Souphog",""],["Fumekit",""],["Roost",""],["Funglet",""],["Blowfin",""]]]],
+    t3: [["r1",[["Ignisnap","dps,easy"]]],["r23",[["Pyrohound","tank"],["Firecoil","heal,sup"]]],["r45",[["Nekoflare","sup"],["Pyroprawn","boss,dps"],["Flarevix","horde,meta"]]],["r6",[["Flametail","dps"],["Pyroprawn","stall"]]],["niche",[["Sizzrib",""],["Hellhound",""],["Grillhog",""],["Sulfunk",""],["Kitjitsu",""],["Puffbelly",""],["Rocker",""],["Trippet",""]]]],
+    t4: [["r1",[["Hellhound","tank,easy"]]],["r23",[["Azurion","dps"],["Pyroclobster","boss,dps"]]],["tank",[["Lickflicker","horde,meta"],["Taiglow","horde,dps"],["Chefugu","tank,horde"]]],["dps",[["Flarevix","aoe"],["Magmusk","boss"]]],["sup",[["Charflutter","sup,meta"],["Nekoflare","sup"],["Hothog","stall,sup"],["Deluroo","sup,horde"]]]]
+  },
+  grass: {
+    t2: [["top",[["Frugling","aoe,easy"],["Manteeny","tank,meta"]]],["next",[["Pandaroo","dps"],["Budboo","dps"],["Buddi","heal"]]],["invest",[["Funglet","sup"],["Hootlet","dps"]]],["niche",[["Bonobean",""],["Goonbug","cc"],["Sackling",""],["Cactobud",""],["Lollama",""]]]],
+    t3: [["r1",[["Frugatoad","aoe,easy"]]],["r23",[["Sunfleur","heal,easy"],["Stalkerix","tank,meta"]]],["r45",[["Trippet","sup"],["Tikowl","aoe"]]],["r6",[["Snapshade","dps"]]],["niche",[["Cactobloom",""],["Titanape",""],["Pandaroot",""],["Jarachnid",""],["Capobeetle",""],["Slobberlama","boss"]]]],
+    t4: [["r1",[["Serrabloom","tank,meta"]]],["r23",[["Chronerva","heal,horde"],["Frugagon","dps,easy"]]],["dps",[["Thornwisp","dps,meta"],["Pandarrior","dps"]]],["sup",[["Hyphoria","sup"],["Solaflora","heal,sup"]]],["tank",[["Grangutan","tank"]]],["niche",[["Cactoczar","boss"],["Ptooielama","boss"]]],["last",[["Donscarab",""],["Terracrawler",""]]]]
+  },
+  rock: {
+    t2: [["top",[["Rubblet","tank,dps"],["Gibber","dps"]]],["next",[["Humbug","dps"],["Sharpup","dps"],["Punchimp","tank,dps"]]],["invest",[["Taptail","dps"]]],["niche",[["Gopher",""],["Drilleroo",""],["Joeyo","horde"],["Ringtail",""],["Shardsnail",""],["Popa",""],["Momopo",""]]]],
+    t3: [["r1",[["Rockfu","dps,meta"]]],["r23",[["Turtuff","tank,easy"],["Rattlecoil","dps,meta"]]],["r45",[["Humbleetle","dps"],["Scrawurst","cc"],["Cobbledon",""]]],["r6",[["Watchroo","boss,cc"]]],["niche",[["Rizzler",""],["Cragolin",""],["Popapouch",""],["Puncharoo",""],["Gemsnail",""],["Lulupo",""]]]],
+    t4: [["r1",[["Rockwu","dps,meta"]]],["r23",[["Rockshell","dps"],["Zenscarab","stall,horde"]]],["tank",[["Rockzilla","tank"]]],["dps",[["Clangnaga","dps,aoe"],["Sketchund","boss,cc"]]],["sup",[["Zorrock","tank,sup"],["Popagrind","sup"]]],["niche",[["Borelord","boss"],["Bastogard","boss"],["Kangachamp","horde"],["Jewelsnail","tank"]]],["last",[["Lilypo",""]]]]
+  },
+  thunder: {
+    t2: [["top",[["Zappur","aoe,easy"],["Voltfawn","dps,aoe"],["Cheerling","sup,meta"]]],["next",[["Zaplet","dps"],["Zapuni","dps"]]],["invest",[["Voltkit","tank"]]],["niche",[["Wattail",""],["Cavyzap",""],["Kittazap",""],["Sparkeet",""],["Fluffle",""],["Glowfly",""]]]],
+    t3: [["r1",[["Electroroar","tank,easy"]]],["r23",[["Sparkdoe","dps,aoe"],["Cheerlet","heal,sup"]]],["r45",[["Voltling","tank,dps"],["Surgehoof","dps,aoe"]]],["r6",[["Synthhog","cc"],["Dampene","heal,sup"],["Firecoil","sup"]]],["niche",[["Buzzbeak",""],["Nekowatt",""],["Hippiehog",""],["Nimbuzzy",""],["Phosflare",""]]]],
+    t4: [["r1",[["Blitzmaine","tank,easy"]]],["r23",[["Zapantler","dps,aoe"],["Voltmare","dps,aoe"]]],["tank",[["Voltverine","tank"],["Beavervolt","tank,sup"]]],["sup",[["Cheerspring","sup,meta"],["Sonarbat","sup,horde"]]],["niche",[["Galeweather","boss"],["Wheekroller",""],["Toucanzam","boss"],["Voltazar","gr"],["Glimmerwing",""]]]]
+  }
+};
+let prioElem = "water";
+function prioChip(en) {
+  const jp = EN2JP[PRIO_ALIAS[en] || en];
+  if (jp) {
+    const c = CHARS[jp];
+    const icon = c && c.icon ? '<img src="' + c.icon + '" alt="" loading="lazy" onerror="this.style.display=\'none\'">' : "";
+    return icon + '<span class="priname">' + charName(jp) + '</span>';
+  }
+  return '<span class="priname">' + en + '</span>';
+}
+function renderPriority() {
+  const t = I18N[lang];
+  if (!$("pri-body")) return;
+  $("pri-principles").innerHTML = t.prioPr.map(p => '<div class="pri-pr">' + p + '</div>').join("");
+  $("pri-dojotitle").textContent = t.prioDojoTitle;
+  $("pri-dojo").innerHTML = t.prioDojo.map(s => '<div class="pri-step">' + s + '</div>').join("")
+    + '<div class="pri-note">' + t.prioDojoNote + '</div><div class="pri-note">' + t.prioOverall + '</div>';
+  $("priseg").innerHTML = PRIO_ELEMS.map(k => '<button type="button" data-pel="' + k + '"' + (k === prioElem ? ' class="on"' : '') + '>' + t.prioElems[k] + '</button>').join("");
+  const d = PRIO[prioElem];
+  let html = "";
+  [["t2", t.prioTier2], ["t3", t.prioTier3], ["t4", t.prioTier4]].forEach(pair => {
+    html += '<div class="pri-sec">' + pair[1] + '</div>';
+    d[pair[0]].forEach(row => {
+      html += '<div class="prirow"><div class="prirank">' + t.prioRanks[row[0]] + '</div><div class="priitems">' + row[1].map(it => {
+        const tags = it[1] ? it[1].split(",").filter(Boolean).map(tg => '<span class="pritag">' + (t.prioTags[tg] || tg) + '</span>').join("") : "";
+        return '<span class="prichip">' + prioChip(it[0]) + tags + '</span>';
+      }).join("") + '</div></div>';
+    });
+  });
+  $("pri-body").innerHTML = html;
+}
+function renderAll() { renderStatic(); renderStatus(); renderRecPacks(); renderCalendar(); renderBuffNote(); renderEvo(); renderPacks(); renderCodes(); renderHistory(); renderMaterials(); renderTimes(); renderFaq(); renderTools(); renderTools2(); renderTools3(); renderTools4(); renderPriority(); }
 
 /* ============ EVENTS ============ */
 $("tzseg").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; tz = b.dataset.tz; document.querySelectorAll("#tzseg button").forEach(x => x.classList.toggle("on", x === b)); renderStatus(); renderRecPacks(); renderTimes(); });
 $("langseg").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; lang = b.dataset.lang; document.querySelectorAll("#langseg button").forEach(x => x.classList.toggle("on", x === b)); renderAll(); });
+$("priseg").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; prioElem = b.dataset.pel; renderPriority(); });
 $("prevM").addEventListener("click", () => { viewM--; if (viewM < 1) { viewM = 12; viewY--; } renderCalendar(); });
 $("nextM").addEventListener("click", () => { viewM++; if (viewM > 12) { viewM = 1; viewY++; } renderCalendar(); });
 $("evofilters").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; evoFilter = b.dataset.f; syncFilterBtns(); renderEvo(); });
