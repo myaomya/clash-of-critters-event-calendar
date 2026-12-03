@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://monsaba.com/sitemap.xml
